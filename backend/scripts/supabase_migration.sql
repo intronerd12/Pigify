@@ -9,7 +9,7 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   id          UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   name        TEXT,
   avatar      TEXT DEFAULT '',
-  role        TEXT NOT NULL DEFAULT 'farm_owner' CHECK (role IN ('user', 'admin', 'moderator', 'viewer', 'farm_owner', 'barangay_official', 'city_vet_admin')),
+  role        TEXT NOT NULL DEFAULT 'farm_owner' CHECK (role IN ('user', 'admin', 'veterinarian', 'moderator', 'viewer', 'farm_owner', 'barangay_official', 'city_vet_admin')),
   assigned_barangay TEXT DEFAULT '',
   rsbsa_number TEXT DEFAULT '',
   status      TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'inactive', 'banned')),
@@ -33,7 +33,7 @@ BEGIN
   END IF;
   ALTER TABLE public.profiles
     ADD CONSTRAINT profiles_role_check
-    CHECK (role IN ('user', 'admin', 'moderator', 'viewer', 'farm_owner', 'barangay_official', 'city_vet_admin'));
+    CHECK (role IN ('user', 'admin', 'veterinarian', 'moderator', 'viewer', 'farm_owner', 'barangay_official', 'city_vet_admin'));
 EXCEPTION WHEN OTHERS THEN
   NULL;
 END $$;

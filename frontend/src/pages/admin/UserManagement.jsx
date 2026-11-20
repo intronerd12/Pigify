@@ -41,9 +41,13 @@ const statusReasonOptions = {
 
 const roles = [
   { value: 'admin', label: 'System Admin', badgeClass: 'admin-badge-grade-b' },
-  { value: 'user', label: 'Backyard Farmer', badgeClass: 'admin-badge-grade-a' },
+  { value: 'city_vet_admin', label: 'City Vet / DA Admin', badgeClass: 'admin-badge-grade-b' },
   { value: 'veterinarian', label: 'Veterinary Officer', badgeClass: 'admin-badge-grade-c' },
+  { value: 'barangay_official', label: 'Barangay Biosecurity Officer', badgeClass: 'admin-badge-grade-b' },
   { value: 'moderator', label: 'Field Researcher', badgeClass: 'admin-badge-grade-d' },
+  { value: 'farm_owner', label: 'Registered Farm Owner', badgeClass: 'admin-badge-grade-a' },
+  { value: 'user', label: 'Backyard Farmer', badgeClass: 'admin-badge-grade-a' },
+  { value: 'viewer', label: 'Observer / Viewer', badgeClass: 'admin-badge-grade-c' },
 ];
 
 /**
@@ -52,26 +56,26 @@ const roles = [
 const getAuthHeaders = async () => {
   let token = '';
 
-  // 1. Try Supabase Client session
+  // 1. Try localStorage user token first (supports backend-signed JWT & social sessions)
   try {
-    const { data } = await supabase.auth.getSession();
-    if (data?.session?.access_token) {
-      token = data.session.access_token;
+    const userStr = localStorage.getItem('user');
+    if (userStr) {
+      const parsed = JSON.parse(userStr);
+      token = parsed.token || parsed.supabaseToken || parsed.accessToken || '';
     }
-  } catch (e) {
-    // ignore
+  } catch {
+    // Ignore malformed storage JSON
   }
 
-  // 2. Try localStorage user item
+  // 2. Fallback to active Supabase Client session
   if (!token) {
     try {
-      const userStr = localStorage.getItem('user');
-      if (userStr) {
-        const parsed = JSON.parse(userStr);
-        token = parsed.token || parsed.supabaseToken || parsed.accessToken || '';
+      const { data } = await supabase.auth.getSession();
+      if (data?.session?.access_token) {
+        token = data.session.access_token;
       }
-    } catch (e) {
-      // ignore
+    } catch {
+      // Ignore Supabase session lookup notice
     }
   }
 
@@ -88,8 +92,8 @@ const getAuthHeaders = async () => {
           }
         }
       }
-    } catch (e) {
-      // ignore
+    } catch {
+      // Ignore localStorage scan error
     }
   }
 
@@ -108,10 +112,11 @@ const UserManagement = () => {
   const [page, setPage] = useState(1);
   const [pageSize] = useState(10);
   const [total, setTotal] = useState(0);
+  const [summaryCounts, setSummaryCounts] = useState(null);
   const [users, setUsers] = useState([]);
   const [savingUserId, setSavingUserId] = useState(null);
 
-  // Current logged in admin ID to prevent self-deletion
+  // Current logged in admin ID to prevent self-deletion or self-demotion
   const [currentAdminId, setCurrentAdminId] = useState('');
 
   // Modals state
@@ -132,26 +137,30 @@ const UserManagement = () => {
         const parsed = JSON.parse(userStr);
         setCurrentAdminId(parsed.id || parsed._id || '');
       }
-    } catch (e) { }
+    } catch {
+      // Ignore parse error
+    }
 
     supabase.auth.getUser().then(({ data }) => {
       if (data?.user?.id) setCurrentAdminId(data.user.id);
-    });
+    }).catch(() => {});
   }, []);
 
   const totalPages = useMemo(() => Math.max(1, Math.ceil(total / pageSize)), [total, pageSize]);
 
-  // Fetch users from backend with token
-  const loadUsers = useCallback(async () => {
+  // Fetch users from backend with server-side filters
+  const loadUsers = useCallback(async (targetPage = page) => {
     setLoading(true);
     setError('');
 
     try {
       const headers = await getAuthHeaders();
       const params = new URLSearchParams({
-        page: page.toString(),
+        page: String(targetPage),
         limit: pageSize.toString(),
         search: query.trim(),
+        role: roleFilter,
+        status: statusFilter,
       });
 
       const res = await fetch(`${API_BASE_URL}/api/users?${params}`, {
@@ -164,6 +173,7 @@ const UserManagement = () => {
 
       setUsers(data.users || []);
       setTotal(data.totalUsers || 0);
+      if (data.summary) setSummaryCounts(data.summary);
     } catch (e) {
       console.error('loadUsers error:', e);
       setError(e?.message || 'Failed to load users');
@@ -172,20 +182,15 @@ const UserManagement = () => {
     } finally {
       setLoading(false);
     }
-  }, [page, pageSize, query]);
+  }, [page, pageSize, query, roleFilter, statusFilter]);
 
-  useEffect(() => {
-    loadUsers();
-  }, [loadUsers]);
-
-  // Debounced search
+  // Reset to page 1 when search/filters change
   useEffect(() => {
     const handle = setTimeout(() => {
-      if (page !== 1) setPage(1);
-      else loadUsers();
-    }, 300);
+      loadUsers(page);
+    }, query ? 260 : 0);
     return () => clearTimeout(handle);
-  }, [query, page, loadUsers]);
+  }, [loadUsers, page, query]);
 
   // Update user helper (role, status, reason)
   const handleUpdateUser = async (userId, patch, successMsg) => {
@@ -203,6 +208,8 @@ const UserManagement = () => {
 
       setUsers((prev) => prev.map((u) => (u.id === userId || u._id === userId ? { ...u, ...data } : u)));
       toast.success(successMsg || 'Operator record updated successfully');
+      // Re-sync table & KPI counters when filtering by role or status
+      loadUsers(page);
       return data;
     } catch (e) {
       toast.error(e?.message || 'Failed to update user');
@@ -220,7 +227,9 @@ const UserManagement = () => {
         { status: 'active', status_reason: '' },
         `Login access restored for ${user.name || user.email}`
       );
-    } catch (e) { }
+    } catch {
+      // toast already handled in handleUpdateUser
+    }
   };
 
   // Open disable modal
@@ -248,26 +257,33 @@ const UserManagement = () => {
         `Account login disabled (${disableStatusType}) for ${disableModalUser.name || disableModalUser.email}`
       );
       setDisableModalUser(null);
-    } catch (e) {
+    } catch {
       // toast shown in handleUpdateUser
     } finally {
       setDisabling(false);
     }
   };
 
-  // Change Role toggle (User <-> Admin)
+  // Change Role toggle (Backyard Farmer <-> System Admin)
   const toggleUserRole = async (user) => {
+    const userId = user.id || user._id;
+    if (currentAdminId && userId === currentAdminId) {
+      toast.error('You cannot demote your own active administrator account.');
+      return;
+    }
     const currentRole = (user.role || 'user').toLowerCase();
-    const nextRole = currentRole === 'admin' ? 'user' : 'admin';
+    const nextRole = ['admin', 'city_vet_admin'].includes(currentRole) ? 'user' : 'admin';
     const label = nextRole === 'admin' ? 'System Administrator' : 'Backyard Farmer';
 
     try {
       await handleUpdateUser(
-        user.id || user._id,
+        userId,
         { role: nextRole },
         `Role changed to ${label} for ${user.name || user.email}`
       );
-    } catch (e) { }
+    } catch {
+      // toast shown in handleUpdateUser
+    }
   };
 
   // Handle User Deletion
@@ -287,9 +303,16 @@ const UserManagement = () => {
       if (!res.ok) throw new Error(data.message || 'Failed to delete user');
 
       toast.success(`User ${deleteModalUser.email || deleteModalUser.name} permanently deleted.`);
-      setUsers((prev) => prev.filter((u) => u.id !== targetId && u._id !== targetId));
-      setTotal((prev) => Math.max(0, prev - 1));
       setDeleteModalUser(null);
+
+      const nextTotal = Math.max(0, total - 1);
+      const nextPage = users.length <= 1 && page > 1 ? page - 1 : page;
+      setTotal(nextTotal);
+      if (nextPage !== page) {
+        setPage(nextPage);
+      } else {
+        await loadUsers(nextPage);
+      }
     } catch (e) {
       toast.error(e?.message || 'Failed to delete user');
     } finally {
@@ -297,27 +320,29 @@ const UserManagement = () => {
     }
   };
 
-  // Filter users in view if role/status filter selected
-  const displayedUsers = useMemo(() => {
-    return users.filter((u) => {
-      const matchesRole = roleFilter === 'all' || (u.role || 'user').toLowerCase() === roleFilter;
-      const matchesStatus = statusFilter === 'all' || (u.status || 'active').toLowerCase() === statusFilter;
-      return matchesRole && matchesStatus;
-    });
-  }, [users, roleFilter, statusFilter]);
+  // Client view matches server-filtered rows
+  const displayedUsers = users;
 
   // Summary counts
   const stats = useMemo(() => {
+    if (summaryCounts) {
+      return {
+        total: summaryCounts.total ?? total,
+        active: summaryCounts.active ?? 0,
+        blocked: summaryCounts.blocked ?? 0,
+        admins: summaryCounts.admins ?? 0,
+      };
+    }
     const activeCount = users.filter((u) => (u.status || 'active').toLowerCase() === 'active').length;
     const blockedCount = users.filter((u) => ['inactive', 'banned'].includes((u.status || '').toLowerCase())).length;
-    const adminCount = users.filter((u) => (u.role || '').toLowerCase() === 'admin').length;
+    const adminCount = users.filter((u) => ['admin', 'city_vet_admin'].includes((u.role || '').toLowerCase())).length;
     return {
       total: total || users.length,
       active: activeCount,
       blocked: blockedCount,
       admins: adminCount,
     };
-  }, [users, total]);
+  }, [summaryCounts, users, total]);
 
   const formatLastLogin = (iso) => {
     if (!iso) return 'Never logged in';
@@ -452,7 +477,7 @@ const UserManagement = () => {
           gap: '14px',
           alignItems: 'center',
           flexWrap: 'wrap',
-          backgroundColor: '#fffdf5'
+          backgroundColor: '#f4f7f4'
         }}>
           {/* Search Box */}
           <div style={{ position: 'relative', flex: 1, minWidth: '260px' }}>
@@ -470,7 +495,10 @@ const UserManagement = () => {
               type="text"
               placeholder="Search by farm operator name, email, or ID..."
               value={query}
-              onChange={(e) => setQuery(e.target.value)}
+              onChange={(e) => {
+                setQuery(e.target.value);
+                setPage(1);
+              }}
               style={{
                 width: '100%',
                 padding: '9px 12px 9px 38px',
@@ -490,7 +518,10 @@ const UserManagement = () => {
             <span style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 600 }}>Role:</span>
             <select
               value={roleFilter}
-              onChange={(e) => setRoleFilter(e.target.value)}
+              onChange={(e) => {
+                setRoleFilter(e.target.value);
+                setPage(1);
+              }}
               style={{
                 padding: '8px 12px',
                 borderRadius: '8px',
@@ -503,10 +534,11 @@ const UserManagement = () => {
               }}
             >
               <option value="all">All Roles</option>
-              <option value="admin">System Admin</option>
-              <option value="user">Backyard Farmer</option>
-              <option value="veterinarian">Veterinary Officer</option>
-              <option value="moderator">Field Researcher</option>
+              {roles.map((r) => (
+                <option key={r.value} value={r.value}>
+                  {r.label}
+                </option>
+              ))}
             </select>
           </div>
 
@@ -515,7 +547,10 @@ const UserManagement = () => {
             <span style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 600 }}>Login Status:</span>
             <select
               value={statusFilter}
-              onChange={(e) => setStatusFilter(e.target.value)}
+              onChange={(e) => {
+                setStatusFilter(e.target.value);
+                setPage(1);
+              }}
               style={{
                 padding: '8px 12px',
                 borderRadius: '8px',
@@ -555,7 +590,7 @@ const UserManagement = () => {
                 const currentStatus = (user.status || 'active').toLowerCase();
                 const isBlocked = ['inactive', 'banned'].includes(currentStatus);
                 const currentRole = (user.role || 'user').toLowerCase();
-                const isUserAdmin = currentRole === 'admin';
+                const isUserAdmin = ['admin', 'city_vet_admin'].includes(currentRole);
                 const isSaving = savingUserId === userId;
 
                 return (
@@ -567,12 +602,12 @@ const UserManagement = () => {
                           width: '40px',
                           height: '40px',
                           borderRadius: '10px',
-                          backgroundColor: isUserAdmin ? '#fef9c3' : '#ecfdf5',
-                          border: `1px solid ${isUserAdmin ? '#eab308' : '#a7f3d0'}`,
+                          backgroundColor: isUserAdmin ? '#fef9c3' : '#e8f5e9',
+                          border: `1px solid ${isUserAdmin ? '#fdb813' : '#a5d6a7'}`,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          color: isUserAdmin ? '#854d0e' : '#047857',
+                          color: isUserAdmin ? '#854d0e' : '#1b5e20',
                           fontWeight: 'bold',
                           fontSize: '0.95rem',
                           flexShrink: 0
@@ -600,9 +635,9 @@ const UserManagement = () => {
                                 fontSize: '0.7rem',
                                 padding: '2px 6px',
                                 borderRadius: '4px',
-                                backgroundColor: '#ecfdf5',
-                                border: '1px solid #a7f3d0',
-                                color: '#047857',
+                                backgroundColor: '#e8f5e9',
+                                border: '1px solid #a5d6a7',
+                                color: '#1b5e20',
                                 fontWeight: 700
                               }}>
                                 YOU
@@ -619,23 +654,29 @@ const UserManagement = () => {
                       </div>
                     </td>
 
-                    {/* Role & Access (Change role between admin and user) */}
+                    {/* Role & Access (Change role across operator tiers) */}
                     <td>
                       <div style={{ display: 'flex', flexDirection: 'column', gap: '6px' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
                           <select
+                            aria-label={`Role for ${user.name || user.email || userId}`}
                             value={currentRole}
-                            onChange={(e) => handleUpdateUser(userId, { role: e.target.value }, `Role updated to ${e.target.value}`)}
-                            disabled={isSaving}
+                            onChange={(e) => {
+                              const nextRole = e.target.value;
+                              const label = roles.find((r) => r.value === nextRole)?.label || nextRole;
+                              handleUpdateUser(userId, { role: nextRole }, `Role changed to ${label} for ${user.name || user.email}`);
+                            }}
+                            disabled={isSaving || isSelf}
+                            title={isSelf ? 'Cannot modify your own active admin role' : 'Change operator role'}
                             style={{
                               padding: '6px 10px',
                               borderRadius: '7px',
                               border: '1px solid var(--admin-border-subtle)',
                               backgroundColor: isUserAdmin ? '#fef9c3' : '#ffffff',
-                              color: isUserAdmin ? '#854d0e' : '#047857',
+                              color: isUserAdmin ? '#854d0e' : '#1b5e20',
                               fontWeight: 700,
                               fontSize: '0.82rem',
-                              cursor: 'pointer',
+                              cursor: isSelf ? 'not-allowed' : 'pointer',
                               outline: 'none'
                             }}
                           >
@@ -651,21 +692,21 @@ const UserManagement = () => {
                         <div>
                           <button
                             onClick={() => toggleUserRole(user)}
-                            disabled={isSaving}
+                            disabled={isSaving || isSelf}
                             style={{
                               background: 'transparent',
                               border: 'none',
-                              color: isUserAdmin ? '#b45309' : '#0369a1',
+                              color: isSelf ? '#94a3b8' : isUserAdmin ? '#b45309' : '#0038a8',
                               fontSize: '0.74rem',
                               fontWeight: 600,
-                              cursor: 'pointer',
+                              cursor: isSelf ? 'not-allowed' : 'pointer',
                               padding: '2px 0',
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: '4px',
-                              textDecoration: 'underline'
+                              textDecoration: isSelf ? 'none' : 'underline'
                             }}
-                            title={isUserAdmin ? 'Demote admin to user' : 'Promote user to administrator'}
+                            title={isSelf ? 'Cannot change your own active admin role' : isUserAdmin ? 'Demote admin to user' : 'Promote user to administrator'}
                           >
                             <ArrowUpDown size={12} />
                             {isUserAdmin ? 'Demote to User' : 'Make Admin'}

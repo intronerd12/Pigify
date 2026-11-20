@@ -23,7 +23,7 @@ const ProtectedRoute = () => {
         return;
       }
 
-      if (user.role !== 'admin') {
+      if (!['admin', 'city_vet_admin'].includes(String(user.role || '').toLowerCase())) {
         if (!cancelled) setState({ loading: false, allowed: false, redirectTo: '/home' });
         return;
       }

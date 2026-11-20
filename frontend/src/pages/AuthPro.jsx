@@ -338,7 +338,7 @@ function AuthPro() {
       }
       window.dispatchEvent(new CustomEvent('pigify:user-updated', { detail: { user: synced } }));
       toast.success(`Welcome back, ${synced.name || 'User'}!`);
-      navigate(synced.role === 'admin' ? '/admin' : '/home');
+      navigate(['admin', 'city_vet_admin'].includes(String(synced.role || '').toLowerCase()) ? '/admin' : '/home');
       return synced;
 
     } else {
@@ -373,7 +373,7 @@ function AuthPro() {
         }
         window.dispatchEvent(new CustomEvent('pigify:user-updated', { detail: { user: synced } }));
         toast.success(`Welcome to Pigify, ${synced.name || name}!`);
-        navigate(synced.role === 'admin' ? '/admin' : '/home');
+        navigate(['admin', 'city_vet_admin'].includes(String(synced.role || '').toLowerCase()) ? '/admin' : '/home');
         return synced;
       }
 
@@ -535,7 +535,7 @@ function AuthPro() {
       }
       window.dispatchEvent(new CustomEvent('pigify:user-updated', { detail: { user: finalUser } }));
       toast.success(`Welcome back, ${finalUser.name}!`);
-      navigate(finalUser.role === 'admin' ? '/admin' : '/home');
+      navigate(['admin', 'city_vet_admin'].includes(String(finalUser.role || '').toLowerCase()) ? '/admin' : '/home');
     } catch (error) {
       console.error('Social Auth Error:', error);
       if (error.code === 'auth/popup-closed-by-user') {

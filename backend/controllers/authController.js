@@ -1,3 +1,4 @@
+const jwt = require('jsonwebtoken');
 const { supabaseAdmin, verifySupabaseToken } = require('../config/supabase');
 const { isBlockedAccountStatus, normalizeStatus, getAccountStatusMessage } = require('../utils/accountStatus');
 
@@ -250,6 +251,14 @@ const socialLogin = async (req, res) => {
           });
         }
 
+        const issuedToken = process.env.JWT_SECRET
+          ? jwt.sign(
+              { id: profile.id, email: cleanEmail, provider: 'firebase_google' },
+              process.env.JWT_SECRET,
+              { expiresIn: '7d' }
+            )
+          : socialToken;
+
         return res.status(200).json({
           _id: profile.id,
           id: profile.id,
@@ -260,8 +269,8 @@ const socialLogin = async (req, res) => {
           status: profile.status || 'active',
           email_verified: true,
           authProvider: 'firebase_google',
-          token: socialToken,
-          supabaseToken: socialToken,
+          token: issuedToken,
+          supabaseToken: issuedToken,
         });
       }
     }

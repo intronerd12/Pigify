@@ -152,7 +152,7 @@ function Home() {
 
     try {
       const userData = JSON.parse(userStr);
-      if (userData.role === 'admin') {
+      if (['admin', 'city_vet_admin'].includes(String(userData.role || '').toLowerCase())) {
         navigate('/admin');
       } else {
         setUser(userData);

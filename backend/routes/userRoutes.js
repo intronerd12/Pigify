@@ -8,7 +8,7 @@ const upload = require('../middleware/uploadMiddleware');
 const requireAdminOrSelf = (req, res, next) => {
   const targetId = String(req.params.id || '').trim();
   const requesterId = String(req.user?.id || req.user?._id || '').trim();
-  const isAdmin = req.user?.role === 'admin';
+  const isAdmin = ['admin', 'city_vet_admin'].includes(String(req.user?.role || '').toLowerCase());
   const isSocialOrDemo =
     Boolean(req.user?.isSocialSession) ||
     requesterId.startsWith('firebase-google-') ||
