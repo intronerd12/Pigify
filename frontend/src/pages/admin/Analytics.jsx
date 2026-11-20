@@ -49,7 +49,7 @@ const GRADE_COLORS = {
   B: '#3b82f6',
   C: '#f59e0b',
   D: '#f97316',
-  E: '#f43f5e',
+  E: '#dc2626',
   UNKNOWN: '#64748b',
 };
 
@@ -110,10 +110,10 @@ const Analytics = () => {
     // Standard Swine THI formula: 0.8 * T + (RH / 100) * (T - 14.4) + 46.4
     const thi = Math.round(0.8 * temp + (rh / 100) * (temp - 14.4) + 46.4);
     let status = 'Normal Comfort';
-    let color = '#10b981';
+    let color = '#059669';
     if (thi >= 84) {
       status = 'Emergency Heat Stress';
-      color = '#f43f5e';
+      color = '#dc2626';
     } else if (thi >= 79) {
       status = 'Danger Level';
       color = '#f97316';
@@ -442,22 +442,22 @@ const Analytics = () => {
                     <stop offset="100%" stopColor="#10b981" stopOpacity={0.02} />
                   </linearGradient>
                 </defs>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.08)" vertical={false} />
                 <XAxis dataKey="label" stroke="#64748b" tickLine={false} axisLine={false} />
                 <YAxis stroke="#64748b" tickLine={false} axisLine={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0e172a',
-                    border: '1px solid rgba(255,255,255,0.15)',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #fde68a',
                     borderRadius: '8px',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.85rem'
                   }}
                 />
                 <Legend />
-                <Area type="monotone" dataKey="scans" stroke="#10b981" fill="url(#scanFill)" name="Total Scans" />
-                <Line type="monotone" dataKey="mobileScans" stroke="#38bdf8" strokeWidth={2} dot={false} name="Mobile Pen" />
-                <Line type="monotone" dataKey="webScans" stroke="#8b5cf6" strokeWidth={2} dot={false} name="Web Lab" />
+                <Area type="monotone" dataKey="scans" stroke="#ca8a04" fill="url(#scanFill)" name="Total Scans" />
+                <Line type="monotone" dataKey="mobileScans" stroke="#0284c7" strokeWidth={2} dot={false} name="Mobile Pen" />
+                <Line type="monotone" dataKey="webScans" stroke="#059669" strokeWidth={2} dot={false} name="Web Lab" />
               </AreaChart>
             </ResponsiveContainer>
           </div>
@@ -468,7 +468,7 @@ const Analytics = () => {
           <div className="admin-card-header">
             <div>
               <h2 className="admin-card-title">
-                <ShieldCheck size={18} color="#38bdf8" />
+                <ShieldCheck size={18} color="#ca8a04" />
                 Severity Level Distribution
               </h2>
               <p className="admin-card-desc">Case distribution from Grade A (Healthy) to Grade E (Severe)</p>
@@ -477,15 +477,15 @@ const Analytics = () => {
           <div style={{ width: '100%', height: 260 }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={gradeBars}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.08)" vertical={false} />
                 <XAxis dataKey="grade" stroke="#64748b" tickLine={false} axisLine={false} />
                 <YAxis stroke="#64748b" tickLine={false} axisLine={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0e172a',
-                    border: '1px solid rgba(255,255,255,0.15)',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #fde68a',
                     borderRadius: '8px',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.85rem'
                   }}
                 />
@@ -507,7 +507,7 @@ const Analytics = () => {
           <div className="admin-card-header">
             <div>
               <h2 className="admin-card-title">
-                <ShieldAlert size={18} color="#f43f5e" />
+                <ShieldAlert size={18} color="#dc2626" />
                 Swine Disease Signal Frequency
               </h2>
               <p className="admin-card-desc">Active cases detected by the YOLO classification pipeline</p>
@@ -516,19 +516,19 @@ const Analytics = () => {
           <div style={{ width: '100%', height: 240 }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={diseaseSignalBars} layout="vertical">
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" horizontal={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.08)" horizontal={false} />
                 <XAxis type="number" stroke="#64748b" tickLine={false} axisLine={false} />
                 <YAxis dataKey="name" type="category" stroke="#64748b" tickLine={false} axisLine={false} width={150} tick={{ fontSize: 11 }} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0e172a',
-                    border: '1px solid rgba(255,255,255,0.15)',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #fde68a',
                     borderRadius: '8px',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.85rem'
                   }}
                 />
-                <Bar dataKey="value" fill="#f43f5e" radius={[0, 6, 6, 0]} name="Diagnosed Pigs" />
+                <Bar dataKey="value" fill="#dc2626" radius={[0, 6, 6, 0]} name="Diagnosed Pigs" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -539,7 +539,7 @@ const Analytics = () => {
           <div className="admin-card-header">
             <div>
               <h2 className="admin-card-title">
-                <CloudSun size={18} color="#f59e0b" />
+                <CloudSun size={18} color="#d97706" />
                 Swine THI & Heat Stress Surveillance
               </h2>
               <p className="admin-card-desc">Temperature-Humidity Index correlation with dermal flare-ups</p>
@@ -547,15 +547,15 @@ const Analytics = () => {
           </div>
 
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(2, 1fr)', gap: '12px', marginBottom: '16px' }}>
-            <div style={{ padding: '14px', borderRadius: '10px', background: 'var(--admin-bg-elevated)', border: '1px solid var(--admin-border-subtle)' }}>
-              <div style={{ fontSize: '0.74rem', color: '#94a3b8' }}>Ambient Pen Temp</div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#ffffff', fontFamily: 'var(--admin-font-mono)', marginTop: '2px' }}>
+            <div style={{ padding: '14px', borderRadius: '10px', background: '#fffdf5', border: '1px solid var(--admin-border-subtle)' }}>
+              <div style={{ fontSize: '0.74rem', color: '#475569' }}>Ambient Pen Temp</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0f172a', fontFamily: 'var(--admin-font-mono)', marginTop: '2px' }}>
                 {weather?.temperature ?? 31.4}°C
               </div>
             </div>
-            <div style={{ padding: '14px', borderRadius: '10px', background: 'var(--admin-bg-elevated)', border: '1px solid var(--admin-border-subtle)' }}>
-              <div style={{ fontSize: '0.74rem', color: '#94a3b8' }}>Relative Humidity</div>
-              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#38bdf8', fontFamily: 'var(--admin-font-mono)', marginTop: '2px' }}>
+            <div style={{ padding: '14px', borderRadius: '10px', background: '#fffdf5', border: '1px solid var(--admin-border-subtle)' }}>
+              <div style={{ fontSize: '0.74rem', color: '#475569' }}>Relative Humidity</div>
+              <div style={{ fontSize: '1.6rem', fontWeight: 800, color: '#0284c7', fontFamily: 'var(--admin-font-mono)', marginTop: '2px' }}>
                 {weather?.humidity ?? 78}%
               </div>
             </div>
@@ -564,17 +564,17 @@ const Analytics = () => {
           <div style={{
             padding: '14px',
             borderRadius: '10px',
-            background: 'rgba(245, 158, 11, 0.08)',
-            border: '1px solid rgba(245, 158, 11, 0.25)',
+            background: '#fef9c3',
+            border: '1px solid #fde047',
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'space-between'
           }}>
             <div>
-              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#fbbf24', textTransform: 'uppercase' }}>
+              <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#854d0e', textTransform: 'uppercase' }}>
                 Swine Heat Stress Index (THI)
               </div>
-              <div style={{ fontSize: '0.85rem', color: '#e2e8f0', marginTop: '2px' }}>
+              <div style={{ fontSize: '0.85rem', color: '#0f172a', marginTop: '2px', fontWeight: 600 }}>
                 {swineThi ? `${swineThi.value} · ${swineThi.status}` : '81 · Danger Level (Elevated Risk)'}
               </div>
             </div>
@@ -583,15 +583,15 @@ const Analytics = () => {
               fontWeight: 800,
               padding: '4px 10px',
               borderRadius: '6px',
-              background: 'rgba(245, 158, 11, 0.2)',
-              color: '#fbbf24',
-              border: '1px solid rgba(245, 158, 11, 0.35)'
+              background: '#facc15',
+              color: '#0f172a',
+              border: '1px solid #eab308'
             }}>
               Pen Cooling Advised
             </span>
           </div>
 
-          <div style={{ fontSize: '0.78rem', color: '#94a3b8', marginTop: '12px', lineHeight: '1.45' }}>
+          <div style={{ fontSize: '0.78rem', color: '#475569', marginTop: '12px', lineHeight: '1.45' }}>
             High humidity (&gt;75%) coupled with temperatures above 30°C delays dermal recovery in pigs and promotes bacterial growth (*S. hyicus*).
           </div>
         </div>
@@ -604,7 +604,7 @@ const Analytics = () => {
           <div className="admin-card-header">
             <div>
               <h2 className="admin-card-title">
-                <Cpu size={18} color="#8b5cf6" />
+                <Cpu size={18} color="#ca8a04" />
                 Lesion Area (%) vs Detection Confidence (%)
               </h2>
               <p className="admin-card-desc">Model confidence stability across varying lesion surface ratios</p>
@@ -613,16 +613,16 @@ const Analytics = () => {
           <div style={{ width: '100%', height: 260 }}>
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 10, right: 20, bottom: 20, left: 10 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.08)" vertical={false} />
                 <XAxis type="number" dataKey="lesionArea" name="Lesion Area %" stroke="#64748b" tickLine={false} axisLine={false} unit="%" />
                 <YAxis type="number" dataKey="confidence" name="Model Confidence %" stroke="#64748b" tickLine={false} axisLine={false} domain={[75, 100]} unit="%" />
                 <Tooltip
                   cursor={{ strokeDasharray: '3 3' }}
                   contentStyle={{
-                    backgroundColor: '#0e172a',
-                    border: '1px solid rgba(255,255,255,0.15)',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #fde68a',
                     borderRadius: '8px',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.85rem'
                   }}
                 />
@@ -639,7 +639,7 @@ const Analytics = () => {
                     { lesionArea: 10, confidence: 93 },
                     { lesionArea: 18, confidence: 96 },
                   ]}
-                  fill="#8b5cf6"
+                  fill="#ca8a04"
                 />
               </ScatterChart>
             </ResponsiveContainer>
@@ -651,7 +651,7 @@ const Analytics = () => {
           <div className="admin-card-header">
             <div>
               <h2 className="admin-card-title">
-                <Activity size={18} color="#10b981" />
+                <Activity size={18} color="#059669" />
                 Inference Latency (ms) vs Image Size (MB)
               </h2>
               <p className="admin-card-desc">Sub-150ms target benchmark verification on field edge uploads</p>
@@ -660,16 +660,16 @@ const Analytics = () => {
           <div style={{ width: '100%', height: 260 }}>
             <ResponsiveContainer width="100%" height="100%">
               <ScatterChart margin={{ top: 10, right: 20, bottom: 20, left: 10 }}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.08)" vertical={false} />
                 <XAxis type="number" dataKey="imageSize" name="Image Size" stroke="#64748b" tickLine={false} axisLine={false} unit="MB" />
                 <YAxis type="number" dataKey="latency" name="Inference Speed" stroke="#64748b" tickLine={false} axisLine={false} unit="ms" />
                 <Tooltip
                   cursor={{ strokeDasharray: '3 3' }}
                   contentStyle={{
-                    backgroundColor: '#0e172a',
-                    border: '1px solid rgba(255,255,255,0.15)',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #fde68a',
                     borderRadius: '8px',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.85rem'
                   }}
                 />
@@ -684,7 +684,7 @@ const Analytics = () => {
                     { imageSize: 0.9, latency: 110 },
                     { imageSize: 1.4, latency: 135 },
                   ]}
-                  fill="#10b981"
+                  fill="#059669"
                 />
               </ScatterChart>
             </ResponsiveContainer>

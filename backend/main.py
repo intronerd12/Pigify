@@ -12,11 +12,15 @@ from fastapi.middleware.cors import CORSMiddleware
 from PIL import Image, ImageOps
 from pydantic import BaseModel
 
+from cctv_engine import router as cctv_router
+
 app = FastAPI(
     title="Pigify Swine Disease & Clinical Lesion AI Vision System",
     description="Deep learning and clinical computer-vision system for early detection of swine diseases and skin lesions in backyard farms.",
     version="2.0.0",
 )
+
+app.include_router(cctv_router, prefix="/cctv", tags=["CCTV Pipeline"])
 
 app.add_middleware(
     CORSMiddleware,

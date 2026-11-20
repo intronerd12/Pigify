@@ -29,8 +29,8 @@ const { width } = Dimensions.get('window');
 
 export default function UserScreen({ navigation, user, onLogout }) {
   const insets = useSafeAreaInsets();
-  const { theme, isDark, setTheme, toggleTheme, colors } = useTheme();
-  const styles = useMemo(() => createStyles(colors, isDark), [colors, isDark]);
+  const { colors } = useTheme();
+  const styles = useMemo(() => createStyles(colors), [colors]);
 
   const [logoutVisible, setLogoutVisible] = useState(false);
 
@@ -247,10 +247,10 @@ export default function UserScreen({ navigation, user, onLogout }) {
             <View
               style={[
                 styles.statIconBox,
-                { backgroundColor: isDark ? 'rgba(56, 189, 248, 0.12)' : 'rgba(14, 165, 233, 0.12)' },
+                { backgroundColor: 'rgba(2, 132, 199, 0.1)' },
               ]}
             >
-              <Ionicons name="scan-outline" size={18} color={isDark ? '#38BDF8' : '#0284C7'} />
+              <Ionicons name="scan-outline" size={18} color="#0284C7" />
             </View>
             <Text style={styles.statNumber}>48</Text>
             <Text style={styles.statLabel}>Scans</Text>
@@ -260,7 +260,7 @@ export default function UserScreen({ navigation, user, onLogout }) {
             <View
               style={[
                 styles.statIconBox,
-                { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.12)' : 'rgba(5, 150, 105, 0.12)' },
+                { backgroundColor: 'rgba(5, 150, 105, 0.1)' },
               ]}
             >
               <Ionicons name="pulse" size={18} color={colors.emerald} />
@@ -273,253 +273,85 @@ export default function UserScreen({ navigation, user, onLogout }) {
             <View
               style={[
                 styles.statIconBox,
-                { backgroundColor: isDark ? 'rgba(244, 63, 94, 0.12)' : 'rgba(225, 29, 72, 0.12)' },
+                { backgroundColor: colors.goldSoft },
               ]}
             >
-              <Ionicons name="ribbon-outline" size={18} color={colors.primaryHover} />
+              <Ionicons name="ribbon-outline" size={18} color={colors.primary} />
             </View>
             <Text style={styles.statNumber}>Grade A</Text>
             <Text style={styles.statLabel}>Optimal</Text>
           </View>
         </View>
 
-        {/* ── APPEARANCE & THEME SECTION (PROFESSIONAL THEME PICKER) ── */}
+        {/* ── APPEARANCE SECTION (LUNA, LA UNION LIGHT EDITION) ── */}
         <View style={styles.appearanceSection}>
           <View style={styles.appearanceHeaderRow}>
             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
               <Ionicons
-                name={isDark ? 'moon' : 'sunny'}
+                name="sunny"
                 size={15}
-                color={colors.primaryHover}
+                color={colors.primary}
                 style={{ marginRight: 6 }}
               />
-              <Text style={styles.sectionHeaderTitle}>APPEARANCE & THEME</Text>
+              <Text style={styles.sectionHeaderTitle}>STUDY VISUAL THEME</Text>
             </View>
             <View
               style={[
                 styles.themeStatusBadge,
                 {
-                  backgroundColor: isDark
-                    ? 'rgba(168, 85, 247, 0.14)'
-                    : 'rgba(245, 158, 11, 0.14)',
-                  borderColor: isDark
-                    ? 'rgba(168, 85, 247, 0.35)'
-                    : 'rgba(245, 158, 11, 0.35)',
+                  backgroundColor: colors.goldSoft,
+                  borderColor: colors.goldBorder,
                 },
               ]}
             >
               <View
                 style={[
                   styles.themeBadgeDot,
-                  { backgroundColor: isDark ? '#C084FC' : '#F59E0B' },
+                  { backgroundColor: colors.primaryHover },
                 ]}
               />
               <Text
                 style={[
                   styles.themeStatusBadgeText,
-                  { color: isDark ? '#C084FC' : '#D97706' },
+                  { color: colors.primaryDark },
                 ]}
               >
-                {isDark ? 'DARK TELEMETRY' : 'DAYLIGHT MODE'}
+                LUNA LIGHT MODE
               </Text>
             </View>
           </View>
 
-          {/* Theme Visual Preview Dual Cards */}
-          <View style={styles.themeCardsRow}>
-            {/* Dark Mode Card */}
-            <TouchableOpacity
-              style={[
-                styles.themeOptionCard,
-                isDark && styles.themeOptionCardActive,
-                {
-                  borderColor: isDark ? colors.primary : colors.borderCard,
-                  backgroundColor: isDark
-                    ? isDark
-                      ? 'rgba(244, 63, 94, 0.08)'
-                      : colors.bgCard
-                    : colors.bgCard,
-                },
-              ]}
-              onPress={() => setTheme('dark')}
-              activeOpacity={0.82}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: isDark }}
-              accessibilityLabel="Dark Telemetry Mode"
-            >
-              {/* Miniature Dark Mode UI Preview Mockup */}
-              <View style={styles.mockupContainerDark}>
-                <View style={styles.mockupHeaderDark}>
-                  <View style={styles.mockupDotsRow}>
-                    <View style={[styles.mockupDot, { backgroundColor: '#EF4444' }]} />
-                    <View style={[styles.mockupDot, { backgroundColor: '#F59E0B' }]} />
-                    <View style={[styles.mockupDot, { backgroundColor: '#10B981' }]} />
-                  </View>
-                  <View style={styles.mockupStatusPillDark} />
+          <View style={styles.lunaThemeCard}>
+            <View style={styles.mockupContainerLight}>
+              <View style={styles.mockupHeaderLight}>
+                <View style={styles.mockupDotsRow}>
+                  <View style={[styles.mockupDot, { backgroundColor: '#FACC15' }]} />
+                  <View style={[styles.mockupDot, { backgroundColor: '#0F172A' }]} />
+                  <View style={[styles.mockupDot, { backgroundColor: '#059669' }]} />
                 </View>
-                <View style={styles.mockupBodyDark}>
-                  <View style={styles.mockupAccentLineDark} />
-                  <View style={styles.mockupCardDark}>
-                    <View style={styles.mockupMiniIconDark} />
-                    <View style={{ flex: 1 }}>
-                      <View style={styles.mockupTextDark1} />
-                      <View style={styles.mockupTextDark2} />
-                    </View>
+                <View style={styles.mockupStatusPillLight} />
+              </View>
+              <View style={styles.mockupBodyLight}>
+                <View style={styles.mockupAccentLineLight} />
+                <View style={styles.mockupCardLight}>
+                  <View style={styles.mockupMiniIconLight} />
+                  <View style={{ flex: 1 }}>
+                    <View style={styles.mockupTextLight1} />
+                    <View style={styles.mockupTextLight2} />
                   </View>
                 </View>
               </View>
+            </View>
 
-              {/* Theme Meta Info */}
-              <View style={styles.themeOptionMeta}>
-                <View style={{ flex: 1, marginRight: 8 }}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 2 }}>
-                    <Ionicons
-                      name="moon"
-                      size={13}
-                      color={isDark ? colors.primaryHover : colors.textMuted}
-                      style={{ marginRight: 5 }}
-                    />
-                    <Text
-                      style={[
-                        styles.themeOptionTitle,
-                        isDark && { color: colors.textMain, fontWeight: '800' },
-                      ]}
-                    >
-                      Dark Mode
-                    </Text>
-                  </View>
-                  <Text style={styles.themeOptionSubtitle}>OLED night contrast</Text>
-                </View>
-
-                {/* Selection Radio Circle */}
-                <View
-                  style={[
-                    styles.radioCircle,
-                    isDark && {
-                      borderColor: colors.primary,
-                      backgroundColor: colors.primary,
-                    },
-                  ]}
-                >
-                  {isDark && <Ionicons name="checkmark" size={12} color="#FFFFFF" />}
-                </View>
+            <View style={{ flex: 1, marginLeft: 12 }}>
+              <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 4 }}>
+                <Ionicons name="shield-checkmark" size={14} color={colors.primary} style={{ marginRight: 6 }} />
+                <Text style={styles.lunaThemeTitle}>Luna, La Union White & Gold</Text>
               </View>
-            </TouchableOpacity>
-
-            {/* Light Mode Card */}
-            <TouchableOpacity
-              style={[
-                styles.themeOptionCard,
-                !isDark && styles.themeOptionCardActive,
-                {
-                  borderColor: !isDark ? colors.primary : colors.borderCard,
-                  backgroundColor: !isDark
-                    ? isDark
-                      ? colors.bgCard
-                      : 'rgba(225, 29, 72, 0.05)'
-                    : colors.bgCard,
-                },
-              ]}
-              onPress={() => setTheme('light')}
-              activeOpacity={0.82}
-              accessibilityRole="radio"
-              accessibilityState={{ selected: !isDark }}
-              accessibilityLabel="Daylight Mode"
-            >
-              {/* Miniature Light Mode UI Preview Mockup */}
-              <View style={styles.mockupContainerLight}>
-                <View style={styles.mockupHeaderLight}>
-                  <View style={styles.mockupDotsRow}>
-                    <View style={[styles.mockupDot, { backgroundColor: '#EF4444' }]} />
-                    <View style={[styles.mockupDot, { backgroundColor: '#F59E0B' }]} />
-                    <View style={[styles.mockupDot, { backgroundColor: '#10B981' }]} />
-                  </View>
-                  <View style={styles.mockupStatusPillLight} />
-                </View>
-                <View style={styles.mockupBodyLight}>
-                  <View style={styles.mockupAccentLineLight} />
-                  <View style={styles.mockupCardLight}>
-                    <View style={styles.mockupMiniIconLight} />
-                    <View style={{ flex: 1 }}>
-                      <View style={styles.mockupTextLight1} />
-                      <View style={styles.mockupTextLight2} />
-                    </View>
-                  </View>
-                </View>
-              </View>
-
-              {/* Theme Meta Info */}
-              <View style={styles.themeOptionMeta}>
-                <View style={{ flex: 1, marginRight: 8 }}>
-                  <View style={{ flexDirection: 'row', alignItems: 'center', marginBottom: 2 }}>
-                    <Ionicons
-                      name="sunny"
-                      size={13}
-                      color={!isDark ? colors.primary : colors.textMuted}
-                      style={{ marginRight: 5 }}
-                    />
-                    <Text
-                      style={[
-                        styles.themeOptionTitle,
-                        !isDark && { color: colors.textMain, fontWeight: '800' },
-                      ]}
-                    >
-                      Light Mode
-                    </Text>
-                  </View>
-                  <Text style={styles.themeOptionSubtitle}>Sunlight outdoor clarity</Text>
-                </View>
-
-                {/* Selection Radio Circle */}
-                <View
-                  style={[
-                    styles.radioCircle,
-                    !isDark && {
-                      borderColor: colors.primary,
-                      backgroundColor: colors.primary,
-                    },
-                  ]}
-                >
-                  {!isDark && <Ionicons name="checkmark" size={12} color="#FFFFFF" />}
-                </View>
-              </View>
-            </TouchableOpacity>
-          </View>
-
-          {/* Quick Toggle Row */}
-          <View style={styles.quickToggleCard}>
-            <View style={{ flex: 1, marginRight: 12 }}>
-              <Text style={styles.quickToggleTitle}>Tactile Theme Switch</Text>
-              <Text style={styles.quickToggleSubtitle}>
-                {isDark
-                  ? 'Optimized for low-light barn telemetry & battery saving'
-                  : 'High-contrast visibility for sunlit outdoor pen triage'}
+              <Text style={styles.lunaThemeSubtitle}>
+                Standardized high-contrast daylight palette aligned with our Luna municipal field study for crisp barn & sunlight lesion triage.
               </Text>
             </View>
-            <TouchableOpacity
-              style={[
-                styles.togglePillButton,
-                {
-                  backgroundColor: isDark
-                    ? 'rgba(244, 63, 94, 0.15)'
-                    : 'rgba(225, 29, 72, 0.12)',
-                  borderColor: isDark
-                    ? 'rgba(244, 63, 94, 0.35)'
-                    : 'rgba(225, 29, 72, 0.3)',
-                },
-              ]}
-              onPress={toggleTheme}
-              activeOpacity={0.8}
-              accessibilityRole="switch"
-              accessibilityState={{ checked: isDark }}
-            >
-              <View style={[styles.toggleThumb, { backgroundColor: colors.primary }]}>
-                <Ionicons name={isDark ? 'moon' : 'sunny'} size={12} color="#FFFFFF" />
-              </View>
-              <Text style={[styles.togglePillLabel, { color: colors.primaryHover }]}>
-                {isDark ? 'DARK' : 'LIGHT'}
-              </Text>
-            </TouchableOpacity>
           </View>
         </View>
 
@@ -565,7 +397,7 @@ export default function UserScreen({ navigation, user, onLogout }) {
           </TouchableOpacity>
         </View>
 
-        <Text style={styles.versionText}>Pigify Swine Telemetry • Dynamic Theme Engine • SDK 57</Text>
+        <Text style={styles.versionText}>Pigify Swine Telemetry • Luna, La Union Clinical Edition</Text>
       </ScrollView>
 
       {/* Backend Environment & Diagnostic Dialog */}
@@ -574,7 +406,7 @@ export default function UserScreen({ navigation, user, onLogout }) {
           visible={backendModalVisible}
           onDismiss={() => setBackendModalVisible(false)}
           style={{
-            backgroundColor: colors.dialogBg,
+            backgroundColor: '#FFFFFF',
             borderRadius: 20,
             borderWidth: 1,
             borderColor: colors.borderCard,
@@ -591,7 +423,7 @@ export default function UserScreen({ navigation, user, onLogout }) {
               {/* Active URL Status Box */}
               <View
                 style={{
-                  backgroundColor: isDark ? 'rgba(20, 29, 48, 0.9)' : '#F1F5F9',
+                  backgroundColor: colors.bgCardAlt,
                   padding: 12,
                   borderRadius: 12,
                   borderWidth: 1,
@@ -697,15 +529,9 @@ export default function UserScreen({ navigation, user, onLogout }) {
                     style={{
                       flexDirection: 'row',
                       alignItems: 'center',
-                      backgroundColor: isSelected
-                        ? isDark
-                          ? 'rgba(244, 63, 94, 0.12)'
-                          : 'rgba(225, 29, 72, 0.08)'
-                        : isDark
-                        ? 'rgba(255,255,255,0.03)'
-                        : '#F8FAFC',
+                      backgroundColor: isSelected ? colors.goldSoft : '#F8FAFC',
                       borderWidth: 1,
-                      borderColor: isSelected ? colors.primary : colors.borderCard,
+                      borderColor: isSelected ? colors.primaryHover : colors.borderCard,
                       padding: 10,
                       borderRadius: 10,
                       marginBottom: 8,
@@ -722,7 +548,7 @@ export default function UserScreen({ navigation, user, onLogout }) {
                         style={{
                           fontSize: 13,
                           fontWeight: '600',
-                          color: isSelected ? colors.primaryHover : colors.textMain,
+                          color: isSelected ? colors.primaryDark : colors.textMain,
                         }}
                       >
                         {env.name}
@@ -758,7 +584,7 @@ export default function UserScreen({ navigation, user, onLogout }) {
                   autoCorrect={false}
                   style={{
                     flex: 1,
-                    backgroundColor: isDark ? 'rgba(20, 29, 48, 0.85)' : '#F1F5F9',
+                    backgroundColor: '#FFFFFF',
                     borderWidth: 1,
                     borderColor: colors.borderCard,
                     borderRadius: 8,
@@ -771,7 +597,8 @@ export default function UserScreen({ navigation, user, onLogout }) {
                 />
                 <Button
                   mode="contained"
-                  buttonColor={colors.primary}
+                  buttonColor={colors.gold}
+                  textColor="#0F172A"
                   compact
                   onPress={handleApplyCustomUrl}
                   disabled={!customUrlInput.trim()}
@@ -825,7 +652,7 @@ export default function UserScreen({ navigation, user, onLogout }) {
           visible={logoutVisible}
           onDismiss={() => setLogoutVisible(false)}
           style={{
-            backgroundColor: isDark ? '#0D1424' : '#FFFFFF',
+            backgroundColor: '#FFFFFF',
             borderRadius: 20,
             borderWidth: 1,
             borderColor: colors.borderCard,
@@ -867,7 +694,7 @@ export default function UserScreen({ navigation, user, onLogout }) {
   );
 }
 
-const createStyles = (colors, isDark) =>
+const createStyles = (colors) =>
   StyleSheet.create({
     container: {
       flex: 1,
@@ -903,10 +730,10 @@ const createStyles = (colors, isDark) =>
       position: 'relative',
       marginBottom: 16,
       shadowColor: colors.shadowColor,
-      shadowOpacity: isDark ? 0.45 : 0.08,
+      shadowOpacity: 0.08,
       shadowRadius: 16,
       shadowOffset: { width: 0, height: 6 },
-      elevation: isDark ? 4 : 2,
+      elevation: 2,
     },
     cornerTL: {
       position: 'absolute',
@@ -916,7 +743,7 @@ const createStyles = (colors, isDark) =>
       height: 12,
       borderTopWidth: 2,
       borderLeftWidth: 2,
-      borderColor: colors.primary,
+      borderColor: colors.gold,
     },
     cornerTR: {
       position: 'absolute',
@@ -926,7 +753,7 @@ const createStyles = (colors, isDark) =>
       height: 12,
       borderTopWidth: 2,
       borderRightWidth: 2,
-      borderColor: colors.primary,
+      borderColor: colors.gold,
     },
     cornerBL: {
       position: 'absolute',
@@ -936,7 +763,7 @@ const createStyles = (colors, isDark) =>
       height: 12,
       borderBottomWidth: 2,
       borderLeftWidth: 2,
-      borderColor: colors.primary,
+      borderColor: colors.gold,
     },
     cornerBR: {
       position: 'absolute',
@@ -946,7 +773,7 @@ const createStyles = (colors, isDark) =>
       height: 12,
       borderBottomWidth: 2,
       borderRightWidth: 2,
-      borderColor: colors.primary,
+      borderColor: colors.gold,
     },
     profileHeader: {
       alignItems: 'center',
@@ -965,7 +792,7 @@ const createStyles = (colors, isDark) =>
       borderRadius: 13,
       backgroundColor: colors.primaryDark,
       borderWidth: 2,
-      borderColor: colors.bgCardSolid,
+      borderColor: '#FFFFFF',
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -983,9 +810,9 @@ const createStyles = (colors, isDark) =>
     roleChip: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: isDark ? 'rgba(16, 185, 129, 0.12)' : 'rgba(5, 150, 105, 0.12)',
+      backgroundColor: 'rgba(5, 150, 105, 0.1)',
       borderWidth: 1,
-      borderColor: isDark ? 'rgba(16, 185, 129, 0.28)' : 'rgba(5, 150, 105, 0.28)',
+      borderColor: 'rgba(5, 150, 105, 0.28)',
       paddingHorizontal: 12,
       paddingVertical: 4,
       borderRadius: 12,
@@ -1008,7 +835,7 @@ const createStyles = (colors, isDark) =>
       paddingVertical: 14,
       marginBottom: 16,
       shadowColor: colors.shadowColor,
-      shadowOpacity: isDark ? 0.3 : 0.05,
+      shadowOpacity: 0.06,
       shadowRadius: 10,
       shadowOffset: { width: 0, height: 4 },
       elevation: 2,
@@ -1041,7 +868,7 @@ const createStyles = (colors, isDark) =>
       backgroundColor: colors.borderCard,
     },
 
-    // ── Appearance & Theme Section ───────────────────
+    // ── Appearance & Study Theme Section ──────────────
     appearanceSection: {
       marginTop: 4,
       marginBottom: 14,
@@ -1072,96 +899,38 @@ const createStyles = (colors, isDark) =>
       fontWeight: '800',
       letterSpacing: 0.6,
     },
-    themeCardsRow: {
+    lunaThemeCard: {
       flexDirection: 'row',
-      gap: 12,
-      marginBottom: 10,
-    },
-    themeOptionCard: {
-      flex: 1,
-      borderRadius: 16,
+      alignItems: 'center',
+      backgroundColor: colors.bgCard,
+      borderRadius: 18,
       borderWidth: 1.5,
-      padding: 10,
+      borderColor: colors.goldBorder,
+      padding: 12,
       shadowColor: colors.shadowColor,
-      shadowOpacity: isDark ? 0.35 : 0.06,
+      shadowOpacity: 0.06,
       shadowRadius: 8,
       shadowOffset: { width: 0, height: 3 },
       elevation: 2,
     },
-    themeOptionCardActive: {
-      borderWidth: 2,
+    lunaThemeTitle: {
+      fontSize: 13.5,
+      fontWeight: '800',
+      color: colors.textMain,
     },
-    mockupContainerDark: {
-      height: 68,
-      backgroundColor: '#0B1220',
-      borderRadius: 10,
-      borderWidth: 1,
-      borderColor: 'rgba(255, 255, 255, 0.12)',
-      padding: 6,
-      marginBottom: 8,
-      overflow: 'hidden',
+    lunaThemeSubtitle: {
+      fontSize: 11.5,
+      lineHeight: 16,
+      color: colors.textMuted,
     },
-    mockupHeaderDark: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      marginBottom: 5,
-    },
-    mockupStatusPillDark: {
-      width: 22,
-      height: 4,
-      borderRadius: 2,
-      backgroundColor: 'rgba(255, 255, 255, 0.25)',
-    },
-    mockupBodyDark: {
-      flex: 1,
-      justifyContent: 'space-between',
-    },
-    mockupAccentLineDark: {
-      height: 3,
-      borderRadius: 1.5,
-      backgroundColor: '#F43F5E',
-      width: '45%',
-      marginBottom: 4,
-    },
-    mockupCardDark: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      backgroundColor: 'rgba(255, 255, 255, 0.06)',
-      borderRadius: 6,
-      padding: 4,
-      borderWidth: 0.5,
-      borderColor: 'rgba(255, 255, 255, 0.12)',
-    },
-    mockupMiniIconDark: {
-      width: 12,
-      height: 12,
-      borderRadius: 6,
-      backgroundColor: 'rgba(244, 63, 94, 0.35)',
-      marginRight: 6,
-    },
-    mockupTextDark1: {
-      height: 4,
-      borderRadius: 2,
-      backgroundColor: 'rgba(248, 250, 252, 0.75)',
-      width: '80%',
-      marginBottom: 2,
-    },
-    mockupTextDark2: {
-      height: 3,
-      borderRadius: 1.5,
-      backgroundColor: 'rgba(148, 163, 184, 0.45)',
-      width: '50%',
-    },
-
     mockupContainerLight: {
+      width: 96,
       height: 68,
-      backgroundColor: '#F1F5F9',
+      backgroundColor: '#FFFDF5',
       borderRadius: 10,
       borderWidth: 1,
-      borderColor: '#CBD5E1',
+      borderColor: '#FDE047',
       padding: 6,
-      marginBottom: 8,
       overflow: 'hidden',
     },
     mockupHeaderLight: {
@@ -1174,7 +943,7 @@ const createStyles = (colors, isDark) =>
       width: 22,
       height: 4,
       borderRadius: 2,
-      backgroundColor: '#94A3B8',
+      backgroundColor: '#CA8A04',
     },
     mockupBodyLight: {
       flex: 1,
@@ -1183,8 +952,8 @@ const createStyles = (colors, isDark) =>
     mockupAccentLineLight: {
       height: 3,
       borderRadius: 1.5,
-      backgroundColor: '#E11D48',
-      width: '45%',
+      backgroundColor: '#EAB308',
+      width: '50%',
       marginBottom: 4,
     },
     mockupCardLight: {
@@ -1194,13 +963,13 @@ const createStyles = (colors, isDark) =>
       borderRadius: 6,
       padding: 4,
       borderWidth: 0.5,
-      borderColor: '#E2E8F0',
+      borderColor: '#FDE68A',
     },
     mockupMiniIconLight: {
       width: 12,
       height: 12,
       borderRadius: 6,
-      backgroundColor: 'rgba(225, 29, 72, 0.25)',
+      backgroundColor: '#FACC15',
       marginRight: 6,
     },
     mockupTextLight1: {
@@ -1216,7 +985,6 @@ const createStyles = (colors, isDark) =>
       backgroundColor: '#64748B',
       width: '50%',
     },
-
     mockupDotsRow: {
       flexDirection: 'row',
       gap: 3,
@@ -1225,81 +993,6 @@ const createStyles = (colors, isDark) =>
       width: 4,
       height: 4,
       borderRadius: 2,
-    },
-
-    themeOptionMeta: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      paddingHorizontal: 2,
-    },
-    themeOptionTitle: {
-      fontSize: 13,
-      fontWeight: '700',
-      color: colors.textMuted,
-    },
-    themeOptionSubtitle: {
-      fontSize: 10.5,
-      color: colors.textFaint,
-    },
-    radioCircle: {
-      width: 18,
-      height: 18,
-      borderRadius: 9,
-      borderWidth: 1.5,
-      borderColor: colors.borderCard,
-      alignItems: 'center',
-      justifyContent: 'center',
-    },
-
-    quickToggleCard: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      justifyContent: 'space-between',
-      backgroundColor: colors.bgCard,
-      borderRadius: 14,
-      borderWidth: 1,
-      borderColor: colors.borderCard,
-      paddingHorizontal: 14,
-      paddingVertical: 10,
-      shadowColor: colors.shadowColor,
-      shadowOpacity: isDark ? 0.2 : 0.04,
-      shadowRadius: 6,
-      shadowOffset: { width: 0, height: 2 },
-      elevation: 1,
-    },
-    quickToggleTitle: {
-      fontSize: 12.5,
-      fontWeight: '700',
-      color: colors.textMain,
-    },
-    quickToggleSubtitle: {
-      fontSize: 10.5,
-      color: colors.textMuted,
-      marginTop: 2,
-      lineHeight: 14,
-    },
-    togglePillButton: {
-      flexDirection: 'row',
-      alignItems: 'center',
-      borderRadius: 18,
-      borderWidth: 1,
-      paddingVertical: 4,
-      paddingHorizontal: 8,
-    },
-    toggleThumb: {
-      width: 22,
-      height: 22,
-      borderRadius: 11,
-      alignItems: 'center',
-      justifyContent: 'center',
-      marginRight: 6,
-    },
-    togglePillLabel: {
-      fontSize: 11,
-      fontWeight: '800',
-      letterSpacing: 0.8,
-      marginRight: 4,
     },
 
     // ── Menu Sections ─────────────────────────────────
@@ -1321,7 +1014,7 @@ const createStyles = (colors, isDark) =>
       borderColor: colors.borderCard,
       overflow: 'hidden',
       shadowColor: colors.shadowColor,
-      shadowOpacity: isDark ? 0.35 : 0.05,
+      shadowOpacity: 0.05,
       shadowRadius: 10,
       shadowOffset: { width: 0, height: 4 },
       elevation: 2,
@@ -1336,7 +1029,9 @@ const createStyles = (colors, isDark) =>
       width: 38,
       height: 38,
       borderRadius: 12,
-      backgroundColor: isDark ? 'rgba(244, 63, 94, 0.12)' : 'rgba(225, 29, 72, 0.08)',
+      backgroundColor: colors.goldSoft,
+      borderWidth: 1,
+      borderColor: colors.goldBorder,
       alignItems: 'center',
       justifyContent: 'center',
       marginRight: 14,
@@ -1366,16 +1061,16 @@ const createStyles = (colors, isDark) =>
       flexDirection: 'row',
       alignItems: 'center',
       justifyContent: 'center',
-      backgroundColor: isDark ? 'rgba(239, 68, 68, 0.1)' : 'rgba(239, 68, 68, 0.08)',
+      backgroundColor: 'rgba(220, 38, 38, 0.08)',
       borderWidth: 1,
-      borderColor: 'rgba(239, 68, 68, 0.3)',
+      borderColor: 'rgba(220, 38, 38, 0.28)',
       borderRadius: 16,
       paddingVertical: 14,
     },
     logoutText: {
       fontSize: 14,
       fontWeight: '700',
-      color: '#EF4444',
+      color: '#DC2626',
     },
     versionText: {
       fontSize: 11,

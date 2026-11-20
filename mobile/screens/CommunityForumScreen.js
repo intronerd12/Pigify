@@ -163,11 +163,11 @@ const UserAvatar = ({ url, name, size = 36 }) => {
         width: size,
         height: size,
         borderRadius: size / 2,
-        backgroundColor: 'rgba(244, 63, 94, 0.18)',
+        backgroundColor: '#FEF9C3',
         alignItems: 'center',
         justifyContent: 'center',
         borderWidth: 1,
-        borderColor: 'rgba(244, 63, 94, 0.35)',
+        borderColor: '#FACC15',
         overflow: 'hidden',
       }}
     >
@@ -178,7 +178,7 @@ const UserAvatar = ({ url, name, size = 36 }) => {
           onError={() => setImgError(true)}
         />
       ) : (
-        <Text style={{ color: '#fb7185', fontWeight: '800', fontSize: size * 0.42 }}>
+        <Text style={{ color: '#854D0E', fontWeight: '800', fontSize: size * 0.42 }}>
           {initial}
         </Text>
       )}
@@ -330,7 +330,7 @@ export default function CommunityForumScreen({ route, navigation, user }) {
         if (cached) {
           setCurrentUser((prev) => ({ ...prev, avatar: cached }));
         }
-      }).catch(() => {});
+      }).catch(() => { });
     }
   }, [user]);
 
@@ -700,7 +700,7 @@ export default function CommunityForumScreen({ route, navigation, user }) {
                 style={styles.headerActionBtn}
                 hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }}
               >
-                <Ionicons name="trash-outline" size={16} color="#F43F5E" />
+                <Ionicons name="trash-outline" size={16} color="#DC2626" />
               </TouchableOpacity>
             )}
           </View>
@@ -714,7 +714,7 @@ export default function CommunityForumScreen({ route, navigation, user }) {
           <View style={styles.scanAttachment}>
             <View style={styles.scanAttachmentHeader}>
               <View style={styles.scanTypeRow}>
-                <Ionicons name="scan" size={14} color="#fb7185" />
+                <Ionicons name="scan" size={14} color="#B45309" />
                 <Text style={styles.scanConditionTitle}>
                   {scan.condition || scan.details || 'Swine Dermis Inspection'}
                 </Text>
@@ -838,9 +838,9 @@ export default function CommunityForumScreen({ route, navigation, user }) {
                 style={styles.sendCommentBtn}
               >
                 {commentingPostId === postId ? (
-                  <ActivityIndicator size="small" color="#FFFFFF" />
+                  <ActivityIndicator size="small" color="#0F172A" />
                 ) : (
-                  <Ionicons name="send" size={15} color="#FFFFFF" />
+                  <Ionicons name="send" size={15} color="#0F172A" />
                 )}
               </TouchableOpacity>
             </View>
@@ -862,7 +862,7 @@ export default function CommunityForumScreen({ route, navigation, user }) {
             style={styles.backBtn}
             activeOpacity={0.7}
           >
-            <Ionicons name="arrow-back" size={20} color="#f8fafc" />
+            <Ionicons name="arrow-back" size={20} color="#0F172A" />
           </TouchableOpacity>
           <View style={styles.headerTitleWrap}>
             <View style={styles.brandRow}>
@@ -876,7 +876,7 @@ export default function CommunityForumScreen({ route, navigation, user }) {
             style={styles.notifBtn}
             activeOpacity={0.75}
           >
-            <Ionicons name="notifications" size={18} color="#f8fafc" />
+            <Ionicons name="notifications" size={18} color="#0F172A" />
             {unreadCount > 0 && (
               <View style={styles.notifBadge}>
                 <Text style={styles.notifBadgeText}>{unreadCount > 9 ? '9+' : unreadCount}</Text>
@@ -896,7 +896,7 @@ export default function CommunityForumScreen({ route, navigation, user }) {
           <RefreshControl
             refreshing={refreshing}
             onRefresh={() => loadData({ silent: true })}
-            tintColor="#f43f5e"
+            tintColor="#CA8A04"
           />
         }
         ListHeaderComponent={
@@ -999,12 +999,12 @@ export default function CommunityForumScreen({ route, navigation, user }) {
                           <Ionicons
                             name={isSel ? 'checkmark-circle' : 'scan'}
                             size={14}
-                            color={isSel ? '#fb7185' : '#64748b'}
+                            color={isSel ? '#B45309' : '#64748b'}
                           />
                           <Text
                             style={[
                               styles.scanChipText,
-                              isSel && { color: '#f8fafc', fontWeight: '700' },
+                              isSel && { color: '#0F172A', fontWeight: '700' },
                             ]}
                           >
                             {s.condition || s.details || 'Diagnostic Scan'}
@@ -1028,16 +1028,16 @@ export default function CommunityForumScreen({ route, navigation, user }) {
                   activeOpacity={0.85}
                 >
                   <LinearGradient
-                    colors={['#f43f5e', '#be123c']}
+                    colors={['#FDE047', '#FACC15']}
                     start={{ x: 0, y: 0 }}
                     end={{ x: 1, y: 0 }}
                     style={styles.publishGradient}
                   >
                     {posting ? (
-                      <ActivityIndicator size="small" color="#FFFFFF" />
+                      <ActivityIndicator size="small" color="#0F172A" />
                     ) : (
                       <>
-                        <Ionicons name="send" size={14} color="#FFFFFF" />
+                        <Ionicons name="send" size={14} color="#0F172A" />
                         <Text style={styles.publishText}>Post to Forum</Text>
                       </>
                     )}
@@ -1049,7 +1049,7 @@ export default function CommunityForumScreen({ route, navigation, user }) {
             {feedError ? <Text style={styles.feedErrorBanner}>{feedError}</Text> : null}
 
             <View style={styles.feedHeadingRow}>
-              <Ionicons name="chatbubbles" size={16} color="#fb7185" />
+              <Ionicons name="chatbubbles" size={16} color="#B45309" />
               <Text style={styles.feedHeading}>Herd Clinical Discussions</Text>
               <Text style={styles.feedCountText}>({filteredPosts.length})</Text>
             </View>
@@ -1083,7 +1083,7 @@ export default function CommunityForumScreen({ route, navigation, user }) {
               <ScrollView style={{ maxHeight: 300 }}>
                 {notifications.map((notif, idx) => (
                   <View key={idx} style={styles.notifItem}>
-                    <Ionicons name="notifications-outline" size={18} color="#fb7185" />
+                    <Ionicons name="notifications-outline" size={18} color="#B45309" />
                     <View style={{ flex: 1 }}>
                       <Text style={styles.notifMsg}>{notif.message || notif.title}</Text>
                       <Text style={styles.notifTime}>{formatDate(notif.createdAt)}</Text>
@@ -1096,7 +1096,7 @@ export default function CommunityForumScreen({ route, navigation, user }) {
             )}
           </Dialog.Content>
           <Dialog.Actions>
-            <Button textColor="#fb7185" onPress={() => setNotificationsVisible(false)}>
+            <Button textColor="#B45309" onPress={() => setNotificationsVisible(false)}>
               Close
             </Button>
           </Dialog.Actions>
@@ -1176,7 +1176,9 @@ const createStyles = (THEME, colors, isDark) =>
       position: 'absolute',
       top: -2,
       right: -2,
-      backgroundColor: '#f43f5e',
+      backgroundColor: '#FACC15',
+      borderWidth: 1,
+      borderColor: '#CA8A04',
       borderRadius: 8,
       paddingHorizontal: 5,
       paddingVertical: 1,
@@ -1184,7 +1186,7 @@ const createStyles = (THEME, colors, isDark) =>
     notifBadgeText: {
       fontSize: 9,
       fontWeight: '800',
-      color: '#FFFFFF',
+      color: '#0F172A',
     },
     feedContent: {
       padding: 16,
@@ -1242,8 +1244,8 @@ const createStyles = (THEME, colors, isDark) =>
       borderColor: THEME.border,
     },
     scanChipActive: {
-      backgroundColor: isDark ? 'rgba(244, 63, 94, 0.15)' : 'rgba(225, 29, 72, 0.12)',
-      borderColor: colors.primary,
+      backgroundColor: '#FEF9C3',
+      borderColor: '#CA8A04',
     },
     scanChipText: {
       fontSize: 12,
@@ -1274,8 +1276,8 @@ const createStyles = (THEME, colors, isDark) =>
     },
     publishText: {
       fontSize: 13,
-      fontWeight: '700',
-      color: '#FFFFFF',
+      fontWeight: '800',
+      color: '#0F172A',
     },
     errorText: {
       fontSize: 12,
@@ -1327,17 +1329,17 @@ const createStyles = (THEME, colors, isDark) =>
       color: THEME.text,
     },
     roleBadge: {
-      backgroundColor: isDark ? 'rgba(244, 63, 94, 0.12)' : 'rgba(225, 29, 72, 0.1)',
+      backgroundColor: '#FEF9C3',
       paddingVertical: 2,
       paddingHorizontal: 6,
       borderRadius: 6,
       borderWidth: 1,
-      borderColor: isDark ? 'rgba(244, 63, 94, 0.25)' : 'rgba(225, 29, 72, 0.2)',
+      borderColor: '#FDE047',
     },
     roleBadgeText: {
       fontSize: 9.5,
       fontWeight: '700',
-      color: colors.primaryHover,
+      color: '#854D0E',
       textTransform: 'uppercase',
     },
     postDate: {
@@ -1351,10 +1353,10 @@ const createStyles = (THEME, colors, isDark) =>
       marginBottom: 12,
     },
     scanAttachment: {
-      backgroundColor: colors.surfaceMuted,
+      backgroundColor: '#FFFDF5',
       borderRadius: 12,
       borderWidth: 1,
-      borderColor: isDark ? 'rgba(244, 63, 94, 0.25)' : 'rgba(225, 29, 72, 0.2)',
+      borderColor: '#FDE68A',
       padding: 12,
       marginBottom: 12,
     },
@@ -1375,7 +1377,9 @@ const createStyles = (THEME, colors, isDark) =>
       color: THEME.text,
     },
     severityBadge: {
-      backgroundColor: isDark ? 'rgba(244, 63, 94, 0.2)' : 'rgba(225, 29, 72, 0.15)',
+      backgroundColor: '#FEF9C3',
+      borderWidth: 1,
+      borderColor: '#FACC15',
       paddingVertical: 2,
       paddingHorizontal: 8,
       borderRadius: 8,
@@ -1383,7 +1387,7 @@ const createStyles = (THEME, colors, isDark) =>
     severityBadgeText: {
       fontSize: 10,
       fontWeight: '800',
-      color: colors.primaryHover,
+      color: '#854D0E',
       textTransform: 'uppercase',
     },
     scanMetaRow: {
@@ -1482,7 +1486,9 @@ const createStyles = (THEME, colors, isDark) =>
       width: 34,
       height: 34,
       borderRadius: 17,
-      backgroundColor: colors.primary,
+      backgroundColor: '#FACC15',
+      borderWidth: 1,
+      borderColor: '#CA8A04',
       alignItems: 'center',
       justifyContent: 'center',
     },
@@ -1565,8 +1571,8 @@ const createStyles = (THEME, colors, isDark) =>
       borderColor: THEME.border,
     },
     categoryPillActive: {
-      backgroundColor: isDark ? 'rgba(244, 63, 94, 0.16)' : 'rgba(225, 29, 72, 0.14)',
-      borderColor: colors.primary,
+      backgroundColor: '#FEF9C3',
+      borderColor: '#CA8A04',
     },
     categoryPillText: {
       fontSize: 11.5,
@@ -1574,7 +1580,8 @@ const createStyles = (THEME, colors, isDark) =>
       color: THEME.textSub,
     },
     categoryPillTextActive: {
-      color: colors.primaryHover,
+      color: '#854D0E',
+      fontWeight: '800',
     },
     headerActionBtn: {
       width: 30,

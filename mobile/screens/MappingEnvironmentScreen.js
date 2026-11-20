@@ -20,17 +20,17 @@ import { apiFetch } from '../services/api';
 import { useTheme } from '../context/ThemeContext';
 
 const THEME = {
-  bg: '#070A13',
-  cardBg: 'rgba(13, 20, 36, 0.94)',
-  border: 'rgba(255, 255, 255, 0.10)',
-  primary: '#F43F5E',
-  rose: '#FB7185',
+  bg: '#F4F7F4',
+  cardBg: '#FFFFFF',
+  border: '#C8E6C9',
+  primary: '#1B5E20',
+  rose: '#2E7D32',
   pink: '#EC4899',
-  emerald: '#10B981',
-  cyan: '#06B6D4',
-  amber: '#F59E0B',
-  text: '#F8FAFC',
-  textSub: '#94A3B8',
+  emerald: '#2E7D32',
+  cyan: '#0038A8',
+  amber: '#FDB813',
+  text: '#1E293B',
+  textSub: '#475569',
   textMuted: '#64748B',
 };
 
@@ -801,7 +801,7 @@ export default function MappingEnvironmentScreen({ navigation, route, user }) {
             style={styles.backBtn}
             activeOpacity={0.7}
           >
-            <Ionicons name="arrow-back" size={20} color="#f8fafc" />
+            <Ionicons name="arrow-back" size={20} color="#0F172A" />
           </TouchableOpacity>
           <View style={styles.headerTitleWrap}>
             <View style={styles.brandRow}>
@@ -819,9 +819,9 @@ export default function MappingEnvironmentScreen({ navigation, route, user }) {
             disabled={loading}
           >
             {loading ? (
-              <ActivityIndicator size="small" color="#f43f5e" />
+              <ActivityIndicator size="small" color="#B45309" />
             ) : (
-              <Ionicons name="refresh" size={18} color="#94a3b8" />
+              <Ionicons name="refresh" size={18} color="#475569" />
             )}
           </TouchableOpacity>
         </View>
@@ -831,11 +831,38 @@ export default function MappingEnvironmentScreen({ navigation, route, user }) {
         contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
       >
+        {/* Quick Jump to Live DA Surveillance Hub (Heatmap, Inventory, RBAC, Owned DB) */}
+        <TouchableOpacity
+          onPress={() => navigation.navigate('SurveillanceHub', { initialTab: 'heatmap' })}
+          activeOpacity={0.85}
+          style={{
+            backgroundColor: '#1B5E20',
+            borderColor: '#FDB813',
+            borderWidth: 1.5,
+            borderRadius: 14,
+            padding: 13,
+            flexDirection: 'row',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            gap: 10,
+          }}
+        >
+          <View style={{ flex: 1 }}>
+            <Text style={{ fontSize: 10, fontWeight: '800', color: '#FDB813', letterSpacing: 0.7 }}>
+              DA & LGU LIVE SURVEILLANCE MODULES
+            </Text>
+            <Text style={{ fontSize: 13.5, fontWeight: '800', color: '#FFFFFF', marginTop: 2 }}>
+              Open ASF Heatmap, Inventory, RBAC & Owned DB
+            </Text>
+          </View>
+          <Ionicons name="arrow-forward-circle" size={24} color="#FDB813" />
+        </TouchableOpacity>
+
         {/* ================================================================
             1. CAPSTONE STUDY SITE BANNER: LUNA, LA UNION
             ================================================================ */}
         <LinearGradient
-          colors={isDark ? ['#1e1b4b', '#0f172a', '#060911'] : ['#e0f2fe', '#f1f5f9', '#ffffff']}
+          colors={['#FEF9C3', '#FEF08A', '#FFFFFF']}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={styles.locationCard}
@@ -884,7 +911,7 @@ export default function MappingEnvironmentScreen({ navigation, route, user }) {
               style={styles.mapActionBtn}
               activeOpacity={0.8}
             >
-              <Ionicons name="navigate" size={15} color="#FFFFFF" />
+              <Ionicons name="navigate" size={15} color="#0F172A" />
               <Text style={styles.mapActionText}>Open {selectedFarm.barangay} in Maps</Text>
             </TouchableOpacity>
 
@@ -906,7 +933,7 @@ export default function MappingEnvironmentScreen({ navigation, route, user }) {
             ================================================================ */}
         <Surface style={styles.sectionCard} elevation={0}>
           <View style={styles.cardHeaderRow}>
-            <Ionicons name="flask" size={18} color="#fb7185" />
+            <Ionicons name="flask" size={18} color="#B45309" />
             <View style={{ flex: 1 }}>
               <Text style={styles.cardSectionTitle}>
                 Interactive Outbreak Simulator (Luna, La Union)
@@ -934,7 +961,7 @@ export default function MappingEnvironmentScreen({ navigation, route, user }) {
                     styles.scenarioCard,
                     isActive && {
                       borderColor: sc.color,
-                      backgroundColor: 'rgba(244, 63, 94, 0.10)',
+                      backgroundColor: '#FEFCE8',
                     },
                   ]}
                 >
@@ -1011,7 +1038,7 @@ export default function MappingEnvironmentScreen({ navigation, route, user }) {
                   style={styles.nextStepBtn}
                 >
                   <Text style={styles.nextStepText}>Next Step</Text>
-                  <Ionicons name="arrow-forward" size={13} color="#f8fafc" />
+                  <Ionicons name="arrow-forward" size={13} color="#0F172A" />
                 </TouchableOpacity>
               </View>
             </View>
@@ -1343,11 +1370,11 @@ export default function MappingEnvironmentScreen({ navigation, route, user }) {
                 ? farm.id === activeEpicenter.id
                   ? 'Epicenter'
                   : `${calculateDistanceKm(
-                      activeEpicenter.lat,
-                      activeEpicenter.lng,
-                      farm.lat,
-                      farm.lng
-                    )} km`
+                    activeEpicenter.lat,
+                    activeEpicenter.lng,
+                    farm.lat,
+                    farm.lng
+                  )} km`
                 : 'Clear';
               return (
                 <TouchableOpacity
@@ -1643,888 +1670,890 @@ export default function MappingEnvironmentScreen({ navigation, route, user }) {
 
 const createStyles = (THEME, colors, isDark) =>
   StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: THEME.bg,
-  },
-  header: {
-    backgroundColor: THEME.headerBg,
-    borderBottomWidth: 1,
-    borderBottomColor: THEME.border,
-    paddingBottom: 12,
-  },
-  headerBar: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingHorizontal: 16,
-  },
-  backBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 10,
-    backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)',
-    borderWidth: 1,
-    borderColor: THEME.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginRight: 12,
-  },
-  headerTitleWrap: {
-    flex: 1,
-  },
-  brandRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginBottom: 2,
-  },
-  pulsingDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: '#10b981',
-    marginRight: 6,
-  },
-  brandSubtitle: {
-    fontSize: 9.5,
-    fontWeight: '700',
-    color: THEME.textMuted,
-    letterSpacing: 0.7,
-  },
-  headerTitle: {
-    fontSize: 17.5,
-    fontWeight: '800',
-    color: THEME.text,
-    letterSpacing: 0.2,
-  },
-  refreshBtn: {
-    width: 38,
-    height: 38,
-    borderRadius: 10,
-    backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)',
-    borderWidth: 1,
-    borderColor: THEME.border,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  scrollContent: {
-    padding: 16,
-    gap: 16,
-  },
-  locationCard: {
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: THEME.border,
-    padding: 16,
-  },
-  locationHeaderRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
-    marginBottom: 12,
-  },
-  locationTag: {
-    fontSize: 9.5,
-    fontWeight: '800',
-    color: '#38bdf8',
-    letterSpacing: 0.8,
-    marginBottom: 3,
-  },
-  locationNameText: {
-    fontSize: 19,
-    fontWeight: '800',
-    color: THEME.text,
-    marginBottom: 2,
-  },
-  locationSubText: {
-    fontSize: 12,
-    color: THEME.textSub,
-  },
-  gpsCoordsBadge: {
-    backgroundColor: isDark ? 'rgba(0, 0, 0, 0.35)' : 'rgba(0, 0, 0, 0.06)',
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: THEME.border,
-    paddingVertical: 6,
-    paddingHorizontal: 10,
-  },
-  gpsText: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#fb7185',
-    textAlign: 'right',
-  },
-  zoneCounterRow: {
-    flexDirection: 'row',
-    gap: 8,
-    marginBottom: 12,
-  },
-  zoneCounterPill: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 5,
-    backgroundColor: isDark ? 'rgba(15, 23, 42, 0.75)' : 'rgba(241, 245, 249, 0.9)',
-    borderWidth: 1,
-    borderColor: THEME.border,
-    borderRadius: 10,
-    paddingVertical: 6,
-  },
-  zoneMiniDot: {
-    width: 7,
-    height: 7,
-    borderRadius: 4,
-  },
-  zoneCounterVal: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: THEME.text,
-  },
-  zoneCounterLbl: {
-    fontSize: 10,
-    color: THEME.textSub,
-    fontWeight: '600',
-  },
-  locationActionsRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    paddingTop: 12,
-    borderTopWidth: 1,
-    borderTopColor: THEME.border,
-    gap: 8,
-  },
-  mapActionBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    backgroundColor: '#f43f5e',
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 10,
-    flex: 1,
-    justifyContent: 'center',
-  },
-  mapActionText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#FFFFFF',
-  },
-  guideToggleBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    backgroundColor: isDark ? 'rgba(56, 189, 248, 0.12)' : 'rgba(56, 189, 248, 0.15)',
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.35)',
-    paddingVertical: 8,
-    paddingHorizontal: 12,
-    borderRadius: 10,
-  },
-  guideToggleText: {
-    fontSize: 11.5,
-    fontWeight: '700',
-    color: '#0284c7',
-  },
-  sectionCard: {
-    backgroundColor: THEME.cardBg,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: THEME.border,
-    padding: 16,
-  },
-  cardHeaderRow: {
-    flexDirection: 'row',
-    alignItems: 'flex-start',
-    gap: 8,
-    marginBottom: 12,
-  },
-  cardSectionTitle: {
-    fontSize: 15,
-    fontWeight: '800',
-    color: THEME.text,
-    letterSpacing: 0.2,
-  },
-  cardSectionSub: {
-    fontSize: 11.5,
-    color: THEME.textSub,
-    marginTop: 2,
-  },
-  scenarioScroll: {
-    gap: 10,
-    paddingBottom: 4,
-  },
-  scenarioCard: {
-    width: 215,
-    backgroundColor: isDark ? 'rgba(15, 23, 42, 0.78)' : '#f8fafc',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: THEME.border,
-    padding: 12,
-  },
-  scenarioBadgeRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    marginBottom: 5,
-  },
-  scenarioDot: {
-    width: 7,
-    height: 7,
-    borderRadius: 4,
-  },
-  scenarioBadge: {
-    fontSize: 9.5,
-    fontWeight: '800',
-    letterSpacing: 0.5,
-  },
-  scenarioTitle: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: THEME.text,
-    marginBottom: 3,
-  },
-  scenarioDesc: {
-    fontSize: 11,
-    color: THEME.textSub,
-    lineHeight: 15,
-  },
-  walkthroughBox: {
-    marginTop: 12,
-    backgroundColor: isDark ? 'rgba(2, 132, 199, 0.08)' : 'rgba(2, 132, 199, 0.05)',
-    borderRadius: 12,
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.28)',
-    padding: 12,
-  },
-  walkthroughStepTabs: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 6,
-    marginBottom: 10,
-  },
-  stepTabBtn: {
-    paddingVertical: 4,
-    paddingHorizontal: 9,
-    borderRadius: 8,
-    backgroundColor: isDark ? 'rgba(15, 23, 42, 0.7)' : '#e2e8f0',
-    borderWidth: 1,
-    borderColor: THEME.border,
-  },
-  stepTabBtnActive: {
-    backgroundColor: '#0284c7',
-    borderColor: '#38bdf8',
-  },
-  stepTabText: {
-    fontSize: 10.5,
-    fontWeight: '700',
-    color: THEME.textSub,
-  },
-  stepTabTextActive: {
-    color: '#ffffff',
-  },
-  walkthroughTitle: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: THEME.text,
-    marginBottom: 4,
-  },
-  walkthroughDesc: {
-    fontSize: 11.5,
-    color: THEME.textSub,
-    lineHeight: 16.5,
-    marginBottom: 10,
-  },
-  walkthroughActions: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    gap: 8,
-  },
-  playStepBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    paddingVertical: 6,
-    paddingHorizontal: 10,
-    borderRadius: 8,
-    backgroundColor: isDark ? 'rgba(56, 189, 248, 0.14)' : 'rgba(56, 189, 248, 0.15)',
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.35)',
-  },
-  playStepText: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#0284c7',
-  },
-  nextStepBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    paddingVertical: 6,
-    paddingHorizontal: 10,
-    borderRadius: 8,
-    backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)',
-  },
-  nextStepText: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: THEME.text,
-  },
-  gisMapCanvas: {
-    height: 310,
-    backgroundColor: '#040812',
-    borderRadius: 14,
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.22)',
-    overflow: 'hidden',
-    position: 'relative',
-  },
-  seaOverlay: {
-    position: 'absolute',
-    left: 0,
-    top: 0,
-    bottom: 0,
-    width: '32%',
-  },
-  seaLabel: {
-    position: 'absolute',
-    left: 8,
-    top: 12,
-    fontSize: 9,
-    fontWeight: '800',
-    color: '#38bdf8',
-    letterSpacing: 1,
-  },
-  coastSubLabel: {
-    position: 'absolute',
-    left: 8,
-    top: 25,
-    fontSize: 8.5,
-    color: '#64748b',
-  },
-  southLabel: {
-    position: 'absolute',
-    left: 8,
-    bottom: 10,
-    fontSize: 8.5,
-    color: '#38bdf8',
-  },
-  northLabel: {
-    position: 'absolute',
-    right: 10,
-    top: 10,
-    fontSize: 8.5,
-    color: '#64748b',
-  },
-  eastLabel: {
-    position: 'absolute',
-    right: 10,
-    bottom: 10,
-    fontSize: 8.5,
-    color: '#64748b',
-  },
-  gridLineH: {
-    position: 'absolute',
-    left: 0,
-    right: 0,
-    height: 1,
-    backgroundColor: 'rgba(148, 163, 184, 0.07)',
-  },
-  gridLineV: {
-    position: 'absolute',
-    top: 0,
-    bottom: 0,
-    width: 1,
-    backgroundColor: 'rgba(148, 163, 184, 0.07)',
-  },
-  quarantineRing: {
-    position: 'absolute',
-    borderWidth: 1.5,
-    borderStyle: 'dashed',
-    pointerEvents: 'none',
-  },
-  maoHubPin: {
-    position: 'absolute',
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 3,
-    backgroundColor: 'rgba(2, 132, 199, 0.25)',
-    borderWidth: 1,
-    borderColor: '#38bdf8',
-    borderRadius: 6,
-    paddingHorizontal: 5,
-    paddingVertical: 2,
-  },
-  maoHubText: {
-    fontSize: 7.5,
-    fontWeight: '800',
-    color: '#bae6fd',
-  },
-  farmPinWrap: {
-    position: 'absolute',
-    alignItems: 'center',
-    marginLeft: -28,
-    marginTop: -16,
-    width: 68,
-  },
-  farmPinCircle: {
-    width: 24,
-    height: 24,
-    borderRadius: 12,
-    borderWidth: 2,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  farmPinZoneLetter: {
-    fontSize: 10,
-    fontWeight: '900',
-    color: '#ffffff',
-  },
-  farmPinLabelBox: {
-    marginTop: 2,
-    backgroundColor: 'rgba(15, 23, 42, 0.85)',
-    borderRadius: 5,
-    paddingHorizontal: 4,
-    paddingVertical: 1.5,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
-  },
-  farmPinLabelText: {
-    fontSize: 8.5,
-    fontWeight: '700',
-    color: '#cbd5e1',
-  },
-  legendStrip: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    justifyContent: 'space-between',
-    marginTop: 10,
-    paddingTop: 8,
-    borderTopWidth: 1,
-    borderTopColor: THEME.border,
-  },
-  legendItem: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-  },
-  legendDot: {
-    width: 8,
-    height: 8,
-    borderRadius: 4,
-  },
-  legendText: {
-    fontSize: 10.5,
-    color: THEME.textSub,
-    fontWeight: '600',
-  },
-  inspectorHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 8,
-  },
-  zonePillBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 6,
-    paddingVertical: 4,
-    paddingHorizontal: 10,
-    borderRadius: 99,
-    borderWidth: 1,
-  },
-  zonePillText: {
-    fontSize: 10.5,
-    fontWeight: '800',
-  },
-  inspectorTime: {
-    fontSize: 10.5,
-    color: THEME.textMuted,
-  },
-  inspectorFarmTitle: {
-    fontSize: 17,
-    fontWeight: '800',
-    color: THEME.text,
-  },
-  inspectorFarmSub: {
-    fontSize: 12,
-    color: THEME.textSub,
-    marginBottom: 12,
-  },
-  inspectorStatsGrid: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 8,
-    marginBottom: 12,
-  },
-  inspectorStatBox: {
-    width: '48%',
-    backgroundColor: isDark ? 'rgba(0, 0, 0, 0.28)' : 'rgba(0, 0, 0, 0.04)',
-    borderRadius: 10,
-    padding: 10,
-    borderWidth: 1,
-    borderColor: THEME.border,
-  },
-  inspectorStatLbl: {
-    fontSize: 9.5,
-    fontWeight: '700',
-    color: THEME.textMuted,
-    marginBottom: 2,
-  },
-  inspectorStatVal: {
-    fontSize: 12,
-    fontWeight: '800',
-    color: THEME.text,
-  },
-  vetNotesBox: {
-    backgroundColor: isDark ? 'rgba(15, 23, 42, 0.85)' : '#f1f5f9',
-    borderRadius: 10,
-    padding: 12,
-    borderWidth: 1,
-    borderColor: THEME.border,
-    marginBottom: 12,
-  },
-  vetNotesTitle: {
-    fontSize: 11,
-    fontWeight: '800',
-    textTransform: 'uppercase',
-  },
-  vetNotesText: {
-    fontSize: 12,
-    color: THEME.textSub,
-    lineHeight: 17,
-  },
-  simControlBox: {
-    backgroundColor: isDark ? 'rgba(15, 23, 42, 0.6)' : '#f8fafc',
-    borderRadius: 12,
-    padding: 10,
-    borderWidth: 1,
-    borderColor: THEME.border,
-    marginBottom: 12,
-  },
-  simControlHeader: {
-    fontSize: 10,
-    fontWeight: '800',
-    color: THEME.textSub,
-    letterSpacing: 0.6,
-    marginBottom: 8,
-  },
-  simBtnRow: {
-    flexDirection: 'row',
-    flexWrap: 'wrap',
-    gap: 6,
-  },
-  simTriggerBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    gap: 5,
-    paddingVertical: 7,
-    paddingHorizontal: 10,
-    borderRadius: 8,
-    borderWidth: 1,
-  },
-  simTriggerAsf: {
-    backgroundColor: 'rgba(244, 63, 94, 0.16)',
-    borderColor: 'rgba(244, 63, 94, 0.45)',
-  },
-  simTriggerAsfText: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#fda4af',
-  },
-  simTriggerEry: {
-    backgroundColor: 'rgba(245, 158, 11, 0.16)',
-    borderColor: 'rgba(245, 158, 11, 0.45)',
-  },
-  simTriggerEryText: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#fcd34d',
-  },
-  simTriggerClear: {
-    backgroundColor: 'rgba(16, 185, 129, 0.16)',
-    borderColor: 'rgba(16, 185, 129, 0.45)',
-  },
-  simTriggerClearText: {
-    fontSize: 11,
-    fontWeight: '700',
-    color: '#6ee7b7',
-  },
-  dispatchPvoBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 8,
-    backgroundColor: '#f43f5e',
-    paddingVertical: 12,
-    borderRadius: 10,
-  },
-  dispatchPvoBtnText: {
-    fontSize: 12.5,
-    fontWeight: '800',
-    color: '#ffffff',
-  },
-  barangayList: {
-    gap: 8,
-  },
-  barangayRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: isDark ? 'rgba(15, 23, 42, 0.65)' : '#f8fafc',
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: THEME.border,
-    padding: 10,
-    gap: 10,
-  },
-  barangayZoneBar: {
-    width: 4,
-    height: 34,
-    borderRadius: 2,
-  },
-  barangayTopLine: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 2,
-  },
-  barangayName: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: THEME.text,
-  },
-  barangayMiniBadge: {
-    paddingHorizontal: 7,
-    paddingVertical: 2,
-    borderRadius: 6,
-    borderWidth: 1,
-  },
-  barangayMiniBadgeText: {
-    fontSize: 9.5,
-    fontWeight: '800',
-  },
-  barangaySub: {
-    fontSize: 11.5,
-    color: THEME.textSub,
-  },
-  kpiRow: {
-    flexDirection: 'row',
-    gap: 8,
-  },
-  kpiBox: {
-    flex: 1,
-    backgroundColor: isDark ? 'rgba(0, 0, 0, 0.28)' : 'rgba(0, 0, 0, 0.04)',
-    borderRadius: 10,
-    borderWidth: 1,
-    borderColor: THEME.border,
-    padding: 12,
-    alignItems: 'center',
-  },
-  kpiVal: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: THEME.text,
-    marginBottom: 2,
-  },
-  kpiLbl: {
-    fontSize: 10,
-    fontWeight: '600',
-    color: THEME.textMuted,
-    textTransform: 'uppercase',
-  },
-  errorBanner: {
-    marginTop: 10,
-    fontSize: 12,
-    color: '#f43f5e',
-  },
-  suitabilityBadgeRow: {
-    marginBottom: 8,
-  },
-  suitabilityBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    alignSelf: 'flex-start',
-    gap: 6,
-    paddingVertical: 4,
-    paddingHorizontal: 10,
-    borderRadius: 12,
-    borderWidth: 1,
-  },
-  suitabilityBadgeText: {
-    fontSize: 10.5,
-    fontWeight: '800',
-    textTransform: 'uppercase',
-    letterSpacing: 0.4,
-  },
-  suitabilitySummary: {
-    fontSize: 12.5,
-    color: THEME.textSub,
-    lineHeight: 18,
-    marginBottom: 12,
-  },
-  forecastTable: {
-    gap: 6,
-  },
-  forecastHeader: {
-    flexDirection: 'row',
-    paddingBottom: 8,
-    borderBottomWidth: 1,
-    borderBottomColor: THEME.border,
-  },
-  forecastHeadText: {
-    fontSize: 10,
-    fontWeight: '700',
-    color: THEME.textMuted,
-    textTransform: 'uppercase',
-  },
-  forecastRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    paddingVertical: 6,
-    borderBottomWidth: 1,
-    borderBottomColor: THEME.border,
-  },
-  forecastCellDay: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: THEME.text,
-  },
-  forecastCellTemp: {
-    fontSize: 12,
-    color: '#fb7185',
-    fontWeight: '600',
-  },
-  forecastCellPrecip: {
-    fontSize: 12,
-    color: '#06b6d4',
-  },
-  forecastCellLabel: {
-    fontSize: 12,
-    color: THEME.textSub,
-  },
-  pvoCard: {
-    backgroundColor: isDark ? 'rgba(56, 189, 248, 0.08)' : 'rgba(56, 189, 248, 0.12)',
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.3)',
-    borderRadius: 12,
-    padding: 14,
-  },
-  pvoTitle: {
-    fontSize: 10,
-    fontWeight: '800',
-    color: '#0284c7',
-    textTransform: 'uppercase',
-    letterSpacing: 0.6,
-    marginBottom: 3,
-  },
-  pvoName: {
-    fontSize: 13.5,
-    fontWeight: '800',
-    color: THEME.text,
-    marginBottom: 2,
-  },
-  pvoLocation: {
-    fontSize: 11.5,
-    color: THEME.textSub,
-    marginBottom: 6,
-  },
-  pvoRole: {
-    fontSize: 11.5,
-    color: THEME.textSub,
-    lineHeight: 16,
-    marginBottom: 10,
-  },
-  pvoCallBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: '#0284c7',
-    paddingVertical: 9,
-    paddingHorizontal: 14,
-    borderRadius: 8,
-  },
-  pvoCallBtnText: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#FFFFFF',
-  },
-  modalBackdrop: {
-    flex: 1,
-    backgroundColor: 'rgba(3, 7, 18, 0.82)',
-    justifyContent: 'center',
-    padding: 18,
-  },
-  modalCard: {
-    backgroundColor: THEME.cardBg,
-    borderRadius: 16,
-    borderWidth: 1,
-    borderColor: THEME.border,
-    padding: 18,
-  },
-  modalHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 12,
-  },
-  modalTitle: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: THEME.text,
-  },
-  modalSubText: {
-    fontSize: 12,
-    color: THEME.textSub,
-    lineHeight: 17,
-    marginBottom: 4,
-  },
-  inputLabel: {
-    fontSize: 10,
-    fontWeight: '800',
-    color: THEME.textSub,
-    marginBottom: 4,
-  },
-  textInput: {
-    backgroundColor: THEME.inputBg,
-    borderWidth: 1,
-    borderColor: THEME.border,
-    borderRadius: 10,
-    paddingHorizontal: 12,
-    paddingVertical: 8,
-    color: THEME.text,
-    fontSize: 12.5,
-  },
-  modalSuccessBox: {
-    alignItems: 'center',
-    paddingVertical: 14,
-    gap: 8,
-  },
-  modalSuccessTitle: {
-    fontSize: 16,
-    fontWeight: '800',
-    color: '#10b981',
-  },
-  modalSuccessRef: {
-    fontSize: 12,
-    fontWeight: '700',
-    color: '#38bdf8',
-  },
-  modalSuccessDesc: {
-    fontSize: 12,
-    color: THEME.textSub,
-    textAlign: 'center',
-    lineHeight: 17,
-  },
-  modalDoneBtn: {
-    marginTop: 8,
-    backgroundColor: '#10b981',
-    paddingVertical: 10,
-    paddingHorizontal: 28,
-    borderRadius: 10,
-  },
-  modalDoneBtnText: {
-    fontSize: 13,
-    fontWeight: '800',
-    color: '#ffffff',
-  },
-});
+    container: {
+      flex: 1,
+      backgroundColor: THEME.bg,
+    },
+    header: {
+      backgroundColor: THEME.headerBg,
+      borderBottomWidth: 1,
+      borderBottomColor: THEME.border,
+      paddingBottom: 12,
+    },
+    headerBar: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingHorizontal: 16,
+    },
+    backBtn: {
+      width: 38,
+      height: 38,
+      borderRadius: 10,
+      backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)',
+      borderWidth: 1,
+      borderColor: THEME.border,
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginRight: 12,
+    },
+    headerTitleWrap: {
+      flex: 1,
+    },
+    brandRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginBottom: 2,
+    },
+    pulsingDot: {
+      width: 6,
+      height: 6,
+      borderRadius: 3,
+      backgroundColor: '#10b981',
+      marginRight: 6,
+    },
+    brandSubtitle: {
+      fontSize: 9.5,
+      fontWeight: '700',
+      color: THEME.textMuted,
+      letterSpacing: 0.7,
+    },
+    headerTitle: {
+      fontSize: 17.5,
+      fontWeight: '800',
+      color: THEME.text,
+      letterSpacing: 0.2,
+    },
+    refreshBtn: {
+      width: 38,
+      height: 38,
+      borderRadius: 10,
+      backgroundColor: isDark ? 'rgba(255, 255, 255, 0.05)' : 'rgba(0, 0, 0, 0.05)',
+      borderWidth: 1,
+      borderColor: THEME.border,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    scrollContent: {
+      padding: 16,
+      gap: 16,
+    },
+    locationCard: {
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: THEME.border,
+      padding: 16,
+    },
+    locationHeaderRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'flex-start',
+      marginBottom: 12,
+    },
+    locationTag: {
+      fontSize: 9.5,
+      fontWeight: '800',
+      color: '#38bdf8',
+      letterSpacing: 0.8,
+      marginBottom: 3,
+    },
+    locationNameText: {
+      fontSize: 19,
+      fontWeight: '800',
+      color: THEME.text,
+      marginBottom: 2,
+    },
+    locationSubText: {
+      fontSize: 12,
+      color: THEME.textSub,
+    },
+    gpsCoordsBadge: {
+      backgroundColor: isDark ? 'rgba(0, 0, 0, 0.35)' : 'rgba(0, 0, 0, 0.06)',
+      borderRadius: 10,
+      borderWidth: 1,
+      borderColor: THEME.border,
+      paddingVertical: 6,
+      paddingHorizontal: 10,
+    },
+    gpsText: {
+      fontSize: 11,
+      fontWeight: '700',
+      color: '#B45309',
+      textAlign: 'right',
+    },
+    zoneCounterRow: {
+      flexDirection: 'row',
+      gap: 8,
+      marginBottom: 12,
+    },
+    zoneCounterPill: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 5,
+      backgroundColor: '#FFFFFF',
+      borderWidth: 1,
+      borderColor: '#FDE68A',
+      borderRadius: 10,
+      paddingVertical: 6,
+    },
+    zoneMiniDot: {
+      width: 7,
+      height: 7,
+      borderRadius: 4,
+    },
+    zoneCounterVal: {
+      fontSize: 13,
+      fontWeight: '800',
+      color: THEME.text,
+    },
+    zoneCounterLbl: {
+      fontSize: 10,
+      color: THEME.textSub,
+      fontWeight: '600',
+    },
+    locationActionsRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      paddingTop: 12,
+      borderTopWidth: 1,
+      borderTopColor: THEME.border,
+      gap: 8,
+    },
+    mapActionBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      backgroundColor: '#1B5E20',
+      borderWidth: 1.5,
+      borderColor: '#FDB813',
+      paddingVertical: 8,
+      paddingHorizontal: 12,
+      borderRadius: 10,
+      flex: 1,
+      justifyContent: 'center',
+    },
+    mapActionText: {
+      fontSize: 12,
+      fontWeight: '800',
+      color: '#FFFFFF',
+    },
+    guideToggleBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+      backgroundColor: isDark ? 'rgba(56, 189, 248, 0.12)' : 'rgba(56, 189, 248, 0.15)',
+      borderWidth: 1,
+      borderColor: 'rgba(56, 189, 248, 0.35)',
+      paddingVertical: 8,
+      paddingHorizontal: 12,
+      borderRadius: 10,
+    },
+    guideToggleText: {
+      fontSize: 11.5,
+      fontWeight: '700',
+      color: '#0284c7',
+    },
+    sectionCard: {
+      backgroundColor: THEME.cardBg,
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: THEME.border,
+      padding: 16,
+    },
+    cardHeaderRow: {
+      flexDirection: 'row',
+      alignItems: 'flex-start',
+      gap: 8,
+      marginBottom: 12,
+    },
+    cardSectionTitle: {
+      fontSize: 15,
+      fontWeight: '800',
+      color: THEME.text,
+      letterSpacing: 0.2,
+    },
+    cardSectionSub: {
+      fontSize: 11.5,
+      color: THEME.textSub,
+      marginTop: 2,
+    },
+    scenarioScroll: {
+      gap: 10,
+      paddingBottom: 4,
+    },
+    scenarioCard: {
+      width: 215,
+      backgroundColor: isDark ? 'rgba(15, 23, 42, 0.78)' : '#f8fafc',
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: THEME.border,
+      padding: 12,
+    },
+    scenarioBadgeRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      marginBottom: 5,
+    },
+    scenarioDot: {
+      width: 7,
+      height: 7,
+      borderRadius: 4,
+    },
+    scenarioBadge: {
+      fontSize: 9.5,
+      fontWeight: '800',
+      letterSpacing: 0.5,
+    },
+    scenarioTitle: {
+      fontSize: 13,
+      fontWeight: '800',
+      color: THEME.text,
+      marginBottom: 3,
+    },
+    scenarioDesc: {
+      fontSize: 11,
+      color: THEME.textSub,
+      lineHeight: 15,
+    },
+    walkthroughBox: {
+      marginTop: 12,
+      backgroundColor: isDark ? 'rgba(2, 132, 199, 0.08)' : 'rgba(2, 132, 199, 0.05)',
+      borderRadius: 12,
+      borderWidth: 1,
+      borderColor: 'rgba(56, 189, 248, 0.28)',
+      padding: 12,
+    },
+    walkthroughStepTabs: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 6,
+      marginBottom: 10,
+    },
+    stepTabBtn: {
+      paddingVertical: 4,
+      paddingHorizontal: 9,
+      borderRadius: 8,
+      backgroundColor: isDark ? 'rgba(15, 23, 42, 0.7)' : '#e2e8f0',
+      borderWidth: 1,
+      borderColor: THEME.border,
+    },
+    stepTabBtnActive: {
+      backgroundColor: '#0284c7',
+      borderColor: '#38bdf8',
+    },
+    stepTabText: {
+      fontSize: 10.5,
+      fontWeight: '700',
+      color: THEME.textSub,
+    },
+    stepTabTextActive: {
+      color: '#ffffff',
+    },
+    walkthroughTitle: {
+      fontSize: 13,
+      fontWeight: '800',
+      color: THEME.text,
+      marginBottom: 4,
+    },
+    walkthroughDesc: {
+      fontSize: 11.5,
+      color: THEME.textSub,
+      lineHeight: 16.5,
+      marginBottom: 10,
+    },
+    walkthroughActions: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      gap: 8,
+    },
+    playStepBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+      paddingVertical: 6,
+      paddingHorizontal: 10,
+      borderRadius: 8,
+      backgroundColor: isDark ? 'rgba(56, 189, 248, 0.14)' : 'rgba(56, 189, 248, 0.15)',
+      borderWidth: 1,
+      borderColor: 'rgba(56, 189, 248, 0.35)',
+    },
+    playStepText: {
+      fontSize: 11,
+      fontWeight: '700',
+      color: '#0284c7',
+    },
+    nextStepBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+      paddingVertical: 6,
+      paddingHorizontal: 10,
+      borderRadius: 8,
+      backgroundColor: isDark ? 'rgba(255, 255, 255, 0.08)' : 'rgba(0, 0, 0, 0.06)',
+    },
+    nextStepText: {
+      fontSize: 11,
+      fontWeight: '700',
+      color: THEME.text,
+    },
+    gisMapCanvas: {
+      height: 310,
+      backgroundColor: '#040812',
+      borderRadius: 14,
+      borderWidth: 1,
+      borderColor: 'rgba(56, 189, 248, 0.22)',
+      overflow: 'hidden',
+      position: 'relative',
+    },
+    seaOverlay: {
+      position: 'absolute',
+      left: 0,
+      top: 0,
+      bottom: 0,
+      width: '32%',
+    },
+    seaLabel: {
+      position: 'absolute',
+      left: 8,
+      top: 12,
+      fontSize: 9,
+      fontWeight: '800',
+      color: '#38bdf8',
+      letterSpacing: 1,
+    },
+    coastSubLabel: {
+      position: 'absolute',
+      left: 8,
+      top: 25,
+      fontSize: 8.5,
+      color: '#64748b',
+    },
+    southLabel: {
+      position: 'absolute',
+      left: 8,
+      bottom: 10,
+      fontSize: 8.5,
+      color: '#38bdf8',
+    },
+    northLabel: {
+      position: 'absolute',
+      right: 10,
+      top: 10,
+      fontSize: 8.5,
+      color: '#64748b',
+    },
+    eastLabel: {
+      position: 'absolute',
+      right: 10,
+      bottom: 10,
+      fontSize: 8.5,
+      color: '#64748b',
+    },
+    gridLineH: {
+      position: 'absolute',
+      left: 0,
+      right: 0,
+      height: 1,
+      backgroundColor: 'rgba(148, 163, 184, 0.07)',
+    },
+    gridLineV: {
+      position: 'absolute',
+      top: 0,
+      bottom: 0,
+      width: 1,
+      backgroundColor: 'rgba(148, 163, 184, 0.07)',
+    },
+    quarantineRing: {
+      position: 'absolute',
+      borderWidth: 1.5,
+      borderStyle: 'dashed',
+      pointerEvents: 'none',
+    },
+    maoHubPin: {
+      position: 'absolute',
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 3,
+      backgroundColor: 'rgba(2, 132, 199, 0.25)',
+      borderWidth: 1,
+      borderColor: '#38bdf8',
+      borderRadius: 6,
+      paddingHorizontal: 5,
+      paddingVertical: 2,
+    },
+    maoHubText: {
+      fontSize: 7.5,
+      fontWeight: '800',
+      color: '#bae6fd',
+    },
+    farmPinWrap: {
+      position: 'absolute',
+      alignItems: 'center',
+      marginLeft: -28,
+      marginTop: -16,
+      width: 68,
+    },
+    farmPinCircle: {
+      width: 24,
+      height: 24,
+      borderRadius: 12,
+      borderWidth: 2,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    farmPinZoneLetter: {
+      fontSize: 10,
+      fontWeight: '900',
+      color: '#ffffff',
+    },
+    farmPinLabelBox: {
+      marginTop: 2,
+      backgroundColor: 'rgba(15, 23, 42, 0.85)',
+      borderRadius: 5,
+      paddingHorizontal: 4,
+      paddingVertical: 1.5,
+      borderWidth: 1,
+      borderColor: 'rgba(255, 255, 255, 0.1)',
+    },
+    farmPinLabelText: {
+      fontSize: 8.5,
+      fontWeight: '700',
+      color: '#cbd5e1',
+    },
+    legendStrip: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      justifyContent: 'space-between',
+      marginTop: 10,
+      paddingTop: 8,
+      borderTopWidth: 1,
+      borderTopColor: THEME.border,
+    },
+    legendItem: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+    },
+    legendDot: {
+      width: 8,
+      height: 8,
+      borderRadius: 4,
+    },
+    legendText: {
+      fontSize: 10.5,
+      color: THEME.textSub,
+      fontWeight: '600',
+    },
+    inspectorHeader: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: 8,
+    },
+    zonePillBadge: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 6,
+      paddingVertical: 4,
+      paddingHorizontal: 10,
+      borderRadius: 99,
+      borderWidth: 1,
+    },
+    zonePillText: {
+      fontSize: 10.5,
+      fontWeight: '800',
+    },
+    inspectorTime: {
+      fontSize: 10.5,
+      color: THEME.textMuted,
+    },
+    inspectorFarmTitle: {
+      fontSize: 17,
+      fontWeight: '800',
+      color: THEME.text,
+    },
+    inspectorFarmSub: {
+      fontSize: 12,
+      color: THEME.textSub,
+      marginBottom: 12,
+    },
+    inspectorStatsGrid: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 8,
+      marginBottom: 12,
+    },
+    inspectorStatBox: {
+      width: '48%',
+      backgroundColor: isDark ? 'rgba(0, 0, 0, 0.28)' : 'rgba(0, 0, 0, 0.04)',
+      borderRadius: 10,
+      padding: 10,
+      borderWidth: 1,
+      borderColor: THEME.border,
+    },
+    inspectorStatLbl: {
+      fontSize: 9.5,
+      fontWeight: '700',
+      color: THEME.textMuted,
+      marginBottom: 2,
+    },
+    inspectorStatVal: {
+      fontSize: 12,
+      fontWeight: '800',
+      color: THEME.text,
+    },
+    vetNotesBox: {
+      backgroundColor: isDark ? 'rgba(15, 23, 42, 0.85)' : '#f1f5f9',
+      borderRadius: 10,
+      padding: 12,
+      borderWidth: 1,
+      borderColor: THEME.border,
+      marginBottom: 12,
+    },
+    vetNotesTitle: {
+      fontSize: 11,
+      fontWeight: '800',
+      textTransform: 'uppercase',
+    },
+    vetNotesText: {
+      fontSize: 12,
+      color: THEME.textSub,
+      lineHeight: 17,
+    },
+    simControlBox: {
+      backgroundColor: isDark ? 'rgba(15, 23, 42, 0.6)' : '#f8fafc',
+      borderRadius: 12,
+      padding: 10,
+      borderWidth: 1,
+      borderColor: THEME.border,
+      marginBottom: 12,
+    },
+    simControlHeader: {
+      fontSize: 10,
+      fontWeight: '800',
+      color: THEME.textSub,
+      letterSpacing: 0.6,
+      marginBottom: 8,
+    },
+    simBtnRow: {
+      flexDirection: 'row',
+      flexWrap: 'wrap',
+      gap: 6,
+    },
+    simTriggerBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      gap: 5,
+      paddingVertical: 7,
+      paddingHorizontal: 10,
+      borderRadius: 8,
+      borderWidth: 1,
+    },
+    simTriggerAsf: {
+      backgroundColor: 'rgba(220, 38, 38, 0.1)',
+      borderColor: 'rgba(220, 38, 38, 0.35)',
+    },
+    simTriggerAsfText: {
+      fontSize: 11,
+      fontWeight: '700',
+      color: '#B91C1C',
+    },
+    simTriggerEry: {
+      backgroundColor: 'rgba(217, 119, 6, 0.12)',
+      borderColor: 'rgba(217, 119, 6, 0.35)',
+    },
+    simTriggerEryText: {
+      fontSize: 11,
+      fontWeight: '700',
+      color: '#B45309',
+    },
+    simTriggerClear: {
+      backgroundColor: 'rgba(5, 150, 105, 0.12)',
+      borderColor: 'rgba(5, 150, 105, 0.35)',
+    },
+    simTriggerClearText: {
+      fontSize: 11,
+      fontWeight: '700',
+      color: '#047857',
+    },
+    dispatchPvoBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 8,
+      backgroundColor: '#DC2626',
+      paddingVertical: 12,
+      borderRadius: 10,
+    },
+    dispatchPvoBtnText: {
+      fontSize: 12.5,
+      fontWeight: '800',
+      color: '#ffffff',
+    },
+    barangayList: {
+      gap: 8,
+    },
+    barangayRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: isDark ? 'rgba(15, 23, 42, 0.65)' : '#f8fafc',
+      borderRadius: 10,
+      borderWidth: 1,
+      borderColor: THEME.border,
+      padding: 10,
+      gap: 10,
+    },
+    barangayZoneBar: {
+      width: 4,
+      height: 34,
+      borderRadius: 2,
+    },
+    barangayTopLine: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: 2,
+    },
+    barangayName: {
+      fontSize: 13,
+      fontWeight: '800',
+      color: THEME.text,
+    },
+    barangayMiniBadge: {
+      paddingHorizontal: 7,
+      paddingVertical: 2,
+      borderRadius: 6,
+      borderWidth: 1,
+    },
+    barangayMiniBadgeText: {
+      fontSize: 9.5,
+      fontWeight: '800',
+    },
+    barangaySub: {
+      fontSize: 11.5,
+      color: THEME.textSub,
+    },
+    kpiRow: {
+      flexDirection: 'row',
+      gap: 8,
+    },
+    kpiBox: {
+      flex: 1,
+      backgroundColor: isDark ? 'rgba(0, 0, 0, 0.28)' : 'rgba(0, 0, 0, 0.04)',
+      borderRadius: 10,
+      borderWidth: 1,
+      borderColor: THEME.border,
+      padding: 12,
+      alignItems: 'center',
+    },
+    kpiVal: {
+      fontSize: 16,
+      fontWeight: '800',
+      color: THEME.text,
+      marginBottom: 2,
+    },
+    kpiLbl: {
+      fontSize: 10,
+      fontWeight: '600',
+      color: THEME.textMuted,
+      textTransform: 'uppercase',
+    },
+    errorBanner: {
+      marginTop: 10,
+      fontSize: 12,
+      color: '#f43f5e',
+    },
+    suitabilityBadgeRow: {
+      marginBottom: 8,
+    },
+    suitabilityBadge: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      alignSelf: 'flex-start',
+      gap: 6,
+      paddingVertical: 4,
+      paddingHorizontal: 10,
+      borderRadius: 12,
+      borderWidth: 1,
+    },
+    suitabilityBadgeText: {
+      fontSize: 10.5,
+      fontWeight: '800',
+      textTransform: 'uppercase',
+      letterSpacing: 0.4,
+    },
+    suitabilitySummary: {
+      fontSize: 12.5,
+      color: THEME.textSub,
+      lineHeight: 18,
+      marginBottom: 12,
+    },
+    forecastTable: {
+      gap: 6,
+    },
+    forecastHeader: {
+      flexDirection: 'row',
+      paddingBottom: 8,
+      borderBottomWidth: 1,
+      borderBottomColor: THEME.border,
+    },
+    forecastHeadText: {
+      fontSize: 10,
+      fontWeight: '700',
+      color: THEME.textMuted,
+      textTransform: 'uppercase',
+    },
+    forecastRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      paddingVertical: 6,
+      borderBottomWidth: 1,
+      borderBottomColor: THEME.border,
+    },
+    forecastCellDay: {
+      fontSize: 12,
+      fontWeight: '700',
+      color: THEME.text,
+    },
+    forecastCellTemp: {
+      fontSize: 12,
+      color: '#B45309',
+      fontWeight: '600',
+    },
+    forecastCellPrecip: {
+      fontSize: 12,
+      color: '#06b6d4',
+    },
+    forecastCellLabel: {
+      fontSize: 12,
+      color: THEME.textSub,
+    },
+    pvoCard: {
+      backgroundColor: isDark ? 'rgba(56, 189, 248, 0.08)' : 'rgba(56, 189, 248, 0.12)',
+      borderWidth: 1,
+      borderColor: 'rgba(56, 189, 248, 0.3)',
+      borderRadius: 12,
+      padding: 14,
+    },
+    pvoTitle: {
+      fontSize: 10,
+      fontWeight: '800',
+      color: '#0284c7',
+      textTransform: 'uppercase',
+      letterSpacing: 0.6,
+      marginBottom: 3,
+    },
+    pvoName: {
+      fontSize: 13.5,
+      fontWeight: '800',
+      color: THEME.text,
+      marginBottom: 2,
+    },
+    pvoLocation: {
+      fontSize: 11.5,
+      color: THEME.textSub,
+      marginBottom: 6,
+    },
+    pvoRole: {
+      fontSize: 11.5,
+      color: THEME.textSub,
+      lineHeight: 16,
+      marginBottom: 10,
+    },
+    pvoCallBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: '#0284c7',
+      paddingVertical: 9,
+      paddingHorizontal: 14,
+      borderRadius: 8,
+    },
+    pvoCallBtnText: {
+      fontSize: 12,
+      fontWeight: '700',
+      color: '#FFFFFF',
+    },
+    modalBackdrop: {
+      flex: 1,
+      backgroundColor: 'rgba(3, 7, 18, 0.82)',
+      justifyContent: 'center',
+      padding: 18,
+    },
+    modalCard: {
+      backgroundColor: THEME.cardBg,
+      borderRadius: 16,
+      borderWidth: 1,
+      borderColor: THEME.border,
+      padding: 18,
+    },
+    modalHeader: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: 12,
+    },
+    modalTitle: {
+      fontSize: 16,
+      fontWeight: '800',
+      color: THEME.text,
+    },
+    modalSubText: {
+      fontSize: 12,
+      color: THEME.textSub,
+      lineHeight: 17,
+      marginBottom: 4,
+    },
+    inputLabel: {
+      fontSize: 10,
+      fontWeight: '800',
+      color: THEME.textSub,
+      marginBottom: 4,
+    },
+    textInput: {
+      backgroundColor: THEME.inputBg,
+      borderWidth: 1,
+      borderColor: THEME.border,
+      borderRadius: 10,
+      paddingHorizontal: 12,
+      paddingVertical: 8,
+      color: THEME.text,
+      fontSize: 12.5,
+    },
+    modalSuccessBox: {
+      alignItems: 'center',
+      paddingVertical: 14,
+      gap: 8,
+    },
+    modalSuccessTitle: {
+      fontSize: 16,
+      fontWeight: '800',
+      color: '#10b981',
+    },
+    modalSuccessRef: {
+      fontSize: 12,
+      fontWeight: '700',
+      color: '#38bdf8',
+    },
+    modalSuccessDesc: {
+      fontSize: 12,
+      color: THEME.textSub,
+      textAlign: 'center',
+      lineHeight: 17,
+    },
+    modalDoneBtn: {
+      marginTop: 8,
+      backgroundColor: '#10b981',
+      paddingVertical: 10,
+      paddingHorizontal: 28,
+      borderRadius: 10,
+    },
+    modalDoneBtnText: {
+      fontSize: 13,
+      fontWeight: '800',
+      color: '#ffffff',
+    },
+  });

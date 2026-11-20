@@ -2,128 +2,88 @@ import React, { createContext, useContext, useEffect, useState, useMemo } from '
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { MD3DarkTheme, MD3LightTheme } from 'react-native-paper';
 
-export const DARK_THEME = {
-  mode: 'dark',
-  isDark: true,
-  bgDeep: '#070A13',
-  bgCard: 'rgba(13, 20, 36, 0.92)',
-  bgCardSolid: '#0D1424',
-  bgCardAlt: 'rgba(18, 27, 46, 0.85)',
-  borderCard: 'rgba(255, 255, 255, 0.10)',
-  borderCardHover: 'rgba(244, 63, 94, 0.35)',
-  surfaceMuted: 'rgba(255, 255, 255, 0.04)',
-  surfaceMutedStrong: 'rgba(255, 255, 255, 0.08)',
-  cardHeaderBg: 'rgba(255, 255, 255, 0.03)',
-  inputBg: 'rgba(255, 255, 255, 0.04)',
-  inputBorder: 'rgba(255, 255, 255, 0.12)',
-  botBubbleBg: 'rgba(18, 27, 46, 0.95)',
-  botBubbleBorder: 'rgba(255, 255, 255, 0.10)',
-  textMain: '#F8FAFC',
-  textMuted: '#94A3B8',
-  textFaint: '#64748B',
-  primary: '#F43F5E',
-  primaryHover: '#FB7185',
-  primaryDark: '#BE123C',
-  primaryGlow: 'rgba(244, 63, 94, 0.25)',
-  emerald: '#10B981',
-  emeraldGlow: 'rgba(16, 185, 129, 0.25)',
-  cyan: '#06B6D4',
-  amber: '#F59E0B',
-  navBarBg: 'rgba(11, 18, 32, 0.96)',
-  navBarBorder: 'rgba(255, 255, 255, 0.10)',
-  statusBarStyle: 'light',
-  dialogBg: '#0D1424',
-  shadowColor: '#000000',
-  glowTopLeft: 'rgba(244, 63, 94, 0.12)',
-  glowTopRight: 'rgba(6, 182, 212, 0.09)',
-};
-
+// Unified Department of Agriculture (DA) & Luna LGU Palette:
+// DA Forest Green (#1B5E20), Golden Yellow (#FDB813), Barangay Civic Blue (#0038A8), Agricultural Mint (#F4F7F4)
 export const LIGHT_THEME = {
   mode: 'light',
   isDark: false,
-  bgDeep: '#F8FAFC',
+  bgDeep: '#F4F7F4',
   bgCard: '#FFFFFF',
   bgCardSolid: '#FFFFFF',
-  bgCardAlt: '#F1F5F9',
-  borderCard: '#E2E8F0',
-  borderCardHover: 'rgba(225, 29, 72, 0.35)',
-  surfaceMuted: '#F1F5F9',
-  surfaceMutedStrong: '#E2E8F0',
-  cardHeaderBg: '#F8FAFC',
+  bgCardAlt: '#E8F5E9',
+  borderCard: '#C8E6C9',
+  borderCardHover: '#1B5E20',
+  surfaceMuted: '#FFFBEB',
+  surfaceMutedStrong: '#FEF3C7',
+  cardHeaderBg: '#F4F7F4',
   inputBg: '#FFFFFF',
   inputBorder: '#CBD5E1',
-  botBubbleBg: '#F1F5F9',
-  botBubbleBorder: '#E2E8F0',
-  textMain: '#0F172A',
+  botBubbleBg: '#F0F7F0',
+  botBubbleBorder: '#A5D6A7',
+  textMain: '#1E293B',
   textMuted: '#475569',
-  textFaint: '#94A3B8',
-  primary: '#E11D48',
-  primaryHover: '#F43F5E',
-  primaryDark: '#9F1239',
-  primaryGlow: 'rgba(225, 29, 72, 0.18)',
-  emerald: '#059669',
-  emeraldGlow: 'rgba(5, 150, 105, 0.18)',
-  cyan: '#0891B2',
-  amber: '#D97706',
-  navBarBg: 'rgba(255, 255, 255, 0.96)',
-  navBarBorder: '#E2E8F0',
+  textFaint: '#64748B',
+  primary: '#1B5E20',
+  primaryHover: '#2E7D32',
+  primaryDark: '#144517',
+  primaryGlow: 'rgba(27, 94, 32, 0.22)',
+  gold: '#FDB813',
+  goldBright: '#FFB300',
+  goldSoft: '#FFFBEB',
+  goldBorder: '#FDB813',
+  civicBlue: '#0038A8',
+  emerald: '#2E7D32',
+  emeraldGlow: 'rgba(46, 125, 50, 0.2)',
+  cyan: '#0038A8',
+  amber: '#F59E0B',
+  suspectedOrange: '#EA580C',
+  outbreakRed: '#DC2626',
+  navBarBg: 'rgba(255, 255, 255, 0.98)',
+  navBarBorder: '#C8E6C9',
   statusBarStyle: 'dark',
   dialogBg: '#FFFFFF',
-  shadowColor: '#0F172A',
-  glowTopLeft: 'rgba(225, 29, 72, 0.08)',
-  glowTopRight: 'rgba(8, 145, 178, 0.06)',
+  shadowColor: '#1B5E20',
+  glowTopLeft: 'rgba(27, 94, 32, 0.14)',
+  glowTopRight: 'rgba(253, 184, 19, 0.18)',
 };
+
+export const DARK_THEME = LIGHT_THEME;
 
 const THEME_STORAGE_KEY = 'pigify-theme';
 
 const ThemeContext = createContext({
-  theme: 'dark',
-  isDark: true,
-  colors: DARK_THEME,
+  theme: 'light',
+  isDark: false,
+  colors: LIGHT_THEME,
   toggleTheme: () => {},
   setTheme: () => {},
-  paperTheme: MD3DarkTheme,
+  paperTheme: MD3LightTheme,
 });
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setThemeState] = useState('dark');
+  const [theme] = useState('light');
 
   useEffect(() => {
-    AsyncStorage.getItem(THEME_STORAGE_KEY)
-      .then((saved) => {
-        if (saved === 'light' || saved === 'dark') {
-          setThemeState(saved);
-        }
-      })
-      .catch((err) => {
-        console.warn('Failed to load theme preference:', err);
-      });
+    AsyncStorage.setItem(THEME_STORAGE_KEY, 'light').catch(() => {});
   }, []);
 
-  const setTheme = async (newTheme) => {
-    if (newTheme !== 'light' && newTheme !== 'dark') return;
-    setThemeState(newTheme);
-    try {
-      await AsyncStorage.setItem(THEME_STORAGE_KEY, newTheme);
-    } catch (e) {
-      console.warn('Failed to save theme preference:', e);
-    }
+  const setTheme = async () => {
+    // Locked to Luna, La Union White & Gold Light Mode
   };
 
   const toggleTheme = () => {
-    setTheme(theme === 'dark' ? 'light' : 'dark');
+    // Locked to Luna, La Union White & Gold Light Mode
   };
 
-  const colors = useMemo(() => (theme === 'dark' ? DARK_THEME : LIGHT_THEME), [theme]);
-  const isDark = theme === 'dark';
+  const colors = LIGHT_THEME;
+  const isDark = false;
 
-  const paperTheme = useMemo(() => {
-    const base = isDark ? MD3DarkTheme : MD3LightTheme;
-    return {
-      ...base,
-      dark: isDark,
+  const paperTheme = useMemo(
+    () => ({
+      ...MD3LightTheme,
+      dark: false,
       colors: {
-        ...base.colors,
+        ...MD3LightTheme.colors,
         primary: colors.primary,
         background: colors.bgDeep,
         surface: colors.dialogBg,
@@ -131,7 +91,7 @@ export const ThemeProvider = ({ children }) => {
         onSurface: colors.textMain,
         onSurfaceVariant: colors.textMuted,
         elevation: {
-          ...(base.colors?.elevation || {}),
+          ...(MD3LightTheme.colors?.elevation || {}),
           level0: colors.bgDeep,
           level1: colors.bgCardSolid,
           level2: colors.bgCardSolid,
@@ -140,8 +100,9 @@ export const ThemeProvider = ({ children }) => {
           level5: colors.dialogBg,
         },
       },
-    };
-  }, [isDark, colors]);
+    }),
+    [colors]
+  );
 
   const value = useMemo(
     () => ({

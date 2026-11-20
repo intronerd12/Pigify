@@ -1,45 +1,32 @@
-import React, { createContext, useContext, useEffect, useState } from 'react';
+import React, { createContext, useContext, useEffect } from 'react';
 
+// Permanently locked to Luna, La Union White & Golden-Yellow Light Theme
 const ThemeContext = createContext({
-  theme: 'dark',
+  theme: 'light',
   toggleTheme: () => {},
   setTheme: () => {},
-  isDark: true,
+  isDark: false,
 });
 
 export const ThemeProvider = ({ children }) => {
-  const [theme, setThemeState] = useState(() => {
-    try {
-      const saved = localStorage.getItem('pigify-theme');
-      if (saved === 'light' || saved === 'dark') return saved;
-      // Default to high-tech dark theme
-      return 'dark';
-    } catch {
-      return 'dark';
-    }
-  });
+  const theme = 'light';
 
   useEffect(() => {
     try {
-      document.documentElement.setAttribute('data-theme', theme);
-      document.body.classList.remove('theme-dark', 'theme-light');
-      document.body.classList.add(theme === 'dark' ? 'theme-dark' : 'theme-light');
-      localStorage.setItem('pigify-theme', theme);
+      document.documentElement.setAttribute('data-theme', 'light');
+      document.body.classList.remove('theme-dark');
+      document.body.classList.add('theme-light');
+      localStorage.setItem('pigify-theme', 'light');
     } catch (e) {
       console.warn('Theme storage error:', e);
     }
-  }, [theme]);
+  }, []);
 
-  const toggleTheme = () => {
-    setThemeState((prev) => (prev === 'dark' ? 'light' : 'dark'));
-  };
-
-  const setTheme = (val) => {
-    if (val === 'dark' || val === 'light') setThemeState(val);
-  };
+  const toggleTheme = () => {};
+  const setTheme = () => {};
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme, isDark: theme === 'dark' }}>
+    <ThemeContext.Provider value={{ theme, toggleTheme, setTheme, isDark: false }}>
       {children}
     </ThemeContext.Provider>
   );

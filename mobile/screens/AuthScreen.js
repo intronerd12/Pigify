@@ -38,34 +38,35 @@ import {
 
 const { width } = Dimensions.get('window');
 
-// ── Web Design Tokens (Exact 1:1 match with AuthPro.css & Home.css) ───────────
+// ── Official DA Forest Green & Harvest Gold Clinical Light Palette ─────────
 const BASE_THEME = {
-  bgDeep: '#070A13',
-  bgCard: 'rgba(13, 20, 36, 0.92)',
-  bgInput: 'rgba(20, 29, 48, 0.85)',
-  borderCard: 'rgba(255, 255, 255, 0.10)',
-  borderInput: 'rgba(255, 255, 255, 0.14)',
-  borderFocus: '#F43F5E',
+  bgDeep: '#F4F7F4',
+  bgCard: '#FFFFFF',
+  bgInput: '#FFFFFF',
+  borderCard: '#C8E6C9',
+  borderInput: '#D1DFD3',
+  borderFocus: '#1B5E20',
 
-  primary: '#F43F5E',
-  primaryHover: '#FB7185',
-  primaryDark: '#BE123C',
-  emerald: '#10B981',
-  emeraldGlow: 'rgba(16, 185, 129, 0.25)',
-  cyan: '#06B6D4',
+  primary: '#1B5E20',
+  primaryHover: '#2E7D32',
+  primaryDark: '#144517',
+  gold: '#FDB813',
+  emerald: '#2E7D32',
+  emeraldGlow: 'rgba(46, 125, 50, 0.2)',
+  cyan: '#0038A8',
   amber: '#F59E0B',
 
-  textMain: '#F8FAFC',
-  textMuted: '#94A3B8',
+  textMain: '#1E293B',
+  textMuted: '#475569',
   textFaint: '#64748B',
 
-  error: '#F43F5E',
-  errorBg: 'rgba(244, 63, 94, 0.12)',
-  errorBorder: 'rgba(244, 63, 94, 0.3)',
+  error: '#DC2626',
+  errorBg: 'rgba(220, 38, 38, 0.08)',
+  errorBorder: 'rgba(220, 38, 38, 0.28)',
 };
 
 export default function AuthScreen({ onLogin }) {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
 
   const THEME = useMemo(
     () => ({
@@ -73,18 +74,18 @@ export default function AuthScreen({ onLogin }) {
       bgDeep: colors.bgDeep,
       bgCard: colors.bgCard,
       bgInput: colors.inputBg,
-      borderCard: colors.borderSubtle,
-      borderInput: colors.borderSubtle,
+      borderCard: colors.borderCard,
+      borderInput: '#CBD5E1',
       textMain: colors.textMain,
       textMuted: colors.textMuted,
-      textFaint: isDark ? '#64748B' : '#94A3B8',
+      textFaint: colors.textFaint,
     }),
-    [colors, isDark]
+    [colors]
   );
 
   const styles = useMemo(
-    () => createStyles(THEME, colors, isDark),
-    [THEME, colors, isDark]
+    () => createStyles(THEME, colors),
+    [THEME, colors]
   );
 
   const [isLogin, setIsLogin] = useState(true);
@@ -399,7 +400,7 @@ export default function AuthScreen({ onLogin }) {
       if (sbProf?.avatar) {
         savedAvatar = sbProf.avatar;
       }
-    } catch {}
+    } catch { }
 
     let finalUser = {
       _id: googleId,
@@ -460,7 +461,7 @@ export default function AuthScreen({ onLogin }) {
 
   return (
     <View style={styles.container}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
 
       {/* Cyber Grid Mesh + Ambient Radial Glows (1:1 match with web .pigify-grid-mesh) */}
       <GridBackground />
@@ -673,8 +674,8 @@ export default function AuthScreen({ onLogin }) {
                     <LinearGradient
                       colors={
                         loading
-                          ? ['#F43F5E', '#BE123C', '#881337']
-                          : [THEME.primary, THEME.primaryDark]
+                          ? ['#FACC15', '#EAB308']
+                          : ['#FDE047', '#FACC15']
                       }
                       start={{ x: 0, y: 0 }}
                       end={{ x: 1, y: 0 }}
@@ -683,7 +684,7 @@ export default function AuthScreen({ onLogin }) {
                       {loading ? (
                         <View style={styles.submitLoadingRow}>
                           <View style={styles.spinnerContainer}>
-                            <ActivityIndicator size="small" color="#FFFFFF" />
+                            <ActivityIndicator size="small" color="#0F172A" />
                           </View>
                           <View style={styles.loadingTextCol}>
                             <Text style={styles.submitBtnTextLoading}>
@@ -702,7 +703,7 @@ export default function AuthScreen({ onLogin }) {
                           <Ionicons
                             name="arrow-forward"
                             size={18}
-                            color="#FFFFFF"
+                            color="#0F172A"
                             style={{ marginLeft: 8 }}
                           />
                         </View>
@@ -751,18 +752,18 @@ export default function AuthScreen({ onLogin }) {
               style={{
                 flexDirection: 'row',
                 alignItems: 'center',
-                backgroundColor: 'rgba(255, 255, 255, 0.05)',
+                backgroundColor: '#FEFCE8',
                 paddingHorizontal: 12,
                 paddingVertical: 6,
                 borderRadius: 20,
                 borderWidth: 1,
-                borderColor: 'rgba(255, 255, 255, 0.1)',
+                borderColor: '#FDE68A',
                 marginBottom: 10,
               }}
               activeOpacity={0.8}
             >
-              <Ionicons name="server-outline" size={13} color="#10B981" style={{ marginRight: 6 }} />
-              <Text style={{ fontSize: 11, color: '#94A3B8', fontWeight: '500' }} numberOfLines={1}>
+              <Ionicons name="server-outline" size={13} color="#059669" style={{ marginRight: 6 }} />
+              <Text style={{ fontSize: 11, color: '#475569', fontWeight: '600' }} numberOfLines={1}>
                 Server: {currentApiUrl}
               </Text>
               <Ionicons name="chevron-forward" size={12} color="#64748B" style={{ marginLeft: 4 }} />
@@ -871,17 +872,17 @@ export default function AuthScreen({ onLogin }) {
                   style={{
                     flexDirection: 'row',
                     alignItems: 'center',
-                    backgroundColor: 'rgba(255,255,255,0.04)',
+                    backgroundColor: '#FFFDF5',
                     borderWidth: 1,
-                    borderColor: 'rgba(255,255,255,0.12)',
+                    borderColor: '#FDE68A',
                     padding: 11,
                     borderRadius: 12,
                   }}
                 >
-                  <Ionicons name="person-circle" size={28} color="#38BDF8" style={{ marginRight: 10 }} />
+                  <Ionicons name="person-circle" size={28} color="#0284C7" style={{ marginRight: 10 }} />
                   <View style={{ flex: 1 }}>
-                    <Text style={{ fontSize: 13, fontWeight: '700', color: '#F8FAFC' }}>{acc.name}</Text>
-                    <Text style={{ fontSize: 11, color: '#94A3B8' }}>{acc.email}</Text>
+                    <Text style={{ fontSize: 13, fontWeight: '700', color: '#0F172A' }}>{acc.name}</Text>
+                    <Text style={{ fontSize: 11, color: '#475569' }}>{acc.email}</Text>
                   </View>
                   <Ionicons name="chevron-forward" size={16} color="#64748B" />
                 </TouchableOpacity>
@@ -889,7 +890,7 @@ export default function AuthScreen({ onLogin }) {
             </View>
 
             <View style={{ width: '100%', marginTop: 12 }}>
-              <Text style={{ fontSize: 10, fontWeight: '800', color: '#94A3B8', marginBottom: 6 }}>
+              <Text style={{ fontSize: 10, fontWeight: '800', color: '#475569', marginBottom: 6 }}>
                 OR SIGN IN WITH ANOTHER GOOGLE EMAIL:
               </Text>
               <TextInput
@@ -962,18 +963,18 @@ export default function AuthScreen({ onLogin }) {
 
             <ScrollView showsVerticalScrollIndicator={false} style={{ width: '100%', marginVertical: 10 }}>
               {/* Active Target Banner */}
-              <View style={{ backgroundColor: 'rgba(20, 29, 48, 0.9)', padding: 12, borderRadius: 12, borderWidth: 1, borderColor: 'rgba(255,255,255,0.1)', marginBottom: 12 }}>
+              <View style={{ backgroundColor: '#FEFCE8', padding: 12, borderRadius: 12, borderWidth: 1, borderColor: '#FDE68A', marginBottom: 12 }}>
                 <Text style={{ fontSize: 10, fontWeight: '700', color: THEME.textMuted, letterSpacing: 1, marginBottom: 4 }}>
                   ACTIVE TARGET URL
                 </Text>
-                <Text style={{ fontSize: 12, fontWeight: '600', color: '#38BDF8', fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace' }} numberOfLines={1}>
+                <Text style={{ fontSize: 12, fontWeight: '600', color: '#0284C7', fontFamily: Platform.OS === 'ios' ? 'Courier' : 'monospace' }} numberOfLines={1}>
                   {currentApiUrl || 'None configured'}
                 </Text>
 
                 <View style={{ flexDirection: 'row', alignItems: 'center', marginTop: 8 }}>
                   {testingBackend ? (
                     <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                      <ActivityIndicator size="small" color="#F43F5E" style={{ marginRight: 6 }} />
+                      <ActivityIndicator size="small" color="#CA8A04" style={{ marginRight: 6 }} />
                       <Text style={{ fontSize: 11, color: THEME.textMuted }}>Testing connection...</Text>
                     </View>
                   ) : backendHealth ? (
@@ -982,10 +983,10 @@ export default function AuthScreen({ onLogin }) {
                         width: 8,
                         height: 8,
                         borderRadius: 4,
-                        backgroundColor: backendHealth.ok ? '#10B981' : '#EF4444',
+                        backgroundColor: backendHealth.ok ? '#059669' : '#DC2626',
                         marginRight: 6
                       }} />
-                      <Text style={{ fontSize: 11, fontWeight: '600', color: backendHealth.ok ? '#10B981' : '#EF4444' }}>
+                      <Text style={{ fontSize: 11, fontWeight: '600', color: backendHealth.ok ? '#059669' : '#DC2626' }}>
                         {backendHealth.ok ? `Online (${backendHealth.latency}ms)` : 'Unreachable / Offline'}
                       </Text>
                     </View>
@@ -1008,9 +1009,9 @@ export default function AuthScreen({ onLogin }) {
                     style={{
                       flexDirection: 'row',
                       alignItems: 'center',
-                      backgroundColor: isSelected ? 'rgba(244, 63, 94, 0.12)' : 'rgba(255,255,255,0.03)',
+                      backgroundColor: isSelected ? '#FEF9C3' : '#FFFDF5',
                       borderWidth: 1,
-                      borderColor: isSelected ? THEME.primary : 'rgba(255,255,255,0.08)',
+                      borderColor: isSelected ? '#CA8A04' : '#E2E8F0',
                       padding: 10,
                       borderRadius: 10,
                       marginBottom: 8,
@@ -1023,7 +1024,7 @@ export default function AuthScreen({ onLogin }) {
                       style={{ marginRight: 10 }}
                     />
                     <View style={{ flex: 1 }}>
-                      <Text style={{ fontSize: 12, fontWeight: '600', color: isSelected ? '#FFFFFF' : THEME.textMain }}>
+                      <Text style={{ fontSize: 12, fontWeight: '700', color: isSelected ? '#854D0E' : THEME.textMain }}>
                         {env.name}
                       </Text>
                       <Text style={{ fontSize: 10, color: THEME.textMuted }} numberOfLines={1}>
@@ -1109,403 +1110,406 @@ export default function AuthScreen({ onLogin }) {
   );
 }
 
-const createStyles = (THEME, colors, isDark) =>
+const createStyles = (THEME, colors) =>
   StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: THEME.bgDeep,
-  },
-  keyboardView: {
-    flex: 1,
-    backgroundColor: 'transparent',
-  },
-  lockedContainer: {
-    flex: 1,
-    paddingHorizontal: 20,
-    paddingTop: Platform.OS === 'ios' ? 48 : 22,
-    paddingBottom: Platform.OS === 'ios' ? 22 : 12,
-    justifyContent: 'space-between',
-    backgroundColor: 'transparent',
-  },
-  headerContent: {
-    alignItems: 'center',
-    marginBottom: 6,
-  },
-  kickerBadge: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(16, 185, 129, 0.12)',
-    borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.28)',
-    paddingHorizontal: 10,
-    paddingVertical: 3,
-    borderRadius: 20,
-    marginBottom: 8,
-  },
-  kickerDot: {
-    width: 6,
-    height: 6,
-    borderRadius: 3,
-    backgroundColor: THEME.emerald,
-    marginRight: 8,
-  },
-  kickerText: {
-    fontSize: 9,
-    fontWeight: '800',
-    color: '#34D399',
-    letterSpacing: 1.1,
-  },
-  logoBadge: {
-    width: 54,
-    height: 54,
-    marginBottom: 6,
-    elevation: 8,
-    shadowColor: THEME.primary,
-    shadowOpacity: 0.35,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-  },
-  appTitle: {
-    fontSize: 24,
-    fontWeight: '800',
-    color: THEME.textMain,
-    letterSpacing: 0.5,
-  },
-  appTagline: {
-    fontSize: 12,
-    color: THEME.textMuted,
-    marginTop: 2,
-    fontWeight: '500',
-  },
-  authCard: {
-    backgroundColor: THEME.bgCard,
-    borderRadius: 22,
-    borderWidth: 1,
-    borderColor: THEME.borderCard,
-    paddingHorizontal: 20,
-    paddingVertical: 14,
-    position: 'relative',
-    shadowColor: '#000000',
-    shadowOpacity: isDark ? 0.5 : 0.08,
-    shadowRadius: 16,
-    shadowOffset: { width: 0, height: 8 },
-  },
-  cornerTL: {
-    position: 'absolute',
-    top: 8,
-    left: 8,
-    width: 12,
-    height: 12,
-    borderTopWidth: 2,
-    borderLeftWidth: 2,
-    borderColor: THEME.primary,
-  },
-  cornerTR: {
-    position: 'absolute',
-    top: 8,
-    right: 8,
-    width: 12,
-    height: 12,
-    borderTopWidth: 2,
-    borderRightWidth: 2,
-    borderColor: THEME.primary,
-  },
-  cornerBL: {
-    position: 'absolute',
-    bottom: 8,
-    left: 8,
-    width: 12,
-    height: 12,
-    borderBottomWidth: 2,
-    borderLeftWidth: 2,
-    borderColor: THEME.primary,
-  },
-  cornerBR: {
-    position: 'absolute',
-    bottom: 8,
-    right: 8,
-    width: 12,
-    height: 12,
-    borderBottomWidth: 2,
-    borderRightWidth: 2,
-    borderColor: THEME.primary,
-  },
-  tabContainer: {
-    flexDirection: 'row',
-    backgroundColor: isDark ? 'rgba(20, 29, 48, 0.7)' : 'rgba(241, 245, 249, 0.9)',
-    borderWidth: 1,
-    borderColor: THEME.borderCard,
-    borderRadius: 12,
-    padding: 3,
-    marginBottom: 12,
-  },
-  tabButton: {
-    flex: 1,
-    paddingVertical: 7,
-    borderRadius: 9,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  tabButtonActive: {
-    backgroundColor: isDark ? 'rgba(30, 41, 59, 0.95)' : '#ffffff',
-    borderWidth: 1,
-    borderColor: THEME.borderCard,
-  },
-  tabText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: THEME.textFaint,
-  },
-  tabTextActive: {
-    color: THEME.textMain,
-    fontWeight: '700',
-  },
-  formContent: {
-    width: '100%',
-  },
-  inputWrapper: {
-    marginBottom: 8,
-  },
-  inputLabel: {
-    fontSize: 9,
-    fontWeight: '800',
-    color: THEME.textMuted,
-    letterSpacing: 0.8,
-    marginBottom: 3,
-    marginLeft: 2,
-  },
-  input: {
-    backgroundColor: THEME.bgInput,
-    fontSize: 13,
-  },
-  strengthBox: {
-    marginBottom: 8,
-    paddingHorizontal: 4,
-  },
-  strengthHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    marginBottom: 3,
-  },
-  strengthLabelText: {
-    fontSize: 10,
-    color: THEME.textMuted,
-  },
-  strengthValueText: {
-    fontSize: 10,
-    fontWeight: '700',
-  },
-  strengthTrack: {
-    height: 3,
-    borderRadius: 2,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-    overflow: 'hidden',
-  },
-  strengthBar: {
-    height: '100%',
-    borderRadius: 2,
-  },
-  errorBox: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: THEME.errorBg,
-    borderWidth: 1,
-    borderColor: THEME.errorBorder,
-    borderRadius: 10,
-    paddingHorizontal: 10,
-    paddingVertical: 6,
-    marginBottom: 8,
-  },
-  errorText: {
-    fontSize: 11,
-    color: THEME.error,
-    marginLeft: 6,
-    flex: 1,
-  },
-  forgotBtn: {
-    alignSelf: 'flex-end',
-    marginBottom: 8,
-    marginTop: -2,
-  },
-  forgotText: {
-    fontSize: 11,
-    color: THEME.primaryHover,
-    fontWeight: '600',
-  },
-  submitBtnWrapper: {
-    borderRadius: 14,
-    marginTop: 4,
-    elevation: 6,
-    shadowColor: THEME.primary,
-    shadowOpacity: 0.45,
-    shadowRadius: 10,
-    shadowOffset: { width: 0, height: 4 },
-  },
-  submitBtnWrapperLoading: {
-    shadowOpacity: 0.8,
-    shadowRadius: 16,
-    elevation: 9,
-  },
-  submitTouchable: {
-    borderRadius: 14,
-    overflow: 'hidden',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.16)',
-  },
-  submitGradient: {
-    height: 52,
-    paddingHorizontal: 16,
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  submitBtnRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  submitBtnText: {
-    color: '#FFFFFF',
-    fontSize: 14,
-    fontWeight: '700',
-    letterSpacing: 0.4,
-  },
-  submitLoadingRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-  spinnerContainer: {
-    marginRight: 10,
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  loadingTextCol: {
-    justifyContent: 'center',
-  },
-  submitBtnTextLoading: {
-    color: '#FFFFFF',
-    fontSize: 13,
-    fontWeight: '700',
-    letterSpacing: 0.3,
-  },
-  submitBtnSubLoading: {
-    color: 'rgba(255, 255, 255, 0.78)',
-    fontSize: 9.5,
-    fontWeight: '600',
-    letterSpacing: 0.6,
-    marginTop: 1,
-  },
-  dividerRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    marginVertical: 8,
-  },
-  dividerLine: {
-    flex: 1,
-    height: 1,
-    backgroundColor: 'rgba(255, 255, 255, 0.1)',
-  },
-  dividerText: {
-    fontSize: 11,
-    color: THEME.textFaint,
-    marginHorizontal: 10,
-  },
-  googleBtn: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    backgroundColor: 'rgba(20, 29, 48, 0.85)',
-    borderWidth: 1,
-    borderColor: THEME.borderInput,
-    borderRadius: 12,
-    paddingVertical: 10,
-  },
-  googleBtnText: {
-    fontSize: 13,
-    fontWeight: '600',
-    color: THEME.textMain,
-  },
-  footer: {
-    marginTop: 6,
-    paddingHorizontal: 10,
-    alignItems: 'center',
-  },
-  footerText: {
-    fontSize: 10,
-    color: THEME.textFaint,
-    textAlign: 'center',
-    lineHeight: 14,
-  },
-  modalOverlay: {
-    flex: 1,
-    backgroundColor: 'rgba(0, 0, 0, 0.75)',
-    justifyContent: 'center',
-    padding: 24,
-  },
-  modalCard: {
-    backgroundColor: THEME.bgCard,
-    borderRadius: 24,
-    borderWidth: 1,
-    borderColor: THEME.borderCard,
-    padding: 24,
-    alignItems: 'center',
-  },
-  modalIconCircle: {
-    width: 64,
-    height: 64,
-    borderRadius: 32,
-    backgroundColor: 'rgba(244, 63, 94, 0.12)',
-    alignItems: 'center',
-    justifyContent: 'center',
-    marginBottom: 16,
-  },
-  modalTitle: {
-    fontSize: 20,
-    fontWeight: '800',
-    color: THEME.textMain,
-    marginBottom: 6,
-  },
-  modalDesc: {
-    fontSize: 13,
-    color: THEME.textMuted,
-    textAlign: 'center',
-  },
-  modalEmail: {
-    fontSize: 14,
-    fontWeight: '700',
-    color: THEME.primaryHover,
-    marginVertical: 4,
-  },
-  modalInstruction: {
-    fontSize: 12,
-    color: THEME.textMuted,
-    textAlign: 'center',
-    marginTop: 6,
-    marginBottom: 16,
-    lineHeight: 17,
-  },
-  resendBtn: {
-    paddingVertical: 8,
-    marginBottom: 6,
-  },
-  resendBtnText: {
-    fontSize: 13,
-    color: THEME.primaryHover,
-    fontWeight: '600',
-  },
-  successBanner: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    backgroundColor: 'rgba(16, 185, 129, 0.12)',
-    borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.3)',
-    borderRadius: 10,
-    padding: 10,
-    marginBottom: 12,
-  },
-  successBannerText: {
-    fontSize: 12,
-    color: '#34D399',
-    marginLeft: 6,
-  },
-});
+    container: {
+      flex: 1,
+      backgroundColor: THEME.bgDeep,
+    },
+    keyboardView: {
+      flex: 1,
+      backgroundColor: 'transparent',
+    },
+    lockedContainer: {
+      flex: 1,
+      paddingHorizontal: 20,
+      paddingTop: Platform.OS === 'ios' ? 48 : 22,
+      paddingBottom: Platform.OS === 'ios' ? 22 : 12,
+      justifyContent: 'space-between',
+      backgroundColor: 'transparent',
+    },
+    headerContent: {
+      alignItems: 'center',
+      marginBottom: 6,
+    },
+    kickerBadge: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: 'rgba(5, 150, 105, 0.1)',
+      borderWidth: 1,
+      borderColor: 'rgba(5, 150, 105, 0.28)',
+      paddingHorizontal: 10,
+      paddingVertical: 3,
+      borderRadius: 20,
+      marginBottom: 8,
+    },
+    kickerDot: {
+      width: 6,
+      height: 6,
+      borderRadius: 3,
+      backgroundColor: THEME.emerald,
+      marginRight: 8,
+    },
+    kickerText: {
+      fontSize: 9,
+      fontWeight: '800',
+      color: '#059669',
+      letterSpacing: 1.1,
+    },
+    logoBadge: {
+      width: 54,
+      height: 54,
+      marginBottom: 6,
+      elevation: 6,
+      shadowColor: '#CA8A04',
+      shadowOpacity: 0.28,
+      shadowRadius: 10,
+      shadowOffset: { width: 0, height: 4 },
+    },
+    appTitle: {
+      fontSize: 24,
+      fontWeight: '800',
+      color: THEME.textMain,
+      letterSpacing: 0.5,
+    },
+    appTagline: {
+      fontSize: 12,
+      color: THEME.textMuted,
+      marginTop: 2,
+      fontWeight: '500',
+    },
+    authCard: {
+      backgroundColor: THEME.bgCard,
+      borderRadius: 22,
+      borderWidth: 1,
+      borderColor: THEME.borderCard,
+      paddingHorizontal: 20,
+      paddingVertical: 14,
+      position: 'relative',
+      shadowColor: '#854D0E',
+      shadowOpacity: 0.08,
+      shadowRadius: 16,
+      shadowOffset: { width: 0, height: 8 },
+      elevation: 3,
+    },
+    cornerTL: {
+      position: 'absolute',
+      top: 8,
+      left: 8,
+      width: 12,
+      height: 12,
+      borderTopWidth: 2,
+      borderLeftWidth: 2,
+      borderColor: '#EAB308',
+    },
+    cornerTR: {
+      position: 'absolute',
+      top: 8,
+      right: 8,
+      width: 12,
+      height: 12,
+      borderTopWidth: 2,
+      borderRightWidth: 2,
+      borderColor: '#EAB308',
+    },
+    cornerBL: {
+      position: 'absolute',
+      bottom: 8,
+      left: 8,
+      width: 12,
+      height: 12,
+      borderBottomWidth: 2,
+      borderLeftWidth: 2,
+      borderColor: '#EAB308',
+    },
+    cornerBR: {
+      position: 'absolute',
+      bottom: 8,
+      right: 8,
+      width: 12,
+      height: 12,
+      borderBottomWidth: 2,
+      borderRightWidth: 2,
+      borderColor: '#EAB308',
+    },
+    tabContainer: {
+      flexDirection: 'row',
+      backgroundColor: '#FEFCE8',
+      borderWidth: 1,
+      borderColor: '#FDE68A',
+      borderRadius: 12,
+      padding: 3,
+      marginBottom: 12,
+    },
+    tabButton: {
+      flex: 1,
+      paddingVertical: 7,
+      borderRadius: 9,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    tabButtonActive: {
+      backgroundColor: '#FFFFFF',
+      borderWidth: 1,
+      borderColor: '#FACC15',
+    },
+    tabText: {
+      fontSize: 13,
+      fontWeight: '600',
+      color: THEME.textFaint,
+    },
+    tabTextActive: {
+      color: THEME.textMain,
+      fontWeight: '700',
+    },
+    formContent: {
+      width: '100%',
+    },
+    inputWrapper: {
+      marginBottom: 8,
+    },
+    inputLabel: {
+      fontSize: 9,
+      fontWeight: '800',
+      color: THEME.textMuted,
+      letterSpacing: 0.8,
+      marginBottom: 3,
+      marginLeft: 2,
+    },
+    input: {
+      backgroundColor: THEME.bgInput,
+      fontSize: 13,
+    },
+    strengthBox: {
+      marginBottom: 8,
+      paddingHorizontal: 4,
+    },
+    strengthHeader: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      marginBottom: 3,
+    },
+    strengthLabelText: {
+      fontSize: 10,
+      color: THEME.textMuted,
+    },
+    strengthValueText: {
+      fontSize: 10,
+      fontWeight: '700',
+    },
+    strengthTrack: {
+      height: 3,
+      borderRadius: 2,
+      backgroundColor: '#E2E8F0',
+      overflow: 'hidden',
+    },
+    strengthBar: {
+      height: '100%',
+      borderRadius: 2,
+    },
+    errorBox: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: THEME.errorBg,
+      borderWidth: 1,
+      borderColor: THEME.errorBorder,
+      borderRadius: 10,
+      paddingHorizontal: 10,
+      paddingVertical: 6,
+      marginBottom: 8,
+    },
+    errorText: {
+      fontSize: 11,
+      color: THEME.error,
+      marginLeft: 6,
+      flex: 1,
+    },
+    forgotBtn: {
+      alignSelf: 'flex-end',
+      marginBottom: 8,
+      marginTop: -2,
+    },
+    forgotText: {
+      fontSize: 11,
+      color: THEME.primaryHover,
+      fontWeight: '600',
+    },
+    submitBtnWrapper: {
+      borderRadius: 14,
+      marginTop: 4,
+      elevation: 4,
+      shadowColor: '#854D0E',
+      shadowOpacity: 0.25,
+      shadowRadius: 8,
+      shadowOffset: { width: 0, height: 3 },
+    },
+    submitBtnWrapperLoading: {
+      shadowOpacity: 0.35,
+      shadowRadius: 12,
+      elevation: 6,
+    },
+    submitTouchable: {
+      borderRadius: 14,
+      overflow: 'hidden',
+      borderWidth: 1,
+      borderColor: '#CA8A04',
+    },
+    submitGradient: {
+      height: 52,
+      paddingHorizontal: 16,
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    submitBtnRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    submitBtnText: {
+      color: '#0F172A',
+      fontSize: 14,
+      fontWeight: '800',
+      letterSpacing: 0.4,
+    },
+    submitLoadingRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+    },
+    spinnerContainer: {
+      marginRight: 10,
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    loadingTextCol: {
+      justifyContent: 'center',
+    },
+    submitBtnTextLoading: {
+      color: '#0F172A',
+      fontSize: 13,
+      fontWeight: '800',
+      letterSpacing: 0.3,
+    },
+    submitBtnSubLoading: {
+      color: '#475569',
+      fontSize: 9.5,
+      fontWeight: '700',
+      letterSpacing: 0.6,
+      marginTop: 1,
+    },
+    dividerRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      marginVertical: 8,
+    },
+    dividerLine: {
+      flex: 1,
+      height: 1,
+      backgroundColor: '#E2E8F0',
+    },
+    dividerText: {
+      fontSize: 11,
+      color: THEME.textFaint,
+      marginHorizontal: 10,
+    },
+    googleBtn: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      backgroundColor: '#FFFFFF',
+      borderWidth: 1,
+      borderColor: '#CBD5E1',
+      borderRadius: 12,
+      paddingVertical: 10,
+    },
+    googleBtnText: {
+      fontSize: 13,
+      fontWeight: '600',
+      color: THEME.textMain,
+    },
+    footer: {
+      marginTop: 6,
+      paddingHorizontal: 10,
+      alignItems: 'center',
+    },
+    footerText: {
+      fontSize: 10,
+      color: THEME.textFaint,
+      textAlign: 'center',
+      lineHeight: 14,
+    },
+    modalOverlay: {
+      flex: 1,
+      backgroundColor: 'rgba(15, 23, 42, 0.55)',
+      justifyContent: 'center',
+      padding: 24,
+    },
+    modalCard: {
+      backgroundColor: THEME.bgCard,
+      borderRadius: 24,
+      borderWidth: 1,
+      borderColor: THEME.borderCard,
+      padding: 24,
+      alignItems: 'center',
+    },
+    modalIconCircle: {
+      width: 64,
+      height: 64,
+      borderRadius: 32,
+      backgroundColor: '#FEF9C3',
+      borderWidth: 1,
+      borderColor: '#FDE047',
+      alignItems: 'center',
+      justifyContent: 'center',
+      marginBottom: 16,
+    },
+    modalTitle: {
+      fontSize: 20,
+      fontWeight: '800',
+      color: THEME.textMain,
+      marginBottom: 6,
+    },
+    modalDesc: {
+      fontSize: 13,
+      color: THEME.textMuted,
+      textAlign: 'center',
+    },
+    modalEmail: {
+      fontSize: 14,
+      fontWeight: '700',
+      color: THEME.primaryHover,
+      marginVertical: 4,
+    },
+    modalInstruction: {
+      fontSize: 12,
+      color: THEME.textMuted,
+      textAlign: 'center',
+      marginTop: 6,
+      marginBottom: 16,
+      lineHeight: 17,
+    },
+    resendBtn: {
+      paddingVertical: 8,
+      marginBottom: 6,
+    },
+    resendBtnText: {
+      fontSize: 13,
+      color: THEME.primaryHover,
+      fontWeight: '600',
+    },
+    successBanner: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      backgroundColor: 'rgba(5, 150, 105, 0.1)',
+      borderWidth: 1,
+      borderColor: 'rgba(5, 150, 105, 0.3)',
+      borderRadius: 10,
+      padding: 10,
+      marginBottom: 12,
+    },
+    successBannerText: {
+      fontSize: 12,
+      color: '#047857',
+      marginLeft: 6,
+    },
+  });

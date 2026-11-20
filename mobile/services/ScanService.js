@@ -719,6 +719,43 @@ export const ScanService = {
     }
   },
 
+  getCctvAlerts: async (status) => {
+    try {
+      const qs = status ? `?status=${encodeURIComponent(status)}` : '';
+      const res = await apiFetch(`/api/cctv/alerts${qs}`);
+      if (res.ok) return await res.json();
+      return null;
+    } catch {
+      return null;
+    }
+  },
+
+  tickCctvCamera: async (cameraId = 'CAM-02', persistenceThreshold = 5) => {
+    try {
+      const res = await apiFetch(
+        `/api/cctv/live/tick/${encodeURIComponent(cameraId)}?persistence_threshold=${persistenceThreshold}`
+      );
+      if (res.ok) return await res.json();
+      return null;
+    } catch {
+      return null;
+    }
+  },
+
+  validateCctvAlert: async (alertId, payload = {}) => {
+    try {
+      const res = await apiFetch(`/api/cctv/alerts/${encodeURIComponent(alertId)}/validate`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload),
+      });
+      if (res.ok) return await res.json();
+      return null;
+    } catch {
+      return null;
+    }
+  },
+
   evaluateDifferentialTriage: async ({ symptoms = [], pigBreed = 'Philippine Native Pig', ageGroup = 'Grower' } = {}) => {
     try {
       const res = await apiFetch('/api/scan/differential-triage', {

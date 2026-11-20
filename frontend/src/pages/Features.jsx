@@ -308,7 +308,7 @@ function Features() {
                         gap: '6px',
                         fontSize: '0.85rem',
                         fontWeight: 600,
-                        color: 'var(--accent-rose, #f43f5e)',
+                        color: 'var(--accent-gold, #854d0e)',
                         textDecoration: 'none',
                       }}
                     >

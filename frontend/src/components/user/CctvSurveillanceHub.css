@@ -1,0 +1,197 @@
+/* ==========================================================================
+   PIGIFY CCTV SURVEILLANCE HUB & ZOOM VALIDATION MODAL — LUNA WHITE & GOLD
+   Camera viewports remain high-contrast dark while cards use White & Gold.
+   ========================================================================== */
+
+.cctv-hub-card {
+  border-radius: 24px;
+  background: #ffffff;
+  border: 1px solid #d1dfd3;
+  padding: 24px;
+  box-shadow: 0 12px 32px rgba(27, 94, 32, 0.07);
+  color: #1e293b;
+}
+
+.cctv-alert-banner {
+  margin-bottom: 18px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%);
+  border: 1px solid #ef4444;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  flex-wrap: wrap;
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(220, 38, 38, 0.24);
+}
+
+.cctv-toolbar-btn {
+  background: #f4f7f4;
+  border: 1px solid #d1dfd3;
+  color: #1e293b;
+  border-radius: 10px;
+  padding: 8px 12px;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.16s ease;
+}
+
+.cctv-toolbar-btn:hover {
+  background: #fdb813;
+  border-color: #1b5e20;
+  color: #1e293b;
+}
+
+.cctv-cam-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.cctv-cam-card {
+  border-radius: 16px;
+  padding: 14px;
+  cursor: pointer;
+  background: #f4f7f4;
+  border: 1px solid #d1dfd3;
+  transition: all 0.18s ease;
+}
+
+.cctv-cam-card.is-selected {
+  background: #e8f5e9;
+  border-color: #1b5e20;
+  box-shadow: 0 4px 14px rgba(27, 94, 32, 0.16);
+}
+
+.cctv-workspace-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.85fr);
+  gap: 18px;
+  align-items: start;
+}
+
+.cctv-subpanel {
+  border-radius: 18px;
+  background: #f4f7f4;
+  border: 1px solid #d1dfd3;
+  padding: 16px;
+  min-width: 0;
+}
+
+.cctv-drawer-panel {
+  max-height: 580px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Keep camera feed canvas dark for crisp YOLO bounding boxes */
+.cctv-viewport-box {
+  position: relative;
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid #cbd5e1;
+  background: #020617;
+  min-height: 270px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #f8fafc;
+}
+
+.cctv-track-card {
+  padding: 9px 11px;
+  border-radius: 10px;
+  background: #ffffff;
+  border: 1px solid #fde68a;
+  font-size: 11px;
+  color: #0f172a;
+}
+
+.cctv-track-card.is-suspect {
+  background: #fef2f2;
+  border-color: #fca5a5;
+}
+
+.cctv-alert-item {
+  padding: 11px 12px;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: transform 0.15s ease;
+}
+
+.cctv-alert-item:hover {
+  transform: translateY(-1px);
+}
+
+.cctv-alert-item.is-pending {
+  background: #fefce8;
+  border: 1px solid #eab308;
+}
+
+.cctv-alert-item.is-confirmed {
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+}
+
+.cctv-alert-item.is-false {
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+.cctv-modal-surface {
+  width: 100%;
+  border-radius: 22px;
+  background: #ffffff;
+  border: 1px solid #eab308;
+  box-shadow: 0 24px 60px rgba(15, 23, 42, 0.25);
+  padding: 24px;
+  color: #0f172a;
+}
+
+.cctv-metric-chip {
+  background: #fffdf5;
+  border-radius: 12px;
+  padding: 10px 12px;
+  border: 1px solid #fde68a;
+}
+
+.cctv-forensic-card {
+  background: #fefce8;
+  border-radius: 14px;
+  padding: 10px;
+  border: 1px solid #fde68a;
+}
+
+@media (max-width: 960px) {
+  .cctv-workspace-grid,
+  .ai-scanner-split-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  .cctv-drawer-panel {
+    max-height: none;
+  }
+}
+
+.ai-scanner-split-grid {
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+}
+
+@media (max-width: 600px) {
+  .cctv-hub-card {
+    padding: 16px;
+    border-radius: 18px;
+  }
+
+  .cctv-modal-surface {
+    padding: 16px;
+    border-radius: 16px;
+  }
+}

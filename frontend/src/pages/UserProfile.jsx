@@ -31,11 +31,11 @@ import { getUserSettings, saveUserSettings } from '../utils/userSettings'
 import './UserProfile.css'
 
 const AVATAR_PALETTES = [
-  { id: 'rose', name: 'Rose Red (Default)', gradient: 'linear-gradient(135deg, #f43f5e 0%, #be123c 100%)' },
+  { id: 'gold', name: 'Luna Gold (Default)', gradient: 'linear-gradient(135deg, #facc15 0%, #ca8a04 100%)' },
   { id: 'emerald', name: 'Emerald Green', gradient: 'linear-gradient(135deg, #10b981 0%, #047857 100%)' },
   { id: 'indigo', name: 'Deep Indigo', gradient: 'linear-gradient(135deg, #6366f1 0%, #4338ca 100%)' },
-  { id: 'amber', name: 'Farm Amber', gradient: 'linear-gradient(135deg, #f59e0b 0%, #b45309 100%)' },
-  { id: 'cyan', name: 'Optic Cyan', gradient: 'linear-gradient(135deg, #06b6d4 0%, #0e7490 100%)' },
+  { id: 'amber', name: 'Harvest Amber', gradient: 'linear-gradient(135deg, #f59e0b 0%, #b45309 100%)' },
+  { id: 'cyan', name: 'Optic Cobalt', gradient: 'linear-gradient(135deg, #0284c7 0%, #0369a1 100%)' },
 ]
 
 function UserProfile() {
@@ -49,7 +49,7 @@ function UserProfile() {
   const [phone, setPhone] = useState('')
   const [farmSector, setFarmSector] = useState('')
   const [roleTitle, setRoleTitle] = useState('')
-  const [avatarPalette, setAvatarPalette] = useState('rose')
+  const [avatarPalette, setAvatarPalette] = useState('gold')
   const [avatar, setAvatar] = useState('')
   const [avatarLoadError, setAvatarLoadError] = useState(false)
 
@@ -84,7 +84,7 @@ function UserProfile() {
       setPhone(u.phone || '+63 917 849 2031')
       setFarmSector(u.farmSector || 'Laguna Backyard Swine Pen B-04')
       setRoleTitle(u.roleTitle || 'Backyard Swine Health Researcher')
-      setAvatarPalette(u.avatarPalette || 'rose')
+      setAvatarPalette(u.avatarPalette || 'gold')
 
       // Load existing user preferences
       const saved = getUserSettings(key)

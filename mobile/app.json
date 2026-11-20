@@ -6,7 +6,7 @@
     "orientation": "portrait",
     "icon": "./screens/assets/icon.png",
     "scheme": "pigify",
-    "userInterfaceStyle": "dark",
+    "userInterfaceStyle": "light",
 
     "assetBundlePatterns": [
       "**/*"
@@ -21,7 +21,7 @@
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./screens/assets/adaptive-icon.png",
-        "backgroundColor": "#060911"
+        "backgroundColor": "#FACC15"
       },
       "package": "com.pigify.app",
       "googleServicesFile": "./google-services.json",
@@ -55,7 +55,7 @@
         {
           "image": "./screens/assets/splash.png",
           "resizeMode": "contain",
-          "backgroundColor": "#060911"
+          "backgroundColor": "#FFFDF5"
         }
       ]
     ],

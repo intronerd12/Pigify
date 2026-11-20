@@ -26,10 +26,16 @@ app.use((req, res, next) => {
 app.use(express.json({ limit: '25mb' }));
 app.use(express.urlencoded({ extended: true, limit: '25mb' }));
 
+// Static local dataset captures for Self-Owned Database & Annotations Explorer
+app.use('/api/dataset-samples', express.static(path.join(__dirname, '..', 'dataset_samples')));
+app.use('/api/training-uploads', express.static(path.join(__dirname, 'training_uploads')));
+
 // ─── Routes ───────────────────────────────────────────────────────────────────
 app.use('/api/auth', require('./routes/authRoutes'));
 app.use('/api/users', require('./routes/userRoutes'));
 app.use('/api/scan', require('./routes/scanRoutes'));
+app.use('/api/cctv', require('./routes/cctvRoutes'));
+app.use('/api/surveillance', require('./routes/surveillanceRoutes'));
 app.use('/api/weather', require('./routes/weatherroutes'));
 app.use('/api/train', require('./routes/trainRoutes'));
 app.use('/api/chatbot', require('./routes/chatbotRoutes'));

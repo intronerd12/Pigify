@@ -56,6 +56,7 @@ import { getSessionStatus } from './services/api';
 import { signOutSupabase } from './services/supabaseAuth';
 import ErrorBoundary from './components/ErrorBoundary';
 import { ThemeProvider, useTheme } from './context/ThemeContext';
+import { RoleProvider } from './context/RoleContext';
 
 // Direct static screen imports: enables instant zero-latency page transitions without Suspense waterfall
 import AuthScreen from './screens/AuthScreen';
@@ -69,26 +70,27 @@ import UserScreen from './screens/UserScreen';
 import GuideScreen from './screens/GuideScreen';
 import WeatherScreen from './screens/WeatherScreen';
 import MappingEnvironmentScreen from './screens/MappingEnvironmentScreen';
+import SurveillanceHubScreen from './screens/SurveillanceHubScreen';
 import EditProfileScreen from './screens/EditProfileScreen';
 import NotificationsScreen from './screens/NotificationsScreen';
 import CommunityForumScreen from './screens/CommunityForumScreen';
 
 // Prevent splash flicker before auth state is read
-SplashScreen.preventAutoHideAsync().catch(() => {});
+SplashScreen.preventAutoHideAsync().catch(() => { });
 
 const Tab = createBottomTabNavigator();
 const Stack = createStackNavigator();
 
 const NAV_THEME = {
-  active: '#fb7185',
-  inactive: '#64748b',
-  barBg: 'rgba(11, 18, 32, 0.96)',
-  centerBtn: '#f43f5e',
-  centerBtnShadow: 'rgba(244, 63, 94, 0.45)',
+  active: '#1B5E20',
+  inactive: '#64748B',
+  barBg: 'rgba(255, 255, 255, 0.98)',
+  centerBtn: '#1B5E20',
+  centerBtnShadow: 'rgba(27, 94, 32, 0.35)',
 };
 
 function CenterScanButton({ onPress, accessibilityState }) {
-  const { colors, isDark } = useTheme();
+  const { colors } = useTheme();
   const focused = Boolean(accessibilityState?.selected);
   return (
     <TouchableOpacity
@@ -102,9 +104,10 @@ function CenterScanButton({ onPress, accessibilityState }) {
         style={[
           styles.scanBtn,
           {
-            backgroundColor: colors.primary,
-            borderColor: isDark ? '#0b1220' : '#FFFFFF',
-            shadowColor: colors.primaryGlow,
+            backgroundColor: focused ? '#2E7D32' : '#1B5E20',
+            borderColor: '#FDB813',
+            borderWidth: 2,
+            shadowColor: colors.shadowColor,
           },
           focused && styles.scanBtnFocused,
         ]}
@@ -236,7 +239,7 @@ function AppContent() {
       console.error('Error loading user:', error);
     } finally {
       setLoading(false);
-      SplashScreen.hideAsync().catch(() => {});
+      SplashScreen.hideAsync().catch(() => { });
     }
   };
 
@@ -253,10 +256,10 @@ function AppContent() {
       }
     } else if (finalUser.avatar) {
       if (cleanEmail) {
-        AsyncStorage.setItem(`@pigify_saved_avatar_${cleanEmail}`, finalUser.avatar).catch(() => {});
+        AsyncStorage.setItem(`@pigify_saved_avatar_${cleanEmail}`, finalUser.avatar).catch(() => { });
       }
       if (userId) {
-        AsyncStorage.setItem(`@pigify_saved_avatar_${userId}`, finalUser.avatar).catch(() => {});
+        AsyncStorage.setItem(`@pigify_saved_avatar_${userId}`, finalUser.avatar).catch(() => { });
       }
     }
     setUser(finalUser);
@@ -278,10 +281,10 @@ function AppContent() {
     const userId = String(updatedUser?.id || updatedUser?._id || '').trim();
     if (updatedUser?.avatar) {
       if (cleanEmail) {
-        AsyncStorage.setItem(`@pigify_saved_avatar_${cleanEmail}`, updatedUser.avatar).catch(() => {});
+        AsyncStorage.setItem(`@pigify_saved_avatar_${cleanEmail}`, updatedUser.avatar).catch(() => { });
       }
       if (userId) {
-        AsyncStorage.setItem(`@pigify_saved_avatar_${userId}`, updatedUser.avatar).catch(() => {});
+        AsyncStorage.setItem(`@pigify_saved_avatar_${userId}`, updatedUser.avatar).catch(() => { });
       }
     }
   };
@@ -356,6 +359,9 @@ function AppContent() {
             <Stack.Screen name="MappingEnvironment">
               {props => <MappingEnvironmentScreen {...props} user={user} />}
             </Stack.Screen>
+            <Stack.Screen name="SurveillanceHub">
+              {props => <SurveillanceHubScreen {...props} user={user} />}
+            </Stack.Screen>
             <Stack.Screen name="EditProfile">
               {props => <EditProfileScreen {...props} user={user} onUpdateUser={handleUpdateUser} />}
             </Stack.Screen>
@@ -376,7 +382,9 @@ export default function App() {
   return (
     <ErrorBoundary>
       <ThemeProvider>
-        <AppContent />
+        <RoleProvider>
+          <AppContent />
+        </RoleProvider>
       </ThemeProvider>
     </ErrorBoundary>
   );
@@ -385,7 +393,7 @@ export default function App() {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#070A13',
+    backgroundColor: '#F4F7F4',
     alignItems: 'center',
     justifyContent: 'center',
   },
@@ -393,7 +401,7 @@ const styles = StyleSheet.create({
     flex: 1,
     justifyContent: 'center',
     alignItems: 'center',
-    backgroundColor: '#070A13',
+    backgroundColor: '#F4F7F4',
   },
   tabBar: {
     position: 'absolute',
@@ -401,19 +409,19 @@ const styles = StyleSheet.create({
     right: 16,
     bottom: 14,
     height: 68,
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderWidth: 1.5,
+    borderColor: '#C8E6C9',
     borderRadius: 34,
     overflow: 'visible',
     backgroundColor: NAV_THEME.barBg,
     paddingHorizontal: 8,
     paddingTop: 6,
     paddingBottom: 6,
-    elevation: 20,
-    shadowColor: '#000000',
-    shadowOpacity: 0.65,
-    shadowRadius: 18,
-    shadowOffset: { width: 0, height: 8 },
+    elevation: 14,
+    shadowColor: '#1B5E20',
+    shadowOpacity: 0.14,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 6 },
   },
   tabBarItem: {
     paddingTop: 4,
@@ -421,7 +429,7 @@ const styles = StyleSheet.create({
   },
   tabBarLabel: {
     fontSize: 10,
-    fontWeight: '600',
+    fontWeight: '700',
     letterSpacing: 0.2,
     marginTop: 2,
   },
@@ -437,16 +445,17 @@ const styles = StyleSheet.create({
     backgroundColor: NAV_THEME.centerBtn,
     justifyContent: 'center',
     alignItems: 'center',
-    elevation: 12,
+    elevation: 10,
     shadowColor: NAV_THEME.centerBtnShadow,
-    shadowOpacity: 0.7,
-    shadowRadius: 14,
-    shadowOffset: { width: 0, height: 6 },
+    shadowOpacity: 0.55,
+    shadowRadius: 12,
+    shadowOffset: { width: 0, height: 5 },
     borderWidth: 3.5,
-    borderColor: '#0b1220',
+    borderColor: '#FFFFFF',
   },
   scanBtnFocused: {
-    backgroundColor: '#be123c',
+    backgroundColor: '#EAB308',
+    borderColor: '#0F172A',
     transform: [{ scale: 1.05 }],
   },
 });

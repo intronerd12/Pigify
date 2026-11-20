@@ -383,22 +383,22 @@ const UserManagement = () => {
         <div className="admin-kpi-card">
           <div className="admin-kpi-header">
             <span className="admin-kpi-label">Login Enabled (Active)</span>
-            <div className="admin-kpi-icon" style={{ backgroundColor: 'rgba(6, 182, 212, 0.15)', color: '#22d3ee' }}>
+            <div className="admin-kpi-icon" style={{ backgroundColor: '#eff6ff', color: '#0284c7', border: '1px solid #bfdbfe' }}>
               <UserCheck size={22} />
             </div>
           </div>
-          <div className="admin-kpi-val" style={{ color: '#34d399' }}>{stats.active}</div>
+          <div className="admin-kpi-val" style={{ color: '#059669' }}>{stats.active}</div>
           <div className="admin-kpi-sub">Authorized for app &amp; scan uploads</div>
         </div>
 
         <div className="admin-kpi-card">
           <div className="admin-kpi-header">
             <span className="admin-kpi-label">Login Disabled / Suspended</span>
-            <div className="admin-kpi-icon" style={{ backgroundColor: 'rgba(244, 63, 94, 0.15)', color: '#fb7185' }}>
+            <div className="admin-kpi-icon" style={{ backgroundColor: '#fef2f2', color: '#dc2626', border: '1px solid #fecaca' }}>
               <UserX size={22} />
             </div>
           </div>
-          <div className="admin-kpi-val" style={{ color: stats.blocked > 0 ? '#fb7185' : '#94a3b8' }}>
+          <div className="admin-kpi-val" style={{ color: stats.blocked > 0 ? '#dc2626' : '#64748b' }}>
             {stats.blocked}
           </div>
           <div className="admin-kpi-sub">Blocked from logging into Pigify</div>
@@ -407,11 +407,11 @@ const UserManagement = () => {
         <div className="admin-kpi-card">
           <div className="admin-kpi-header">
             <span className="admin-kpi-label">System Administrators</span>
-            <div className="admin-kpi-icon" style={{ backgroundColor: 'rgba(139, 92, 246, 0.15)', color: '#a78bfa' }}>
+            <div className="admin-kpi-icon" style={{ backgroundColor: '#fef9c3', color: '#854d0e', border: '1px solid #fde047' }}>
               <Shield size={22} />
             </div>
           </div>
-          <div className="admin-kpi-val" style={{ color: '#a78bfa' }}>{stats.admins}</div>
+          <div className="admin-kpi-val" style={{ color: '#854d0e' }}>{stats.admins}</div>
           <div className="admin-kpi-sub">Full access to admin command center</div>
         </div>
       </div>
@@ -420,9 +420,9 @@ const UserManagement = () => {
       {error && (
         <div style={{
           marginBottom: '20px',
-          backgroundColor: 'rgba(244, 63, 94, 0.12)',
-          border: '1px solid rgba(244, 63, 94, 0.35)',
-          color: '#fb7185',
+          backgroundColor: '#fef2f2',
+          border: '1px solid #fecaca',
+          color: '#dc2626',
           padding: '14px 18px',
           borderRadius: '12px',
           fontSize: '0.9rem',
@@ -452,7 +452,7 @@ const UserManagement = () => {
           gap: '14px',
           alignItems: 'center',
           flexWrap: 'wrap',
-          backgroundColor: 'rgba(14, 23, 42, 0.7)'
+          backgroundColor: '#fffdf5'
         }}>
           {/* Search Box */}
           <div style={{ position: 'relative', flex: 1, minWidth: '260px' }}>
@@ -476,8 +476,8 @@ const UserManagement = () => {
                 padding: '9px 12px 9px 38px',
                 border: '1px solid var(--admin-border-subtle)',
                 borderRadius: '8px',
-                backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                color: '#ffffff',
+                backgroundColor: '#ffffff',
+                color: '#0f172a',
                 outline: 'none',
                 fontSize: '0.88rem',
                 boxSizing: 'border-box'
@@ -487,7 +487,7 @@ const UserManagement = () => {
 
           {/* Role Filter */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Role:</span>
+            <span style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 600 }}>Role:</span>
             <select
               value={roleFilter}
               onChange={(e) => setRoleFilter(e.target.value)}
@@ -495,8 +495,8 @@ const UserManagement = () => {
                 padding: '8px 12px',
                 borderRadius: '8px',
                 border: '1px solid var(--admin-border-subtle)',
-                backgroundColor: '#15223c',
-                color: '#cbd5e1',
+                backgroundColor: '#ffffff',
+                color: '#0f172a',
                 fontSize: '0.84rem',
                 outline: 'none',
                 cursor: 'pointer'
@@ -512,7 +512,7 @@ const UserManagement = () => {
 
           {/* Status Filter */}
           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-            <span style={{ fontSize: '0.8rem', color: '#64748b' }}>Login Status:</span>
+            <span style={{ fontSize: '0.8rem', color: '#475569', fontWeight: 600 }}>Login Status:</span>
             <select
               value={statusFilter}
               onChange={(e) => setStatusFilter(e.target.value)}
@@ -520,8 +520,8 @@ const UserManagement = () => {
                 padding: '8px 12px',
                 borderRadius: '8px',
                 border: '1px solid var(--admin-border-subtle)',
-                backgroundColor: '#15223c',
-                color: '#cbd5e1',
+                backgroundColor: '#ffffff',
+                color: '#0f172a',
                 fontSize: '0.84rem',
                 outline: 'none',
                 cursor: 'pointer'
@@ -567,12 +567,12 @@ const UserManagement = () => {
                           width: '40px',
                           height: '40px',
                           borderRadius: '10px',
-                          backgroundColor: isUserAdmin ? 'rgba(139, 92, 246, 0.2)' : '#15223c',
-                          border: `1px solid ${isUserAdmin ? 'rgba(139, 92, 246, 0.4)' : 'var(--admin-border-strong)'}`,
+                          backgroundColor: isUserAdmin ? '#fef9c3' : '#ecfdf5',
+                          border: `1px solid ${isUserAdmin ? '#eab308' : '#a7f3d0'}`,
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
-                          color: isUserAdmin ? '#c084fc' : '#34d399',
+                          color: isUserAdmin ? '#854d0e' : '#047857',
                           fontWeight: 'bold',
                           fontSize: '0.95rem',
                           flexShrink: 0
@@ -592,7 +592,7 @@ const UserManagement = () => {
                         </div>
                         <div>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                            <span style={{ fontWeight: 600, color: '#ffffff', fontSize: '0.92rem' }}>
+                            <span style={{ fontWeight: 600, color: '#0f172a', fontSize: '0.92rem' }}>
                               {user.name || 'Backyard Raiser'}
                             </span>
                             {isSelf && (
@@ -600,18 +600,19 @@ const UserManagement = () => {
                                 fontSize: '0.7rem',
                                 padding: '2px 6px',
                                 borderRadius: '4px',
-                                backgroundColor: 'rgba(16, 185, 129, 0.2)',
-                                color: '#34d399',
+                                backgroundColor: '#ecfdf5',
+                                border: '1px solid #a7f3d0',
+                                color: '#047857',
                                 fontWeight: 700
                               }}>
                                 YOU
                               </span>
                             )}
                           </div>
-                          <div style={{ fontSize: '0.8rem', color: '#94a3b8' }}>
+                          <div style={{ fontSize: '0.8rem', color: '#475569' }}>
                             {user.email || 'No email registered'}
                           </div>
-                          <div style={{ fontSize: '0.7rem', color: '#475569', fontFamily: 'var(--admin-font-mono)', marginTop: '2px' }}>
+                          <div style={{ fontSize: '0.7rem', color: '#64748b', fontFamily: 'var(--admin-font-mono)', marginTop: '2px' }}>
                             ID: {userId.substring(0, 12)}…
                           </div>
                         </div>
@@ -630,8 +631,8 @@ const UserManagement = () => {
                               padding: '6px 10px',
                               borderRadius: '7px',
                               border: '1px solid var(--admin-border-subtle)',
-                              backgroundColor: '#15223c',
-                              color: isUserAdmin ? '#c084fc' : '#34d399',
+                              backgroundColor: isUserAdmin ? '#fef9c3' : '#ffffff',
+                              color: isUserAdmin ? '#854d0e' : '#047857',
                               fontWeight: 700,
                               fontSize: '0.82rem',
                               cursor: 'pointer',
@@ -654,7 +655,7 @@ const UserManagement = () => {
                             style={{
                               background: 'transparent',
                               border: 'none',
-                              color: isUserAdmin ? '#fb923c' : '#a78bfa',
+                              color: isUserAdmin ? '#b45309' : '#0369a1',
                               fontSize: '0.74rem',
                               fontWeight: 600,
                               cursor: 'pointer',
@@ -725,9 +726,9 @@ const UserManagement = () => {
                               onClick={() => openDisableModal(user, 'inactive')}
                               disabled={isSaving || isSelf}
                               style={{
-                                background: 'rgba(244, 63, 94, 0.1)',
-                                border: '1px solid rgba(244, 63, 94, 0.3)',
-                                color: '#fb7185',
+                                background: '#fef2f2',
+                                border: '1px solid #fecaca',
+                                color: '#dc2626',
                                 padding: '4px 9px',
                                 borderRadius: '6px',
                                 fontSize: '0.76rem',
@@ -762,8 +763,8 @@ const UserManagement = () => {
                               padding: '3px 8px',
                               borderRadius: '5px',
                               border: '1px solid var(--admin-border-subtle)',
-                              backgroundColor: 'rgba(0, 0, 0, 0.25)',
-                              color: '#94a3b8',
+                              backgroundColor: '#ffffff',
+                              color: '#475569',
                               fontSize: '0.74rem',
                               outline: 'none',
                               cursor: 'pointer'
@@ -780,14 +781,14 @@ const UserManagement = () => {
                     {/* Status Reason */}
                     <td>
                       {currentStatus === 'active' ? (
-                        <span style={{ color: '#64748b', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                          <CheckCircle2 size={13} color="#10b981" />
+                        <span style={{ color: '#475569', fontSize: '0.82rem', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                          <CheckCircle2 size={13} color="#059669" />
                           Normal Operation
                         </span>
                       ) : (
                         <div style={{ maxWidth: '240px' }}>
                           <span style={{
-                            color: currentStatus === 'banned' ? '#fb7185' : '#fbbf24',
+                            color: currentStatus === 'banned' ? '#dc2626' : '#b45309',
                             fontSize: '0.8rem',
                             fontWeight: 600,
                             display: 'block'
@@ -800,7 +801,7 @@ const UserManagement = () => {
 
                     {/* Last Active */}
                     <td>
-                      <span style={{ fontSize: '0.82rem', color: '#94a3b8', fontFamily: 'var(--admin-font-mono)' }}>
+                      <span style={{ fontSize: '0.82rem', color: '#475569', fontFamily: 'var(--admin-font-mono)' }}>
                         {formatLastLogin(user.last_login_at || user.createdAt)}
                       </span>
                     </td>
@@ -826,7 +827,7 @@ const UserManagement = () => {
               {!loading && displayedUsers.length === 0 && (
                 <tr>
                   <td colSpan={6} style={{ padding: '44px 20px', color: '#64748b', textAlign: 'center' }}>
-                    <div style={{ marginBottom: '8px', color: '#94a3b8', fontWeight: 600 }}>
+                    <div style={{ marginBottom: '8px', color: '#0f172a', fontWeight: 600 }}>
                       No registered smallholder farm operators match current filters.
                     </div>
                     <div style={{ fontSize: '0.82rem' }}>
@@ -846,7 +847,7 @@ const UserManagement = () => {
           display: 'flex',
           justifyContent: 'space-between',
           alignItems: 'center',
-          color: '#64748b',
+          color: '#475569',
           fontSize: '0.82rem',
           flexWrap: 'wrap',
           gap: '12px'
@@ -872,9 +873,10 @@ const UserManagement = () => {
               padding: '0 12px',
               height: '30px',
               borderRadius: '6px',
-              backgroundColor: '#10b981',
-              color: '#ffffff',
-              fontWeight: 700,
+              backgroundColor: '#facc15',
+              border: '1px solid #eab308',
+              color: '#0f172a',
+              fontWeight: 800,
               fontSize: '0.78rem'
             }}>
               Page {page} of {totalPages}
@@ -897,7 +899,7 @@ const UserManagement = () => {
           <div className="admin-modal-container">
             <div className="admin-modal-header">
               <h3 className="admin-modal-title">
-                <Lock size={18} color="#fb7185" />
+                <Lock size={18} color="#dc2626" />
                 Disable Operator Login Access
               </h3>
               <button
@@ -910,13 +912,13 @@ const UserManagement = () => {
             </div>
 
             <div className="admin-modal-body">
-              <p style={{ color: '#cbd5e1', fontSize: '0.9rem', marginBottom: '16px' }}>
+              <p style={{ color: '#334155', fontSize: '0.9rem', marginBottom: '16px' }}>
                 You are about to block <strong>{disableModalUser.name || disableModalUser.email}</strong> from logging into Pigify. Their active session will be invalidated immediately.
               </p>
 
               {/* Status Type Selection */}
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '6px', fontWeight: 600 }}>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: '#475569', marginBottom: '6px', fontWeight: 600 }}>
                   Restriction Severity:
                 </label>
                 <div style={{ display: 'flex', gap: '10px' }}>
@@ -927,10 +929,10 @@ const UserManagement = () => {
                     gap: '8px',
                     padding: '10px 14px',
                     borderRadius: '8px',
-                    border: `1px solid ${disableStatusType === 'inactive' ? '#f59e0b' : 'var(--admin-border-subtle)'}`,
-                    backgroundColor: disableStatusType === 'inactive' ? 'rgba(245, 158, 11, 0.15)' : 'rgba(255,255,255,0.02)',
+                    border: `1px solid ${disableStatusType === 'inactive' ? '#eab308' : 'var(--admin-border-subtle)'}`,
+                    backgroundColor: disableStatusType === 'inactive' ? '#fef9c3' : '#fffdf5',
                     cursor: 'pointer',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.85rem'
                   }}>
                     <input
@@ -944,8 +946,8 @@ const UserManagement = () => {
                       }}
                     />
                     <div>
-                      <div style={{ fontWeight: 700, color: '#fbbf24' }}>Deactivate</div>
-                      <div style={{ fontSize: '0.74rem', color: '#94a3b8' }}>Temporary hold (can be re-enabled)</div>
+                      <div style={{ fontWeight: 700, color: '#854d0e' }}>Deactivate</div>
+                      <div style={{ fontSize: '0.74rem', color: '#475569' }}>Temporary hold (can be re-enabled)</div>
                     </div>
                   </label>
 
@@ -956,10 +958,10 @@ const UserManagement = () => {
                     gap: '8px',
                     padding: '10px 14px',
                     borderRadius: '8px',
-                    border: `1px solid ${disableStatusType === 'banned' ? '#f43f5e' : 'var(--admin-border-subtle)'}`,
-                    backgroundColor: disableStatusType === 'banned' ? 'rgba(244, 63, 94, 0.15)' : 'rgba(255,255,255,0.02)',
+                    border: `1px solid ${disableStatusType === 'banned' ? '#dc2626' : 'var(--admin-border-subtle)'}`,
+                    backgroundColor: disableStatusType === 'banned' ? '#fef2f2' : '#fffdf5',
                     cursor: 'pointer',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.85rem'
                   }}>
                     <input
@@ -973,8 +975,8 @@ const UserManagement = () => {
                       }}
                     />
                     <div>
-                      <div style={{ fontWeight: 700, color: '#fb7185' }}>Suspend</div>
-                      <div style={{ fontSize: '0.74rem', color: '#94a3b8' }}>Biosecurity or fraud violation</div>
+                      <div style={{ fontWeight: 700, color: '#dc2626' }}>Suspend</div>
+                      <div style={{ fontSize: '0.74rem', color: '#475569' }}>Biosecurity or fraud violation</div>
                     </div>
                   </label>
                 </div>
@@ -982,7 +984,7 @@ const UserManagement = () => {
 
               {/* Preset Reason Selection */}
               <div style={{ marginBottom: '16px' }}>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '6px', fontWeight: 600 }}>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: '#475569', marginBottom: '6px', fontWeight: 600 }}>
                   Select Reason:
                 </label>
                 <select
@@ -993,8 +995,8 @@ const UserManagement = () => {
                     padding: '10px 12px',
                     borderRadius: '8px',
                     border: '1px solid var(--admin-border-subtle)',
-                    backgroundColor: '#15223c',
-                    color: '#ffffff',
+                    backgroundColor: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.85rem',
                     outline: 'none'
                   }}
@@ -1009,7 +1011,7 @@ const UserManagement = () => {
 
               {/* Custom Reason Input */}
               <div>
-                <label style={{ display: 'block', fontSize: '0.8rem', color: '#94a3b8', marginBottom: '6px', fontWeight: 600 }}>
+                <label style={{ display: 'block', fontSize: '0.8rem', color: '#475569', marginBottom: '6px', fontWeight: 600 }}>
                   Or Custom Administrative Note (Optional):
                 </label>
                 <input
@@ -1022,8 +1024,8 @@ const UserManagement = () => {
                     padding: '10px 12px',
                     borderRadius: '8px',
                     border: '1px solid var(--admin-border-subtle)',
-                    backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                    color: '#ffffff',
+                    backgroundColor: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.85rem',
                     outline: 'none',
                     boxSizing: 'border-box'
@@ -1056,9 +1058,9 @@ const UserManagement = () => {
       {deleteModalUser && (
         <div className="admin-modal-overlay">
           <div className="admin-modal-container">
-            <div className="admin-modal-header" style={{ borderColor: 'rgba(244, 63, 94, 0.3)' }}>
-              <h3 className="admin-modal-title" style={{ color: '#fb7185' }}>
-                <AlertTriangle size={20} color="#fb7185" />
+            <div className="admin-modal-header" style={{ borderColor: '#fecaca' }}>
+              <h3 className="admin-modal-title" style={{ color: '#dc2626' }}>
+                <AlertTriangle size={20} color="#dc2626" />
                 Confirm Permanent Account Deletion
               </h3>
               <button
@@ -1072,12 +1074,12 @@ const UserManagement = () => {
 
             <div className="admin-modal-body">
               <div style={{
-                backgroundColor: 'rgba(244, 63, 94, 0.1)',
-                border: '1px solid rgba(244, 63, 94, 0.3)',
+                backgroundColor: '#fef2f2',
+                border: '1px solid #fecaca',
                 padding: '14px 16px',
                 borderRadius: '10px',
                 marginBottom: '16px',
-                color: '#fecdd3',
+                color: '#991b1b',
                 fontSize: '0.86rem',
                 lineHeight: 1.5
               }}>
@@ -1086,22 +1088,22 @@ const UserManagement = () => {
 
               <div style={{
                 padding: '14px 16px',
-                backgroundColor: 'rgba(255, 255, 255, 0.03)',
+                backgroundColor: '#fffdf5',
                 borderRadius: '8px',
                 border: '1px solid var(--admin-border-subtle)',
                 marginBottom: '10px'
               }}>
-                <div style={{ fontSize: '0.78rem', color: '#64748b', textTransform: 'uppercase', fontWeight: 700, marginBottom: '6px' }}>
+                <div style={{ fontSize: '0.78rem', color: '#475569', textTransform: 'uppercase', fontWeight: 700, marginBottom: '6px' }}>
                   Target Operator Details:
                 </div>
-                <div style={{ fontWeight: 700, color: '#ffffff', fontSize: '0.95rem' }}>
+                <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.95rem' }}>
                   {deleteModalUser.name || 'Unnamed Operator'}
                 </div>
-                <div style={{ fontSize: '0.84rem', color: '#94a3b8' }}>
+                <div style={{ fontSize: '0.84rem', color: '#475569' }}>
                   Email: {deleteModalUser.email || '-'}
                 </div>
-                <div style={{ fontSize: '0.84rem', color: '#94a3b8' }}>
-                  Role: <span style={{ textTransform: 'capitalize', color: '#c084fc' }}>{deleteModalUser.role || 'User'}</span>
+                <div style={{ fontSize: '0.84rem', color: '#475569' }}>
+                  Role: <span style={{ textTransform: 'capitalize', color: '#854d0e', fontWeight: 700 }}>{deleteModalUser.role || 'User'}</span>
                 </div>
                 <div style={{ fontSize: '0.75rem', color: '#64748b', fontFamily: 'var(--admin-font-mono)', marginTop: '4px' }}>
                   ID: {deleteModalUser.id || deleteModalUser._id}

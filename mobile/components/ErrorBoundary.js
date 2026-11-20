@@ -51,7 +51,7 @@ export class ErrorBoundary extends React.Component {
         <SafeAreaView style={styles.container}>
           <View style={styles.card}>
             <View style={styles.iconCircle}>
-              <Ionicons name="warning" size={36} color="#f43f5e" />
+              <Ionicons name="warning" size={36} color="#B45309" />
             </View>
 
             <Text style={styles.title}>Something went wrong</Text>
@@ -74,7 +74,7 @@ export class ErrorBoundary extends React.Component {
               accessibilityRole="button"
               accessibilityLabel="Try Again"
             >
-              <Ionicons name="refresh" size={18} color="#FFFFFF" style={{ marginRight: 8 }} />
+              <Ionicons name="refresh" size={18} color="#0F172A" style={{ marginRight: 8 }} />
               <Text style={styles.retryButtonText}>Reload Interface</Text>
             </TouchableOpacity>
           </View>
@@ -89,7 +89,7 @@ export class ErrorBoundary extends React.Component {
 const styles = StyleSheet.create({
   container: {
     flex: 1,
-    backgroundColor: '#070A13',
+    backgroundColor: '#FFFDF5',
     justifyContent: 'center',
     alignItems: 'center',
     padding: 20,
@@ -97,20 +97,20 @@ const styles = StyleSheet.create({
   card: {
     width: '100%',
     maxWidth: 420,
-    backgroundColor: 'rgba(15, 23, 42, 0.95)',
+    backgroundColor: '#FFFFFF',
     borderRadius: 20,
     padding: 24,
     alignItems: 'center',
-    borderWidth: 1,
-    borderColor: 'rgba(255, 255, 255, 0.1)',
+    borderWidth: 1.5,
+    borderColor: '#FDE047',
     ...Platform.select({
       web: {
-        boxShadow: '0 8px 32px rgba(0, 0, 0, 0.4)',
+        boxShadow: '0 8px 32px rgba(133, 77, 14, 0.12)',
       },
       default: {
-        elevation: 8,
-        shadowColor: '#000000',
-        shadowOpacity: 0.4,
+        elevation: 6,
+        shadowColor: '#854D0E',
+        shadowOpacity: 0.12,
         shadowRadius: 16,
         shadowOffset: { width: 0, height: 6 },
       },
@@ -120,38 +120,38 @@ const styles = StyleSheet.create({
     width: 64,
     height: 64,
     borderRadius: 32,
-    backgroundColor: 'rgba(244, 63, 94, 0.12)',
+    backgroundColor: '#FEF9C3',
     justifyContent: 'center',
     alignItems: 'center',
     marginBottom: 16,
-    borderWidth: 1,
-    borderColor: 'rgba(244, 63, 94, 0.25)',
+    borderWidth: 1.5,
+    borderColor: '#FACC15',
   },
   title: {
     fontSize: 20,
     fontWeight: '700',
-    color: '#f8fafc',
+    color: '#0F172A',
     marginBottom: 8,
     textAlign: 'center',
   },
   subtitle: {
     fontSize: 14,
-    color: '#94a3b8',
+    color: '#475569',
     textAlign: 'center',
     lineHeight: 20,
     marginBottom: 20,
   },
   debugBox: {
     width: '100%',
-    backgroundColor: 'rgba(0, 0, 0, 0.35)',
+    backgroundColor: '#FEF2F2',
     borderRadius: 8,
     padding: 10,
     marginBottom: 20,
     borderWidth: 1,
-    borderColor: 'rgba(244, 63, 94, 0.2)',
+    borderColor: '#FECACA',
   },
   debugText: {
-    color: '#fb7185',
+    color: '#B91C1C',
     fontSize: 12,
     fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace',
   },
@@ -159,15 +159,17 @@ const styles = StyleSheet.create({
     flexDirection: 'row',
     alignItems: 'center',
     justifyContent: 'center',
-    backgroundColor: '#f43f5e',
+    backgroundColor: '#FACC15',
+    borderWidth: 1.5,
+    borderColor: '#CA8A04',
     borderRadius: 12,
     paddingVertical: 12,
     paddingHorizontal: 24,
     width: '100%',
   },
   retryButtonText: {
-    color: '#FFFFFF',
-    fontWeight: '600',
+    color: '#0F172A',
+    fontWeight: '800',
     fontSize: 15,
   },
 });

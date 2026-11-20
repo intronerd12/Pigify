@@ -82,7 +82,7 @@ export default function NotificationsScreen({ navigation }) {
     }
   };
 
-  const SettingItem = ({ icon, iconColor = '#fb7185', title, subtitle, value, onToggle }) => (
+  const SettingItem = ({ icon, iconColor = '#B45309', title, subtitle, value, onToggle }) => (
     <View style={styles.settingItem}>
       <View style={styles.settingLeft}>
         <View
@@ -101,10 +101,10 @@ export default function NotificationsScreen({ navigation }) {
       <Switch
         value={value}
         onValueChange={onToggle}
-        color={colors.primary}
+        color={colors.primaryHover}
         trackColor={{
-          false: isDark ? 'rgba(255,255,255,0.1)' : '#E2E8F0',
-          true: isDark ? 'rgba(244, 63, 94, 0.4)' : 'rgba(225, 29, 72, 0.35)',
+          false: '#E2E8F0',
+          true: '#FDE047',
         }}
       />
     </View>
@@ -122,7 +122,7 @@ export default function NotificationsScreen({ navigation }) {
             style={styles.backBtn}
             activeOpacity={0.7}
           >
-            <Ionicons name="arrow-back" size={20} color="#f8fafc" />
+            <Ionicons name="arrow-back" size={20} color="#0F172A" />
           </TouchableOpacity>
           <View style={styles.headerTitleWrap}>
             <View style={styles.brandRow}>
@@ -142,13 +142,13 @@ export default function NotificationsScreen({ navigation }) {
         {/* Urgent Veterinary & Herd Disease Alerts */}
         <Surface style={styles.section} elevation={0}>
           <View style={styles.sectionTitleRow}>
-            <Ionicons name="shield-half" size={16} color="#f43f5e" />
+            <Ionicons name="shield-half" size={16} color="#B45309" />
             <Text style={styles.sectionHeader}>Veterinary Health & Biosecurity</Text>
           </View>
 
           <SettingItem
             icon="alert-circle"
-            iconColor="#f43f5e"
+            iconColor="#DC2626"
             title="Disease Outbreak Alerts"
             subtitle="Immediate alert when high-severity swine lesions (Erysipelas / Greasy Pig) are confirmed"
             value={preferences.diseaseOutbreaks}
@@ -232,7 +232,7 @@ export default function NotificationsScreen({ navigation }) {
 
           <SettingItem
             icon="calendar"
-            iconColor="#fb7185"
+            iconColor="#B45309"
             title="Biosecurity Protocols & Sanitation"
             subtitle="Reminders for 48-hour boot bath disinfectant rotation and farrowing sanitization"
             value={preferences.biosecurityReminders}

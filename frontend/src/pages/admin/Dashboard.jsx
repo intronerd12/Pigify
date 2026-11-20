@@ -67,7 +67,7 @@ const Dashboard = () => {
       B: '#3b82f6', // Mild Localized
       C: '#f59e0b', // Moderate Watchlist
       D: '#f97316', // Severe Intervention
-      E: '#f43f5e', // Critical Quarantine
+      E: '#dc2626', // Critical Quarantine
       Reject: '#64748b',
     }),
     []
@@ -257,25 +257,25 @@ const Dashboard = () => {
       value: String(activeAlerts),
       sub: 'Severe symptom observations',
       icon: <ShieldAlert size={22} color="#ffffff" />,
-      bg: 'linear-gradient(135deg, #f43f5e 0%, #be123c 100%)',
-      glow: 'rgba(244, 63, 94, 0.25)',
+      bg: 'linear-gradient(135deg, #dc2626 0%, #b91c1c 100%)',
+      glow: 'rgba(220, 38, 38, 0.25)',
     },
   ];
 
   // Primary swine disease signals based on backyard farm studies
   const diseaseSignals = [
-    { name: 'Exudative Epidermitis (Greasy Pig)', cases: 14, severity: 'High', color: '#f59e0b' },
-    { name: 'Swine Pox (Suipoxvirus)', cases: 9, severity: 'Medium', color: '#3b82f6' },
-    { name: 'Sarcoptic Mange (Mites)', cases: 18, severity: 'High', color: '#f43f5e' },
-    { name: 'Porcine Dermatitis (PDNS)', cases: 4, severity: 'Critical', color: '#a855f7' },
-    { name: 'Healthy Dermis Baseline', cases: 62, severity: 'Clear', color: '#10b981' },
+    { name: 'Exudative Epidermitis (Greasy Pig)', cases: 14, severity: 'High', color: '#d97706' },
+    { name: 'Swine Pox (Suipoxvirus)', cases: 9, severity: 'Medium', color: '#0284c7' },
+    { name: 'Sarcoptic Mange (Mites)', cases: 18, severity: 'High', color: '#dc2626' },
+    { name: 'Porcine Dermatitis (PDNS)', cases: 4, severity: 'Critical', color: '#854d0e' },
+    { name: 'Healthy Dermis Baseline', cases: 62, severity: 'Clear', color: '#059669' },
   ];
 
   if (loading) {
     return (
       <div style={{ padding: '60px', textAlign: 'center', color: 'var(--admin-text-muted)' }}>
-        <RefreshCw size={32} className="si-spin" style={{ margin: '0 auto 16px auto', color: '#10b981' }} />
-        <div style={{ fontSize: '1.1rem', fontWeight: 600, color: '#e2e8f0' }}>Loading Admin Dashboard...</div>
+        <RefreshCw size={32} className="si-spin" style={{ margin: '0 auto 16px auto', color: '#ca8a04' }} />
+        <div style={{ fontSize: '1.1rem', fontWeight: 600, color: '#0f172a' }}>Loading Admin Dashboard...</div>
       </div>
     );
   }
@@ -293,7 +293,7 @@ const Dashboard = () => {
             </span>
           </div>
           <h1 className="admin-hero-title">
-            <Cpu size={26} color="#34d399" />
+            <Cpu size={26} color="#ca8a04" />
             Swine Health &amp; Detection Overview
           </h1>
           <p className="admin-hero-sub">
@@ -304,10 +304,10 @@ const Dashboard = () => {
           <div style={{ fontSize: '0.72rem', color: '#64748b', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700 }}>
             System Status
           </div>
-          <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#34d399', fontFamily: 'var(--admin-font-mono)', marginTop: '2px' }}>
+          <div style={{ fontSize: '0.95rem', fontWeight: 700, color: '#059669', fontFamily: 'var(--admin-font-mono)', marginTop: '2px' }}>
             {refreshTime.toLocaleTimeString()}
           </div>
-          <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '4px' }}>
+          <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '4px' }}>
             Auto-refresh: 5s
           </div>
         </div>
@@ -316,9 +316,9 @@ const Dashboard = () => {
       {error && (
         <div style={{
           marginBottom: '22px',
-          backgroundColor: 'rgba(244, 63, 94, 0.1)',
-          border: '1px solid rgba(244, 63, 94, 0.35)',
-          color: '#fb7185',
+          backgroundColor: '#fef2f2',
+          border: '1px solid #fecaca',
+          color: '#dc2626',
           padding: '14px 18px',
           borderRadius: '12px',
           display: 'flex',
@@ -339,7 +339,7 @@ const Dashboard = () => {
               <div className="admin-kpi-label">{stat.title}</div>
               <div className="admin-kpi-value">{stat.value}</div>
               <div className="admin-kpi-sub">
-                <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#10b981' }} />
+                <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: '#059669' }} />
                 <span>{stat.sub}</span>
               </div>
             </div>
@@ -357,7 +357,7 @@ const Dashboard = () => {
           <div className="admin-card-header">
             <div>
               <h2 className="admin-card-title">
-                <ScanLine size={18} color="#38bdf8" />
+                <ScanLine size={18} color="#ca8a04" />
                 Weekly Scan Activity
               </h2>
               <p className="admin-card-desc">Backyard swine diagnostic throughput over the past 7 days</p>
@@ -366,20 +366,20 @@ const Dashboard = () => {
           <div style={{ width: '100%', height: 260 }}>
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={weekly}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.08)" vertical={false} />
                 <XAxis dataKey="name" stroke="#64748b" tickLine={false} axisLine={false} />
                 <YAxis stroke="#64748b" tickLine={false} axisLine={false} />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0e172a',
-                    border: '1px solid rgba(255,255,255,0.15)',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #fde68a',
                     borderRadius: '8px',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.85rem'
                   }}
-                  cursor={{ fill: 'rgba(255, 255, 255, 0.03)' }}
+                  cursor={{ fill: 'rgba(250, 204, 21, 0.14)' }}
                 />
-                <Bar dataKey="scans" fill="#10b981" radius={[6, 6, 0, 0]} name="Swine Scans" />
+                <Bar dataKey="scans" fill="#eab308" radius={[6, 6, 0, 0]} name="Swine Scans" />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -390,7 +390,7 @@ const Dashboard = () => {
           <div className="admin-card-header">
             <div>
               <h2 className="admin-card-title">
-                <Activity size={18} color="#f59e0b" />
+                <Activity size={18} color="#d97706" />
                 Severity Level Distribution
               </h2>
               <p className="admin-card-desc">Breakdown of herd cases by severity levels</p>
@@ -409,21 +409,21 @@ const Dashboard = () => {
                   dataKey="value"
                 >
                   {gradeDistribution.map((entry, index) => (
-                    <Cell key={`cell-${index}`} fill={entry.fill} stroke="rgba(0,0,0,0.4)" />
+                    <Cell key={`cell-${index}`} fill={entry.fill} stroke="#ffffff" />
                   ))}
                 </Pie>
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0e172a',
-                    border: '1px solid rgba(255,255,255,0.15)',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #fde68a',
                     borderRadius: '8px',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.85rem'
                   }}
                 />
                 <Legend
                   verticalAlign="bottom"
-                  wrapperStyle={{ fontSize: '0.78rem', color: '#94a3b8' }}
+                  wrapperStyle={{ fontSize: '0.78rem', color: '#475569' }}
                 />
               </PieChart>
             </ResponsiveContainer>
@@ -438,7 +438,7 @@ const Dashboard = () => {
           <div className="admin-card-header">
             <div>
               <h2 className="admin-card-title">
-                <ShieldAlert size={18} color="#f43f5e" />
+                <ShieldAlert size={18} color="#dc2626" />
                 Swine Pathogen Signals
               </h2>
               <p className="admin-card-desc">Reported dermatological and behavioral symptom clusters</p>
@@ -453,7 +453,7 @@ const Dashboard = () => {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   padding: '12px 14px',
-                  backgroundColor: 'var(--admin-bg-elevated)',
+                  backgroundColor: '#fffdf5',
                   borderRadius: '10px',
                   border: '1px solid var(--admin-border-subtle)',
                 }}
@@ -461,11 +461,11 @@ const Dashboard = () => {
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
                   <span style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: sig.color }} />
                   <div>
-                    <div style={{ fontSize: '0.86rem', fontWeight: 600, color: '#ffffff' }}>
+                    <div style={{ fontSize: '0.86rem', fontWeight: 600, color: '#0f172a' }}>
                       {sig.name}
                     </div>
                     <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
-                      Priority: <span style={{ color: sig.color }}>{sig.severity}</span>
+                      Priority: <span style={{ color: sig.color, fontWeight: 700 }}>{sig.severity}</span>
                     </div>
                   </div>
                 </div>
@@ -474,10 +474,11 @@ const Dashboard = () => {
                     fontFamily: 'var(--admin-font-mono)',
                     fontSize: '0.92rem',
                     fontWeight: 700,
-                    color: '#ffffff',
+                    color: '#0f172a',
                     padding: '3px 8px',
                     borderRadius: '6px',
-                    backgroundColor: 'rgba(255, 255, 255, 0.05)'
+                    backgroundColor: '#fef9c3',
+                    border: '1px solid #fde68a',
                   }}>
                     {sig.cases} cases
                   </span>
@@ -492,7 +493,7 @@ const Dashboard = () => {
           <div className="admin-card-header">
             <div>
               <h2 className="admin-card-title">
-                <Activity size={18} color="#10b981" />
+                <Activity size={18} color="#059669" />
                 ML & Node Microservice Health
               </h2>
               <p className="admin-card-desc">Sub-service heartbeat and inference availability</p>
@@ -509,13 +510,13 @@ const Dashboard = () => {
                   key={service}
                   style={{
                     padding: '14px',
-                    backgroundColor: 'var(--admin-bg-elevated)',
+                    backgroundColor: '#fffdf5',
                     borderRadius: '10px',
                     border: '1px solid var(--admin-border-subtle)',
                   }}
                 >
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                    <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#ffffff', textTransform: 'capitalize' }}>
+                    <span style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0f172a', textTransform: 'capitalize' }}>
                       {service.replace(/_/g, ' ')}
                     </span>
                     <span style={{
@@ -523,14 +524,14 @@ const Dashboard = () => {
                       fontWeight: 700,
                       padding: '2px 6px',
                       borderRadius: '4px',
-                      backgroundColor: online ? 'rgba(16, 185, 129, 0.15)' : 'rgba(244, 63, 94, 0.15)',
-                      color: online ? '#34d399' : '#fb7185',
-                      border: online ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(244, 63, 94, 0.3)'
+                      backgroundColor: online ? '#ecfdf5' : '#fef2f2',
+                      color: online ? '#047857' : '#dc2626',
+                      border: online ? '1px solid #a7f3d0' : '1px solid #fecaca'
                     }}>
                       {online ? 'Active' : 'Degraded'}
                     </span>
                   </div>
-                  <div style={{ fontSize: '0.75rem', color: '#94a3b8', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                  <div style={{ fontSize: '0.75rem', color: '#475569', overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                     {status}
                   </div>
                 </div>
@@ -543,22 +544,22 @@ const Dashboard = () => {
             marginTop: '16px',
             padding: '14px',
             borderRadius: '10px',
-            backgroundColor: 'rgba(16, 185, 129, 0.05)',
-            border: '1px solid rgba(16, 185, 129, 0.15)',
+            backgroundColor: '#fefce8',
+            border: '1px solid #fde68a',
             display: 'grid',
             gridTemplateColumns: 'repeat(3, 1fr)',
             gap: '10px',
             textAlign: 'center'
           }}>
             <div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Avg Scans/Day</div>
-              <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#34d399', fontFamily: 'var(--admin-font-mono)' }}>
+              <div style={{ fontSize: '0.72rem', color: '#475569' }}>Avg Scans/Day</div>
+              <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#059669', fontFamily: 'var(--admin-font-mono)' }}>
                 {weekly.length > 0 ? Math.round(weekly.reduce((a, b) => a + b.scans, 0) / 7) : 0}
               </div>
             </div>
             <div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Healthy Herd %</div>
-              <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#38bdf8', fontFamily: 'var(--admin-font-mono)' }}>
+              <div style={{ fontSize: '0.72rem', color: '#475569' }}>Healthy Herd %</div>
+              <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0284c7', fontFamily: 'var(--admin-font-mono)' }}>
                 {gradeDistribution.length > 0
                   ? Math.round(
                       ((gradeDistribution.find((g) => g.gradeCode === 'A')?.value || 0) /
@@ -569,8 +570,8 @@ const Dashboard = () => {
               </div>
             </div>
             <div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8' }}>Severe Rate</div>
-              <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#fb7185', fontFamily: 'var(--admin-font-mono)' }}>
+              <div style={{ fontSize: '0.72rem', color: '#475569' }}>Severe Rate</div>
+              <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#dc2626', fontFamily: 'var(--admin-font-mono)' }}>
                 {activeAlerts > 0 ? `${Math.round((activeAlerts / Math.max(totalScans, 1)) * 100)}%` : '0%'}
               </div>
             </div>

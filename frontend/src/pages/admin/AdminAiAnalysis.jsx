@@ -224,8 +224,8 @@ function AdminAiAnalysis() {
               style={{
                 padding: '14px',
                 borderRadius: '10px',
-                background: analysisResult?.id === sample.id ? '#15223c' : 'rgba(255, 255, 255, 0.02)',
-                border: analysisResult?.id === sample.id ? '1px solid #10b981' : '1px solid var(--admin-border-subtle)',
+                background: analysisResult?.id === sample.id ? '#fef9c3' : '#fffdf5',
+                border: analysisResult?.id === sample.id ? '1.5px solid #ca8a04' : '1px solid var(--admin-border-subtle)',
                 textAlign: 'left',
                 cursor: 'pointer',
                 transition: 'all 0.2s ease',
@@ -239,10 +239,10 @@ function AdminAiAnalysis() {
                   {sample.confidence}%
                 </span>
               </div>
-              <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#ffffff', marginBottom: '3px' }}>
+              <div style={{ fontSize: '0.86rem', fontWeight: 700, color: '#0f172a', marginBottom: '3px' }}>
                 {sample.name}
               </div>
-              <div style={{ fontSize: '0.75rem', color: '#94a3b8' }}>
+              <div style={{ fontSize: '0.75rem', color: '#475569' }}>
                 {sample.penId} · {sample.swineId}
               </div>
             </button>
@@ -257,7 +257,7 @@ function AdminAiAnalysis() {
           <div className="admin-card-header">
             <div>
               <h2 className="admin-card-title">
-                <Upload size={18} color="#10b981" />
+                <Upload size={18} color="#ca8a04" />
                 Upload Field Photo
               </h2>
               <p className="admin-card-desc">JPG, PNG swine skin photograph up to 10MB</p>
@@ -276,7 +276,7 @@ function AdminAiAnalysis() {
                 padding: '28px 20px',
                 textAlign: 'center',
                 cursor: 'pointer',
-                backgroundColor: 'rgba(255, 255, 255, 0.02)',
+                backgroundColor: '#fffdf5',
                 transition: 'all 0.2s ease',
                 marginBottom: '16px',
               }}
@@ -294,7 +294,7 @@ function AdminAiAnalysis() {
                     position: 'absolute',
                     bottom: '8px',
                     right: '8px',
-                    background: 'rgba(0, 0, 0, 0.75)',
+                    background: 'rgba(15, 23, 42, 0.78)',
                     padding: '3px 8px',
                     borderRadius: '5px',
                     fontSize: '0.72rem',
@@ -305,11 +305,11 @@ function AdminAiAnalysis() {
                 </div>
               ) : (
                 <>
-                  <Camera size={34} style={{ color: '#64748b', marginBottom: '10px' }} />
-                  <div style={{ fontSize: '0.92rem', fontWeight: 600, color: '#ffffff', marginBottom: '4px' }}>
+                  <Camera size={34} style={{ color: '#ca8a04', marginBottom: '10px' }} />
+                  <div style={{ fontSize: '0.92rem', fontWeight: 600, color: '#0f172a', marginBottom: '4px' }}>
                     Click or drag swine lesion photo here
                   </div>
-                  <div style={{ fontSize: '0.78rem', color: '#94a3b8' }}>
+                  <div style={{ fontSize: '0.78rem', color: '#475569' }}>
                     Pen ear, flank, snout, or dermis close-up
                   </div>
                 </>
@@ -324,7 +324,7 @@ function AdminAiAnalysis() {
 
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px', marginBottom: '16px' }}>
               <div>
-                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
                   Target Pen ID
                 </label>
                 <input
@@ -335,10 +335,10 @@ function AdminAiAnalysis() {
                   style={{
                     width: '100%',
                     padding: '8px 12px',
-                    background: 'var(--admin-bg-elevated)',
+                    background: '#ffffff',
                     border: '1px solid var(--admin-border-subtle)',
                     borderRadius: '7px',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.85rem',
                     outline: 'none',
                     boxSizing: 'border-box'
@@ -346,7 +346,7 @@ function AdminAiAnalysis() {
                 />
               </div>
               <div>
-                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#94a3b8', marginBottom: '4px' }}>
+                <label style={{ display: 'block', fontSize: '0.75rem', fontWeight: 700, color: '#475569', marginBottom: '4px' }}>
                   Swine Identification
                 </label>
                 <input
@@ -357,10 +357,10 @@ function AdminAiAnalysis() {
                   style={{
                     width: '100%',
                     padding: '8px 12px',
-                    background: 'var(--admin-bg-elevated)',
+                    background: '#ffffff',
                     border: '1px solid var(--admin-border-subtle)',
                     borderRadius: '7px',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.85rem',
                     outline: 'none',
                     boxSizing: 'border-box'
@@ -407,33 +407,33 @@ function AdminAiAnalysis() {
                 border: '1px solid var(--admin-border-subtle)',
                 marginBottom: '18px'
               }}>
-                <div style={{ fontSize: '0.72rem', color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700 }}>
+                <div style={{ fontSize: '0.72rem', color: '#475569', textTransform: 'uppercase', letterSpacing: '0.08em', fontWeight: 700 }}>
                   Diagnosed Condition
                 </div>
-                <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#ffffff', margin: '4px 0' }}>
+                <div style={{ fontSize: '1.2rem', fontWeight: 800, color: '#0f172a', margin: '4px 0' }}>
                   {analysisResult.condition}
                 </div>
-                <div style={{ fontSize: '0.78rem', color: '#60a5fa' }}>
+                <div style={{ fontSize: '0.78rem', color: '#0369a1', fontWeight: 600 }}>
                   Etiology: {analysisResult.pathogen}
                 </div>
               </div>
 
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '10px', marginBottom: '18px', textAlign: 'center' }}>
-                <div style={{ padding: '12px', background: 'rgba(255,255,255,0.02)', borderRadius: '8px', border: '1px solid var(--admin-border-subtle)' }}>
-                  <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>Confidence</div>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#34d399', fontFamily: 'var(--admin-font-mono)' }}>
+                <div style={{ padding: '12px', background: '#fffdf5', borderRadius: '8px', border: '1px solid var(--admin-border-subtle)' }}>
+                  <div style={{ fontSize: '0.7rem', color: '#475569' }}>Confidence</div>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#059669', fontFamily: 'var(--admin-font-mono)' }}>
                     {analysisResult.confidence}%
                   </div>
                 </div>
-                <div style={{ padding: '12px', background: 'rgba(255,255,255,0.02)', borderRadius: '8px', border: '1px solid var(--admin-border-subtle)' }}>
-                  <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>Lesion Area</div>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#38bdf8', fontFamily: 'var(--admin-font-mono)' }}>
+                <div style={{ padding: '12px', background: '#fffdf5', borderRadius: '8px', border: '1px solid var(--admin-border-subtle)' }}>
+                  <div style={{ fontSize: '0.7rem', color: '#475569' }}>Lesion Area</div>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#0284c7', fontFamily: 'var(--admin-font-mono)' }}>
                     {analysisResult.lesionArea}%
                   </div>
                 </div>
-                <div style={{ padding: '12px', background: 'rgba(255,255,255,0.02)', borderRadius: '8px', border: '1px solid var(--admin-border-subtle)' }}>
-                  <div style={{ fontSize: '0.7rem', color: '#94a3b8' }}>Severity</div>
-                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#f59e0b', fontFamily: 'var(--admin-font-mono)' }}>
+                <div style={{ padding: '12px', background: '#fffdf5', borderRadius: '8px', border: '1px solid var(--admin-border-subtle)' }}>
+                  <div style={{ fontSize: '0.7rem', color: '#475569' }}>Severity</div>
+                  <div style={{ fontSize: '1.25rem', fontWeight: 800, color: '#b45309', fontFamily: 'var(--admin-font-mono)' }}>
                     {analysisResult.severity}
                   </div>
                 </div>
@@ -443,14 +443,14 @@ function AdminAiAnalysis() {
               <div style={{
                 padding: '14px 16px',
                 borderRadius: '10px',
-                backgroundColor: analysisResult.grade === 'A' ? 'rgba(16, 185, 129, 0.08)' : 'rgba(244, 63, 94, 0.08)',
-                border: analysisResult.grade === 'A' ? '1px solid rgba(16, 185, 129, 0.25)' : '1px solid rgba(244, 63, 94, 0.25)',
+                backgroundColor: analysisResult.grade === 'A' ? '#ecfdf5' : '#fef2f2',
+                border: analysisResult.grade === 'A' ? '1px solid #a7f3d0' : '1px solid #fecaca',
               }}>
                 <div style={{
                   fontSize: '0.74rem',
                   fontWeight: 800,
                   textTransform: 'uppercase',
-                  color: analysisResult.grade === 'A' ? '#34d399' : '#fb7185',
+                  color: analysisResult.grade === 'A' ? '#047857' : '#dc2626',
                   marginBottom: '4px',
                   display: 'flex',
                   alignItems: 'center',
@@ -459,7 +459,7 @@ function AdminAiAnalysis() {
                   {analysisResult.grade === 'A' ? <ShieldCheck size={14} /> : <ShieldAlert size={14} />}
                   Farmer Care &amp; Isolation Protocol
                 </div>
-                <div style={{ fontSize: '0.84rem', color: '#e2e8f0', lineHeight: '1.45' }}>
+                <div style={{ fontSize: '0.84rem', color: '#334155', lineHeight: '1.45' }}>
                   {analysisResult.recommendation}
                 </div>
               </div>
@@ -467,7 +467,7 @@ function AdminAiAnalysis() {
           ) : (
             <div style={{ padding: '48px 20px', textAlign: 'center', color: '#64748b' }}>
               <Brain size={36} style={{ margin: '0 auto 12px auto', opacity: 0.4 }} />
-              <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#94a3b8' }}>Ready for Analysis</div>
+              <div style={{ fontSize: '0.95rem', fontWeight: 600, color: '#475569' }}>Ready for Analysis</div>
               <div style={{ fontSize: '0.8rem', marginTop: '4px' }}>
                 Select a benchmark case above or upload a swine skin photo to run detection.
               </div>
@@ -481,7 +481,7 @@ function AdminAiAnalysis() {
         <div className="admin-card-header">
           <div>
             <h2 className="admin-card-title">
-              <Layers size={18} color="#38bdf8" />
+              <Layers size={18} color="#ca8a04" />
               Recent Diagnostic History
             </h2>
             <p className="admin-card-desc">Recent inference passes evaluated through the administrator laboratory</p>
@@ -504,7 +504,7 @@ function AdminAiAnalysis() {
               {recentAnalyses.map((item, idx) => (
                 <tr key={idx}>
                   <td>
-                    <div style={{ fontWeight: 600, color: '#ffffff' }}>{item.swineId || item.name}</div>
+                    <div style={{ fontWeight: 600, color: '#0f172a' }}>{item.swineId || item.name}</div>
                     <div style={{ fontSize: '0.74rem', color: '#64748b' }}>{item.penId}</div>
                   </td>
                   <td>
@@ -513,15 +513,15 @@ function AdminAiAnalysis() {
                     </span>
                   </td>
                   <td>
-                    <div style={{ color: '#e2e8f0', fontWeight: 600 }}>{item.condition}</div>
+                    <div style={{ color: '#0f172a', fontWeight: 600 }}>{item.condition}</div>
                   </td>
                   <td>
-                    <span style={{ fontFamily: 'var(--admin-font-mono)', color: '#34d399' }}>
+                    <span style={{ fontFamily: 'var(--admin-font-mono)', color: '#059669' }}>
                       {item.confidence}%
                     </span>
                   </td>
                   <td>
-                    <span style={{ fontFamily: 'var(--admin-font-mono)', color: '#38bdf8' }}>
+                    <span style={{ fontFamily: 'var(--admin-font-mono)', color: '#0284c7' }}>
                       {item.lesionArea}%
                     </span>
                   </td>
@@ -531,9 +531,9 @@ function AdminAiAnalysis() {
                       fontWeight: 700,
                       padding: '3px 8px',
                       borderRadius: '5px',
-                      background: item.grade === 'A' ? 'rgba(16, 185, 129, 0.15)' : 'rgba(244, 63, 94, 0.15)',
-                      color: item.grade === 'A' ? '#34d399' : '#fb7185',
-                      border: item.grade === 'A' ? '1px solid rgba(16, 185, 129, 0.3)' : '1px solid rgba(244, 63, 94, 0.3)'
+                      background: item.grade === 'A' ? '#ecfdf5' : '#fef2f2',
+                      color: item.grade === 'A' ? '#047857' : '#dc2626',
+                      border: item.grade === 'A' ? '1px solid #a7f3d0' : '1px solid #fecaca'
                     }}>
                       {item.grade === 'A' ? 'Healthy Pass' : 'Isolation Flag'}
                     </span>

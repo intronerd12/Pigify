@@ -156,15 +156,15 @@ const UserAvatar = ({ url, name, size = 32 }) => {
         width: size,
         height: size,
         borderRadius: '50%',
-        backgroundColor: 'rgba(244, 63, 94, 0.2)',
+        backgroundColor: '#fef9c3',
         display: 'flex',
         alignItems: 'center',
         justifyContent: 'center',
-        color: 'var(--accent-rose, #f43f5e)',
+        color: '#854d0e',
         fontWeight: 'bold',
         fontSize: size * 0.45,
         flexShrink: 0,
-        border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.15))',
+        border: '1px solid #fde68a',
         overflow: 'hidden',
         position: 'relative',
       }}
@@ -661,30 +661,30 @@ function CommunityForum() {
               style={{
                 position: 'relative',
                 borderRadius: '24px',
-                background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
+                background: '#ffffff',
+                border: '1px solid #fde68a',
                 padding: '24px',
-                boxShadow: 'var(--shadow-card, 0 16px 40px rgba(0, 0, 0, 0.28))',
+                boxShadow: '0 10px 28px rgba(15, 23, 42, 0.06)',
               }}
             >
               <div className="lp-card-reticle top-left" />
 
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
-                <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>
+                <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 700, color: '#0f172a' }}>
                   Share With Farmers
                 </h3>
                 <button
                   type="button"
                   onClick={() => setNotifOpen((prev) => !prev)}
                   style={{
-                    border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
-                    background: 'rgba(255, 255, 255, 0.04)',
+                    border: '1px solid #fde68a',
+                    background: '#fffdf5',
                     borderRadius: '999px',
                     padding: '6px 12px',
                     cursor: 'pointer',
                     fontSize: '0.78rem',
                     fontWeight: 700,
-                    color: 'var(--text-main, #ffffff)',
+                    color: '#0f172a',
                   }}
                 >
                   Alerts {unreadCount > 0 ? `(${unreadCount})` : ''}
@@ -693,13 +693,13 @@ function CommunityForum() {
 
               <form onSubmit={handleCreatePost}>
                 {/* Compose Author Profile Badge */}
-                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px', padding: '8px 12px', background: 'rgba(255, 255, 255, 0.03)', borderRadius: '12px', border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.07))' }}>
+                <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px', padding: '8px 12px', background: '#fffdf5', borderRadius: '12px', border: '1px solid #fde68a' }}>
                   <UserAvatar url={userMeta.authorAvatar} name={userMeta.authorName} size={36} />
                   <div style={{ overflow: 'hidden' }}>
-                    <div style={{ fontWeight: 700, color: 'var(--text-main, #ffffff)', fontSize: '0.88rem', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
+                    <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.88rem', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
                       {userMeta.authorName}
                     </div>
-                    <div style={{ fontSize: '0.72rem', color: 'var(--text-muted, #94a3b8)' }}>
+                    <div style={{ fontSize: '0.72rem', color: '#64748b' }}>
                       Posting as active field researcher
                     </div>
                   </div>
@@ -713,9 +713,9 @@ function CommunityForum() {
                     width: '100%',
                     minHeight: '110px',
                     borderRadius: '12px',
-                    border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
-                    background: 'var(--input-bg, rgba(20, 29, 48, 0.7))',
-                    color: 'var(--text-main, #ffffff)',
+                    border: '1px solid #e2e8f0',
+                    background: '#fffdf5',
+                    color: '#0f172a',
                     padding: '12px',
                     fontFamily: 'inherit',
                     fontSize: '0.88rem',
@@ -728,7 +728,7 @@ function CommunityForum() {
                 {/* Attach Scan Selector */}
                 <div style={{ marginTop: '14px' }}>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                    <label style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>
+                    <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a' }}>
                       Attach Diagnostic Scan (Optional)
                     </label>
                     <label
@@ -739,7 +739,7 @@ function CommunityForum() {
                         gap: '4px',
                         fontSize: '0.74rem',
                         fontWeight: 700,
-                        color: 'var(--accent-rose, #f43f5e)',
+                        color: '#b45309',
                         cursor: 'pointer',
                       }}
                     >
@@ -772,9 +772,9 @@ function CommunityForum() {
                     style={{
                       width: '100%',
                       borderRadius: '10px',
-                      border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
-                      background: 'var(--input-bg, rgba(20, 29, 48, 0.7))',
-                      color: 'var(--text-main, #ffffff)',
+                      border: '1px solid #e2e8f0',
+                      background: '#fffdf5',
+                      color: '#0f172a',
                       padding: '10px',
                       fontFamily: 'inherit',
                       fontSize: '0.85rem',
@@ -801,8 +801,8 @@ function CommunityForum() {
                       marginTop: '12px',
                       padding: '8px 12px',
                       borderRadius: '10px',
-                      background: 'rgba(244, 63, 94, 0.08)',
-                      border: '1px solid rgba(244, 63, 94, 0.25)',
+                      background: '#fefce8',
+                      border: '1px solid #fde047',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'space-between',
@@ -815,8 +815,8 @@ function CommunityForum() {
                         style={{ width: '42px', height: '42px', borderRadius: '6px', objectFit: 'cover' }}
                       />
                       <div>
-                        <strong style={{ color: 'var(--accent-rose, #f43f5e)', fontSize: '0.82rem' }}>Swine Field Photo</strong>
-                        <div style={{ color: 'var(--text-muted, #94a3b8)', fontSize: '0.74rem' }}>Ready to attach to post</div>
+                        <strong style={{ color: '#854d0e', fontSize: '0.82rem' }}>Swine Field Photo</strong>
+                        <div style={{ color: '#64748b', fontSize: '0.74rem' }}>Ready to attach to post</div>
                       </div>
                     </div>
                     <button
@@ -825,7 +825,7 @@ function CommunityForum() {
                       style={{
                         background: 'transparent',
                         border: 'none',
-                        color: '#ef4444',
+                        color: '#dc2626',
                         cursor: 'pointer',
                         padding: '4px',
                       }}
@@ -842,8 +842,8 @@ function CommunityForum() {
                       marginTop: '12px',
                       padding: '10px 14px',
                       borderRadius: '10px',
-                      background: 'rgba(244, 63, 94, 0.08)',
-                      border: '1px solid rgba(244, 63, 94, 0.25)',
+                      background: '#fefce8',
+                      border: '1px solid #fde047',
                       fontSize: '0.82rem',
                       display: 'flex',
                       alignItems: 'center',
@@ -858,7 +858,7 @@ function CommunityForum() {
                         height: '46px',
                         borderRadius: '8px',
                         objectFit: 'cover',
-                        border: '1px solid rgba(244, 63, 94, 0.3)',
+                        border: '1px solid #eab308',
                         flexShrink: 0,
                       }}
                       onError={(e) => {
@@ -867,10 +867,10 @@ function CommunityForum() {
                       }}
                     />
                     <div style={{ flex: 1, minWidth: 0 }}>
-                      <strong style={{ color: 'var(--accent-rose, #f43f5e)', display: 'block' }}>
+                      <strong style={{ color: '#854d0e', display: 'block' }}>
                         {selectedScan.condition || 'Swine Scan'}
                       </strong>
-                      <div style={{ color: 'var(--text-muted, #94a3b8)', fontSize: '0.76rem', marginTop: '2px' }}>
+                      <div style={{ color: '#64748b', fontSize: '0.76rem', marginTop: '2px' }}>
                         {selectedScan.penId || 'Pen B-12'} • Tier {selectedScan.severity || selectedScan.grade || 'A'}
                       </div>
                     </div>
@@ -878,7 +878,7 @@ function CommunityForum() {
                 )}
 
                 {formError && (
-                  <div style={{ color: '#ef4444', fontSize: '0.82rem', marginTop: '8px', fontWeight: 600 }}>
+                  <div style={{ color: '#dc2626', fontSize: '0.82rem', marginTop: '8px', fontWeight: 600 }}>
                     {formError}
                   </div>
                 )}
@@ -905,12 +905,12 @@ function CommunityForum() {
 
               {/* Notifications Dropdown */}
               {notifOpen && (
-                <div style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))' }}>
-                  <div style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--text-main, #ffffff)', marginBottom: '8px' }}>
+                <div style={{ marginTop: '18px', paddingTop: '14px', borderTop: '1px solid #fde68a' }}>
+                  <div style={{ fontSize: '0.84rem', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
                     Recent Farmer Notifications
                   </div>
                   {notifications.length === 0 ? (
-                    <div style={{ fontSize: '0.8rem', color: 'var(--text-muted, #94a3b8)' }}>No notifications yet.</div>
+                    <div style={{ fontSize: '0.8rem', color: '#64748b' }}>No notifications yet.</div>
                   ) : (
                     <div style={{ display: 'grid', gap: '8px', maxHeight: '240px', overflowY: 'auto' }}>
                       {notifications.map((item) => (
@@ -919,13 +919,13 @@ function CommunityForum() {
                           style={{
                             padding: '8px 10px',
                             borderRadius: '8px',
-                            background: 'rgba(255, 255, 255, 0.025)',
-                            border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.06))',
+                            background: '#fffdf5',
+                            border: '1px solid #fde68a',
                             fontSize: '0.78rem',
                           }}
                         >
-                          <div style={{ color: 'var(--text-main, #ffffff)', fontWeight: 600 }}>{item?.message}</div>
-                          <div style={{ color: 'var(--text-muted, #94a3b8)', fontSize: '0.72rem' }}>{formatDate(item?.createdAt)}</div>
+                          <div style={{ color: '#0f172a', fontWeight: 600 }}>{item?.message}</div>
+                          <div style={{ color: '#64748b', fontSize: '0.72rem' }}>{formatDate(item?.createdAt)}</div>
                         </div>
                       ))}
                     </div>
@@ -938,10 +938,10 @@ function CommunityForum() {
             <div>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '16px' }}>
                 <div>
-                  <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.3rem', fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>
+                  <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.3rem', fontWeight: 700, color: '#0f172a' }}>
                     Community Case Feed
                   </h3>
-                  <p style={{ margin: '2px 0 0', fontSize: '0.82rem', color: 'var(--text-muted, #94a3b8)' }}>
+                  <p style={{ margin: '2px 0 0', fontSize: '0.82rem', color: '#475569' }}>
                     Discussions and swine cases from backyard raisers
                   </p>
                 </div>
@@ -949,13 +949,14 @@ function CommunityForum() {
                   type="button"
                   onClick={() => void loadData()}
                   style={{
-                    border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
-                    background: 'rgba(255, 255, 255, 0.04)',
+                    border: '1px solid #fde68a',
+                    background: '#ffffff',
                     borderRadius: '8px',
                     padding: '6px 12px',
                     cursor: 'pointer',
                     fontSize: '0.8rem',
-                    color: 'var(--text-muted, #94a3b8)',
+                    fontWeight: 600,
+                    color: '#475569',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '4px',
@@ -967,7 +968,7 @@ function CommunityForum() {
               </div>
 
               {loading ? (
-                <div style={{ padding: '30px', textAlign: 'center', color: 'var(--text-muted, #94a3b8)' }}>
+                <div style={{ padding: '30px', textAlign: 'center', color: '#64748b' }}>
                   Loading community discussions…
                 </div>
               ) : posts.length === 0 ? (
@@ -975,14 +976,14 @@ function CommunityForum() {
                   style={{
                     padding: '40px 20px',
                     borderRadius: '20px',
-                    background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                    border: '1px dashed var(--border-subtle, rgba(255, 255, 255, 0.15))',
+                    background: '#ffffff',
+                    border: '1px dashed #fde047',
                     textAlign: 'center',
-                    color: 'var(--text-muted, #94a3b8)',
+                    color: '#475569',
                   }}
                 >
-                  <MessageSquare size={32} color="var(--accent-rose, #f43f5e)" style={{ margin: '0 auto 10px auto' }} />
-                  <h4 style={{ color: 'var(--text-main, #ffffff)', margin: '0 0 6px 0' }}>No Community Posts Yet</h4>
+                  <MessageSquare size={32} color="#ca8a04" style={{ margin: '0 auto 10px auto' }} />
+                  <h4 style={{ color: '#0f172a', margin: '0 0 6px 0' }}>No Community Posts Yet</h4>
                   <p style={{ fontSize: '0.85rem', maxWidth: '320px', margin: '0 auto' }}>
                     Be the first backyard farmer to share a swine health question or scan record!
                   </p>
@@ -1003,10 +1004,10 @@ function CommunityForum() {
                         style={{
                           position: 'relative',
                           borderRadius: '18px',
-                          background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                          border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
+                          background: '#ffffff',
+                          border: '1px solid #fde68a',
                           padding: '18px',
-                          boxShadow: 'var(--shadow-card, 0 8px 24px rgba(0, 0, 0, 0.2))',
+                          boxShadow: '0 8px 24px rgba(15, 23, 42, 0.05)',
                         }}
                       >
                         {/* Author Header */}
@@ -1028,10 +1029,10 @@ function CommunityForum() {
                             size={36}
                           />
                           <div>
-                            <div style={{ fontWeight: 700, color: 'var(--text-main, #ffffff)', fontSize: '0.92rem' }}>
+                            <div style={{ fontWeight: 700, color: '#0f172a', fontSize: '0.92rem' }}>
                               {post?.authorName || 'Backyard Farmer'}
                             </div>
-                            <div style={{ fontSize: '0.74rem', color: 'var(--text-muted, #94a3b8)' }}>
+                            <div style={{ fontSize: '0.74rem', color: '#64748b' }}>
                               {formatDate(post?.createdAt)}
                             </div>
                           </div>
@@ -1039,7 +1040,7 @@ function CommunityForum() {
 
                         {/* Post Text */}
                         {post?.text && (
-                          <p style={{ fontSize: '0.88rem', color: 'var(--text-main, #ffffff)', lineHeight: 1.55, margin: '0 0 12px 0' }}>
+                          <p style={{ fontSize: '0.88rem', color: '#0f172a', lineHeight: 1.55, margin: '0 0 12px 0' }}>
                             {post.text}
                           </p>
                         )}
@@ -1054,8 +1055,8 @@ function CommunityForum() {
                               borderRadius: '12px',
                               overflow: 'hidden',
                               marginBottom: '12px',
-                              background: '#090d16',
-                              border: '1px solid rgba(255, 255, 255, 0.08)',
+                              background: '#0f172a',
+                              border: '1px solid #fde68a',
                             }}
                           >
                             <img
@@ -1083,8 +1084,8 @@ function CommunityForum() {
                             style={{
                               borderRadius: '14px',
                               padding: '14px',
-                              background: 'rgba(255, 255, 255, 0.03)',
-                              border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.09))',
+                              background: '#fffdf5',
+                              border: '1px solid #fde68a',
                               marginBottom: '12px',
                               overflow: 'hidden',
                             }}
@@ -1099,8 +1100,8 @@ function CommunityForum() {
                                   borderRadius: '10px',
                                   overflow: 'hidden',
                                   marginBottom: '12px',
-                                  background: '#090d16',
-                                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                                  background: '#0f172a',
+                                  border: '1px solid #fde68a',
                                 }}
                               >
                                 <img
@@ -1129,9 +1130,9 @@ function CommunityForum() {
                                     gap: '6px',
                                     padding: '4px 10px',
                                     borderRadius: '999px',
-                                    background: 'rgba(11, 18, 32, 0.85)',
+                                    background: 'rgba(15, 23, 42, 0.88)',
                                     backdropFilter: 'blur(6px)',
-                                    border: '1px solid rgba(244, 63, 94, 0.4)',
+                                    border: '1px solid rgba(250, 204, 21, 0.55)',
                                     fontSize: '0.72rem',
                                     fontWeight: 800,
                                     color: '#f8fafc',
@@ -1147,7 +1148,7 @@ function CommunityForum() {
                                       display: 'inline-block',
                                     }}
                                   />
-                                  <ScanLine size={12} color="#f43f5e" />
+                                  <ScanLine size={12} color="#facc15" />
                                   <span>YOLOv11-VET SCAN</span>
                                 </div>
 
@@ -1156,13 +1157,13 @@ function CommunityForum() {
                                     position: 'absolute',
                                     bottom: '10px',
                                     right: '10px',
-                                    background: 'rgba(11, 18, 32, 0.85)',
+                                    background: 'rgba(15, 23, 42, 0.88)',
                                     backdropFilter: 'blur(6px)',
                                     padding: '4px 8px',
                                     borderRadius: '6px',
-                                    border: '1px solid rgba(255, 255, 255, 0.12)',
+                                    border: '1px solid rgba(250, 204, 21, 0.35)',
                                     fontSize: '0.72rem',
-                                    color: '#94a3b8',
+                                    color: '#fde047',
                                     fontFamily: 'JetBrains Mono, monospace',
                                   }}
                                 >
@@ -1173,10 +1174,10 @@ function CommunityForum() {
 
                             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '8px' }}>
                               <div>
-                                <strong style={{ fontSize: '0.92rem', color: 'var(--text-main, #ffffff)', display: 'block' }}>
+                                <strong style={{ fontSize: '0.92rem', color: '#0f172a', display: 'block' }}>
                                   {scan.condition || 'Swine Scan Inspection'}
                                 </strong>
-                                <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94a3b8)', marginTop: '3px' }}>
+                                <div style={{ fontSize: '0.78rem', color: '#475569', marginTop: '3px' }}>
                                   {scan.penId || 'Backyard Pen'} • Swine: {scan.swineId || 'Herd Member'} • Confidence: {scan.confidence || '96.8%'}
                                 </div>
                               </div>
@@ -1187,9 +1188,9 @@ function CommunityForum() {
                                   fontFamily: 'JetBrains Mono',
                                   fontSize: '0.75rem',
                                   fontWeight: 800,
-                                  color: 'var(--accent-rose, #f43f5e)',
-                                  background: 'rgba(244, 63, 94, 0.15)',
-                                  border: '1px solid rgba(244, 63, 94, 0.3)',
+                                  color: '#dc2626',
+                                  background: '#fef2f2',
+                                  border: '1px solid #fecaca',
                                 }}
                               >
                                 {String(scan.severity || scan.grade || 'MODERATE').toUpperCase()}
@@ -1197,7 +1198,7 @@ function CommunityForum() {
                             </div>
 
                             {scan.notes && (
-                              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted, #94a3b8)', marginTop: '8px', fontStyle: 'italic', borderTop: '1px solid rgba(255, 255, 255, 0.05)', paddingTop: '6px' }}>
+                              <div style={{ fontSize: '0.8rem', color: '#475569', marginTop: '8px', fontStyle: 'italic', borderTop: '1px solid #fde68a', paddingTop: '6px' }}>
                                 "{scan.notes}"
                               </div>
                             )}
@@ -1205,19 +1206,20 @@ function CommunityForum() {
                         )}
 
                         {/* Reactions Strip */}
-                        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', paddingTop: '10px', borderTop: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.06))' }}>
+                        <div style={{ display: 'flex', gap: '12px', alignItems: 'center', paddingTop: '10px', borderTop: '1px solid #fef3c7' }}>
                           <button
                             type="button"
                             onClick={() => void handleReaction(post, 'like')}
                             style={{
                               background: 'transparent',
                               border: 'none',
-                              color: 'var(--text-muted, #94a3b8)',
+                              color: '#475569',
                               cursor: 'pointer',
                               display: 'flex',
                               alignItems: 'center',
                               gap: '5px',
                               fontSize: '0.82rem',
+                              fontWeight: 600,
                             }}
                           >
                             <ThumbsUp size={15} />
@@ -1230,12 +1232,13 @@ function CommunityForum() {
                             style={{
                               background: 'transparent',
                               border: 'none',
-                              color: 'var(--text-muted, #94a3b8)',
+                              color: '#475569',
                               cursor: 'pointer',
                               display: 'flex',
                               alignItems: 'center',
                               gap: '5px',
                               fontSize: '0.82rem',
+                              fontWeight: 600,
                             }}
                           >
                             <Heart size={15} />
@@ -1245,7 +1248,7 @@ function CommunityForum() {
 
                         {/* Comments List */}
                         {comments.length > 0 && (
-                          <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.05))', display: 'grid', gap: '8px' }}>
+                          <div style={{ marginTop: '12px', paddingTop: '10px', borderTop: '1px solid #fef3c7', display: 'grid', gap: '8px' }}>
                             {comments.map((cmt, idx) => {
                               const cmtEmail = String(cmt.commenterEmail || cmt.authorEmail || cmt.email || '').trim().toLowerCase()
                               const cmtAvatar =
@@ -1256,11 +1259,11 @@ function CommunityForum() {
                                 (userMeta.authorEmail && cmtEmail === userMeta.authorEmail ? userMeta.authorAvatar : '') ||
                                 ''
                               return (
-                                <div key={idx} style={{ padding: '8px 10px', borderRadius: '8px', background: 'rgba(255, 255, 255, 0.02)', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                                <div key={idx} style={{ padding: '8px 10px', borderRadius: '8px', background: '#fffdf5', border: '1px solid #fef3c7', fontSize: '0.8rem', display: 'flex', alignItems: 'center', gap: '8px' }}>
                                   <UserAvatar url={cmtAvatar} name={cmt.commenterName || cmt.authorName || cmt.name} size={24} />
                                   <div>
-                                    <strong style={{ color: 'var(--text-main, #ffffff)' }}>{cmt.commenterName || cmt.authorName || cmt.name || 'Backyard Farmer'}</strong>
-                                    <span style={{ color: 'var(--text-muted, #94a3b8)', marginLeft: '6px' }}>{cmt.text}</span>
+                                    <strong style={{ color: '#0f172a' }}>{cmt.commenterName || cmt.authorName || cmt.name || 'Backyard Farmer'}</strong>
+                                    <span style={{ color: '#334155', marginLeft: '6px' }}>{cmt.text}</span>
                                   </div>
                                 </div>
                               )
@@ -1278,9 +1281,9 @@ function CommunityForum() {
                             style={{
                               flex: 1,
                               borderRadius: '8px',
-                              border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
-                              background: 'rgba(255, 255, 255, 0.03)',
-                              color: 'var(--text-main, #ffffff)',
+                              border: '1px solid #e2e8f0',
+                              background: '#fffdf5',
+                              color: '#0f172a',
                               padding: '8px 12px',
                               fontSize: '0.82rem',
                               outline: 'none',
@@ -1290,10 +1293,10 @@ function CommunityForum() {
                             type="submit"
                             style={{
                               borderRadius: '8px',
-                              border: 'none',
-                              background: 'var(--accent-rose, #f43f5e)',
-                              color: '#ffffff',
-                              padding: '8px 12px',
+                              border: '1px solid #eab308',
+                              background: '#facc15',
+                              color: '#0f172a',
+                              padding: '8px 14px',
                               fontWeight: 700,
                               fontSize: '0.78rem',
                               cursor: 'pointer',

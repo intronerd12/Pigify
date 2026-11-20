@@ -351,7 +351,7 @@ const FeatureShowcase = () => {
             </span>
           </div>
           <h1 className="admin-hero-title">
-            <Layers size={26} color="#34d399" />
+            <Layers size={26} color="#ca8a04" />
             System Architecture & Pathology Tabs
           </h1>
           <p className="admin-hero-sub">
@@ -371,7 +371,7 @@ const FeatureShowcase = () => {
               className={`admin-tab-btn ${isActive ? 'active' : ''}`}
               type="button"
             >
-              <span style={{ color: isActive ? '#34d399' : '#94a3b8' }}>{tab.icon}</span>
+              <span style={{ color: isActive ? '#854d0e' : '#64748b' }}>{tab.icon}</span>
               <span>{tab.label}</span>
             </button>
           );
@@ -379,7 +379,7 @@ const FeatureShowcase = () => {
       </div>
 
       {/* Active Tab Main Card */}
-      <div className="admin-card" style={{ border: '1px solid rgba(16, 185, 129, 0.25)' }}>
+      <div className="admin-card" style={{ border: '1px solid #fde68a' }}>
         <div className="admin-card-header" style={{ alignItems: 'flex-start', flexWrap: 'wrap', gap: '12px' }}>
           <div>
             <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '6px' }}>
@@ -391,14 +391,14 @@ const FeatureShowcase = () => {
                 fontWeight: 700,
                 padding: '3px 8px',
                 borderRadius: '6px',
-                background: 'rgba(59, 130, 246, 0.15)',
-                color: '#60a5fa',
-                border: '1px solid rgba(59, 130, 246, 0.3)'
+                background: '#eff6ff',
+                color: '#0369a1',
+                border: '1px solid #bfdbfe'
               }}>
                 {currentFeature.badge}
               </span>
             </div>
-            <p className="admin-card-desc" style={{ fontSize: '0.92rem', color: '#94a3b8' }}>
+            <p className="admin-card-desc" style={{ fontSize: '0.92rem', color: '#475569' }}>
               {currentFeature.subtitle}
             </p>
           </div>
@@ -408,15 +408,15 @@ const FeatureShowcase = () => {
         <div style={{
           padding: '16px 18px',
           borderRadius: '12px',
-          backgroundColor: 'rgba(16, 185, 129, 0.06)',
-          border: '1px solid rgba(16, 185, 129, 0.18)',
+          backgroundColor: '#fefce8',
+          border: '1px solid #fde68a',
           marginBottom: '26px'
         }}>
           <div style={{
             fontSize: '0.75rem',
             fontWeight: 800,
             textTransform: 'uppercase',
-            color: '#34d399',
+            color: '#854d0e',
             letterSpacing: '0.08em',
             marginBottom: '10px',
             display: 'flex',
@@ -427,8 +427,8 @@ const FeatureShowcase = () => {
           </div>
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '10px' }}>
             {currentFeature.highlights.map((h, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.84rem', color: '#e2e8f0' }}>
-                <CheckCircle2 size={16} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
+              <div key={i} style={{ display: 'flex', alignItems: 'flex-start', gap: '8px', fontSize: '0.84rem', color: '#0f172a' }}>
+                <CheckCircle2 size={16} color="#059669" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span>{h}</span>
               </div>
             ))}
@@ -443,7 +443,7 @@ const FeatureShowcase = () => {
               style={{
                 padding: '20px',
                 borderRadius: '12px',
-                backgroundColor: 'var(--admin-bg-elevated)',
+                backgroundColor: '#fffdf5',
                 border: '1px solid var(--admin-border-subtle)',
                 boxShadow: 'var(--admin-shadow-sm)'
               }}
@@ -451,10 +451,10 @@ const FeatureShowcase = () => {
               <h3 style={{
                 fontSize: '0.98rem',
                 fontWeight: 700,
-                color: '#ffffff',
+                color: '#0f172a',
                 marginBottom: '14px',
                 paddingBottom: '10px',
-                borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+                borderBottom: '1px solid #fde68a',
                 display: 'flex',
                 alignItems: 'center',
                 gap: '8px'
@@ -463,7 +463,7 @@ const FeatureShowcase = () => {
                   width: '6px',
                   height: '6px',
                   borderRadius: '50%',
-                  backgroundColor: '#10b981'
+                  backgroundColor: '#ca8a04'
                 }} />
                 {sec.heading}
               </h3>
@@ -473,14 +473,14 @@ const FeatureShowcase = () => {
                     key={i}
                     style={{
                       fontSize: '0.85rem',
-                      color: '#94a3b8',
+                      color: '#475569',
                       lineHeight: '1.45',
                       display: 'flex',
                       alignItems: 'flex-start',
                       gap: '8px'
                     }}
                   >
-                    <span style={{ color: '#34d399', fontWeight: 'bold' }}>›</span>
+                    <span style={{ color: '#ca8a04', fontWeight: 'bold' }}>›</span>
                     <span>{it}</span>
                   </li>
                 ))}
@@ -494,15 +494,15 @@ const FeatureShowcase = () => {
           marginTop: '26px',
           padding: '16px 20px',
           borderRadius: '12px',
-          backgroundColor: 'rgba(59, 130, 246, 0.08)',
-          border: '1px solid rgba(59, 130, 246, 0.25)',
+          backgroundColor: '#eff6ff',
+          border: '1px solid #bfdbfe',
           display: 'flex',
           alignItems: 'flex-start',
           gap: '14px'
         }}>
-          <Info size={20} color="#60a5fa" style={{ flexShrink: 0, marginTop: '2px' }} />
-          <div style={{ fontSize: '0.85rem', color: '#cbd5e1', lineHeight: '1.5' }}>
-            <strong style={{ color: '#ffffff' }}>Backyard Farm Operations Notice:</strong> All deep learning classification outputs, severity triage designations, and biosecurity protocols in Pigify are intended to assist smallholder raisers in early symptom detection. Confirmed systemic or reportable disease signals require verification by an authorized municipal veterinary officer.
+          <Info size={20} color="#0284c7" style={{ flexShrink: 0, marginTop: '2px' }} />
+          <div style={{ fontSize: '0.85rem', color: '#334155', lineHeight: '1.5' }}>
+            <strong style={{ color: '#0f172a' }}>Backyard Farm Operations Notice:</strong> All deep learning classification outputs, severity triage designations, and biosecurity protocols in Pigify are intended to assist smallholder raisers in early symptom detection. Confirmed systemic or reportable disease signals require verification by an authorized municipal veterinary officer.
           </div>
         </div>
       </div>

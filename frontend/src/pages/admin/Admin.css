@@ -1,37 +1,39 @@
 /* ==========================================================================
-   PIGIFY ADMIN TELEMETRY DESIGN SYSTEM
+   PIGIFY ADMIN TELEMETRY DESIGN SYSTEM — LUNA WHITE & GOLDEN-YELLOW LIGHT THEME
    Professional Veterinary Surveillance & Deep Learning Operations Command UI
    ========================================================================== */
 
 :root {
-  --admin-bg-base: #070d19;
-  --admin-bg-surface: #0e172a;
-  --admin-bg-elevated: #15223c;
-  --admin-bg-hover: #1e3052;
-  --admin-border-subtle: rgba(255, 255, 255, 0.08);
-  --admin-border-strong: rgba(255, 255, 255, 0.16);
-  --admin-border-accent: rgba(16, 185, 129, 0.35);
+  --admin-bg-base: #f4f7f4;
+  --admin-bg-surface: #ffffff;
+  --admin-bg-elevated: #e8f5e9;
+  --admin-bg-hover: #fffbeb;
+  --admin-border-subtle: #d1dfd3;
+  --admin-border-strong: #a5c4aa;
+  --admin-border-accent: #1b5e20;
 
-  --admin-text-primary: #f8fafc;
-  --admin-text-secondary: #94a3b8;
+  --admin-text-primary: #1e293b;
+  --admin-text-secondary: #334155;
   --admin-text-muted: #64748b;
-  --admin-text-dim: #475569;
+  --admin-text-dim: #94a3b8;
 
-  --admin-emerald: #10b981;
-  --admin-emerald-glow: rgba(16, 185, 129, 0.18);
-  --admin-cyan: #06b6d4;
-  --admin-cyan-glow: rgba(6, 182, 212, 0.18);
-  --admin-blue: #3b82f6;
-  --admin-purple: #8b5cf6;
+  --admin-gold: #fdb813;
+  --admin-gold-deep: #b45309;
+  --admin-emerald: #2e7d32;
+  --admin-emerald-glow: rgba(46, 125, 50, 0.14);
+  --admin-cyan: #0038a8;
+  --admin-cyan-glow: rgba(0, 56, 168, 0.14);
+  --admin-blue: #0038a8;
+  --admin-purple: #7c3aed;
   --admin-amber: #f59e0b;
-  --admin-amber-glow: rgba(245, 158, 11, 0.18);
-  --admin-rose: #f43f5e;
-  --admin-rose-glow: rgba(244, 63, 94, 0.18);
+  --admin-amber-glow: rgba(245, 158, 11, 0.14);
+  --admin-rose: #dc2626;
+  --admin-rose-glow: rgba(220, 38, 38, 0.14);
 
   --admin-font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
-  --admin-shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.3);
-  --admin-shadow-md: 0 8px 24px -4px rgba(0, 0, 0, 0.45);
-  --admin-shadow-lg: 0 16px 36px -8px rgba(0, 0, 0, 0.6);
+  --admin-shadow-sm: 0 2px 8px rgba(27, 94, 32, 0.06);
+  --admin-shadow-md: 0 8px 24px -4px rgba(27, 94, 32, 0.09);
+  --admin-shadow-lg: 0 16px 36px -8px rgba(27, 94, 32, 0.13);
 }
 
 /* Base admin container reset */
@@ -65,7 +67,7 @@
   margin-bottom: 26px;
   padding: 24px 28px;
   border-radius: 16px;
-  background: linear-gradient(135deg, #0e172a 0%, #111e38 100%);
+  background: linear-gradient(135deg, #e8f5e9 0%, #ffffff 100%);
   border: 1px solid var(--admin-border-subtle);
   box-shadow: var(--admin-shadow-md);
   position: relative;
@@ -79,7 +81,7 @@
   right: 0;
   width: 320px;
   height: 100%;
-  background: radial-gradient(circle at top right, rgba(16, 185, 129, 0.12), transparent 70%);
+  background: radial-gradient(circle at top right, rgba(253, 184, 19, 0.22), transparent 70%);
   pointer-events: none;
 }
 
@@ -87,7 +89,7 @@
   font-size: 1.75rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: #0f172a;
   display: flex;
   align-items: center;
   gap: 12px;
@@ -96,14 +98,14 @@
 
 .admin-hero-badge {
   font-size: 0.72rem;
-  font-weight: 700;
+  font-weight: 800;
   text-transform: uppercase;
   letter-spacing: 0.08em;
   padding: 3px 9px;
   border-radius: 6px;
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.35);
-  color: #34d399;
+  background: #fef9c3;
+  border: 1px solid #eab308;
+  color: #854d0e;
 }
 
 .admin-hero-sub {
@@ -120,9 +122,9 @@
   gap: 6px;
   font-size: 0.8rem;
   font-weight: 600;
-  color: var(--admin-text-muted);
+  color: var(--admin-text-secondary);
   font-family: var(--admin-font-mono);
-  background: rgba(0, 0, 0, 0.25);
+  background: #ffffff;
   padding: 4px 10px;
   border-radius: 6px;
   border: 1px solid var(--admin-border-subtle);
@@ -135,22 +137,22 @@
   height: 8px;
   border-radius: 50%;
   background-color: var(--admin-emerald);
-  box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+  box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.55);
   animation: telemetryPulse 2s infinite;
 }
 
 @keyframes telemetryPulse {
   0% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.7);
+    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.55);
   }
   70% {
     transform: scale(1);
-    box-shadow: 0 0 0 6px rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 6px rgba(5, 150, 105, 0);
   }
   100% {
     transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(16, 185, 129, 0);
+    box-shadow: 0 0 0 0 rgba(5, 150, 105, 0);
   }
 }
 
@@ -171,13 +173,12 @@
   align-items: flex-start;
   justify-content: space-between;
   box-shadow: var(--admin-shadow-sm);
-  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
   position: relative;
   overflow: hidden;
 }
 
 .admin-kpi-card:hover {
-  transform: translateY(-2px);
   border-color: var(--admin-border-strong);
   box-shadow: var(--admin-shadow-md);
 }
@@ -195,7 +196,7 @@
   font-size: 2rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  color: #ffffff;
+  color: #0f172a;
   font-family: var(--admin-font-mono);
   line-height: 1.1;
 }
@@ -219,7 +220,7 @@
   flex-shrink: 0;
 }
 
-/* Surface Container Card (Optimized for weak PCs & Mobile) */
+/* Surface Container Card */
 .admin-card {
   background: var(--admin-bg-surface);
   border: 1px solid var(--admin-border-subtle);
@@ -232,7 +233,6 @@
   overflow: hidden;
 }
 
-/* Strictly eliminate any shining glare or diagonal light sweeps on hover */
 .admin-card::before,
 .admin-card::after,
 .admin-kpi-card::before,
@@ -258,7 +258,6 @@
   transform: none !important;
 }
 
-/* Fast hover state without costly 3D transforms */
 .admin-card:hover,
 .admin-kpi-card:hover {
   border-color: var(--admin-border-strong);
@@ -277,7 +276,7 @@
 .admin-card-title {
   font-size: 1.1rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -290,13 +289,13 @@
   margin: 4px 0 0 0;
 }
 
-/* Interactive Tabs Switcher (for feature showcase & multi-views) */
+/* Interactive Tabs Switcher */
 .admin-tabs-nav {
   display: flex;
   gap: 8px;
   flex-wrap: wrap;
   padding: 6px;
-  background: rgba(7, 13, 25, 0.6);
+  background: #f4f7f4;
   border: 1px solid var(--admin-border-subtle);
   border-radius: 12px;
   margin-bottom: 24px;
@@ -318,15 +317,16 @@
 }
 
 .admin-tab-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.04);
+  color: #1b5e20;
+  background: #ffffff;
 }
 
 .admin-tab-btn.active {
-  background: var(--admin-bg-elevated);
-  border-color: var(--admin-border-accent);
+  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
+  border-color: #fdb813;
   color: #ffffff;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  font-weight: 800;
+  box-shadow: 0 3px 10px rgba(27, 94, 32, 0.22);
 }
 
 /* High-Density Telemetry Table */
@@ -349,8 +349,8 @@
 .admin-table thead th {
   position: sticky;
   top: 0;
-  background: #0b1426;
-  color: var(--admin-text-muted);
+  background: #fefce8;
+  color: #475569;
   font-size: 0.74rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -363,7 +363,7 @@
 
 .admin-table tbody td {
   padding: 14px 18px;
-  border-bottom: 1px solid var(--admin-border-subtle);
+  border-bottom: 1px solid #fef3c7;
   vertical-align: middle;
   color: var(--admin-text-secondary);
 }
@@ -373,7 +373,7 @@
 }
 
 .admin-table tbody tr:hover {
-  background-color: var(--admin-bg-hover);
+  background-color: #fffbeb;
 }
 
 /* Severity Grade Clinical Badges */
@@ -392,39 +392,39 @@
 }
 
 .admin-badge-grade-a {
-  background: rgba(16, 185, 129, 0.15);
-  border: 1px solid rgba(16, 185, 129, 0.4);
-  color: #34d399;
+  background: #ecfdf5;
+  border: 1px solid #6ee7b7;
+  color: #047857;
 }
 
 .admin-badge-grade-b {
-  background: rgba(59, 130, 246, 0.15);
-  border: 1px solid rgba(59, 130, 246, 0.4);
-  color: #60a5fa;
+  background: #eff6ff;
+  border: 1px solid #93c5fd;
+  color: #1d4ed8;
 }
 
 .admin-badge-grade-c {
-  background: rgba(245, 158, 11, 0.15);
-  border: 1px solid rgba(245, 158, 11, 0.4);
-  color: #fbbf24;
+  background: #fefce8;
+  border: 1px solid #fcd34d;
+  color: #b45309;
 }
 
 .admin-badge-grade-d {
-  background: rgba(249, 115, 22, 0.15);
-  border: 1px solid rgba(249, 115, 22, 0.4);
-  color: #fb923c;
+  background: #fff7ed;
+  border: 1px solid #fdba74;
+  color: #c2410c;
 }
 
 .admin-badge-grade-e {
-  background: rgba(244, 63, 94, 0.18);
-  border: 1px solid rgba(244, 63, 94, 0.45);
-  color: #fb7185;
+  background: #fef2f2;
+  border: 1px solid #fca5a5;
+  color: #b91c1c;
 }
 
 .admin-badge-grade-na {
-  background: rgba(100, 116, 139, 0.15);
-  border: 1px solid rgba(100, 116, 139, 0.3);
-  color: #94a3b8;
+  background: #f1f5f9;
+  border: 1px solid #cbd5e1;
+  color: #475569;
 }
 
 /* Monospace Pill / Pen ID */
@@ -436,38 +436,38 @@
   font-size: 0.78rem;
   padding: 3px 8px;
   border-radius: 5px;
-  background: rgba(255, 255, 255, 0.06);
+  background: #fefce8;
   border: 1px solid var(--admin-border-subtle);
-  color: #cbd5e1;
+  color: #334155;
 }
 
 /* Action Buttons */
 .admin-btn-primary {
-  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  background: linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%);
   color: #ffffff;
-  border: none;
+  border: 1.5px solid #fdb813;
   border-radius: 8px;
   padding: 9px 16px;
   font-size: 0.88rem;
-  font-weight: 700;
+  font-weight: 800;
   cursor: pointer;
   display: inline-flex;
   align-items: center;
   gap: 8px;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 4px 12px rgba(27, 94, 32, 0.22);
 }
 
 .admin-btn-primary:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.35);
-  filter: brightness(1.06);
+  background: linear-gradient(135deg, #14532d 0%, #1b5e20 100%);
+  box-shadow: 0 6px 16px rgba(27, 94, 32, 0.3);
 }
 
 .admin-btn-secondary {
-  background: var(--admin-bg-elevated);
-  border: 1px solid var(--admin-border-subtle);
-  color: var(--admin-text-secondary);
+  background: #ffffff;
+  border: 1px solid var(--admin-border-strong);
+  color: var(--admin-text-primary);
   border-radius: 8px;
   padding: 9px 15px;
   font-size: 0.88rem;
@@ -480,9 +480,9 @@
 }
 
 .admin-btn-secondary:hover {
-  color: #ffffff;
-  border-color: var(--admin-border-strong);
-  background: var(--admin-bg-hover);
+  color: #0f172a;
+  border-color: #ca8a04;
+  background: #fefce8;
 }
 
 /* Responsive utilities */
@@ -501,11 +501,11 @@
   }
 }
 
-/* Danger Button (for deletion, suspension) */
+/* Danger Button */
 .admin-btn-danger {
-  background: linear-gradient(135deg, #e11d48 0%, #be123c 100%);
+  background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%);
   color: #ffffff;
-  border: 1px solid rgba(244, 63, 94, 0.4);
+  border: 1px solid #b91c1c;
   border-radius: 8px;
   padding: 8px 14px;
   font-size: 0.84rem;
@@ -515,13 +515,13 @@
   align-items: center;
   gap: 6px;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(225, 29, 72, 0.25);
+  box-shadow: 0 4px 12px rgba(220, 38, 38, 0.22);
 }
 
 .admin-btn-danger:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(225, 29, 72, 0.4);
-  filter: brightness(1.1);
+  box-shadow: 0 6px 16px rgba(220, 38, 38, 0.35);
+  filter: brightness(1.06);
 }
 
 .admin-btn-danger:disabled {
@@ -530,11 +530,11 @@
   transform: none;
 }
 
-/* Success Button (for undisable / enable login) */
+/* Success Button */
 .admin-btn-success {
   background: linear-gradient(135deg, #10b981 0%, #059669 100%);
   color: #ffffff;
-  border: 1px solid rgba(16, 185, 129, 0.4);
+  border: 1px solid #047857;
   border-radius: 8px;
   padding: 8px 14px;
   font-size: 0.84rem;
@@ -544,20 +544,20 @@
   align-items: center;
   gap: 6px;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
+  box-shadow: 0 4px 12px rgba(5, 150, 105, 0.22);
 }
 
 .admin-btn-success:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.4);
-  filter: brightness(1.1);
+  box-shadow: 0 6px 16px rgba(5, 150, 105, 0.35);
+  filter: brightness(1.06);
 }
 
 /* Warning Button */
 .admin-btn-warning {
-  background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
   color: #ffffff;
-  border: 1px solid rgba(245, 158, 11, 0.4);
+  border: 1px solid #b45309;
   border-radius: 8px;
   padding: 8px 14px;
   font-size: 0.84rem;
@@ -567,18 +567,18 @@
   align-items: center;
   gap: 6px;
   transition: all 0.2s ease;
-  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.25);
+  box-shadow: 0 4px 12px rgba(217, 119, 6, 0.22);
 }
 
 .admin-btn-warning:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 16px rgba(217, 119, 6, 0.4);
-  filter: brightness(1.1);
+  box-shadow: 0 6px 16px rgba(217, 119, 6, 0.35);
+  filter: brightness(1.06);
 }
 
 /* Small icon button */
 .admin-icon-btn {
-  background: rgba(255, 255, 255, 0.05);
+  background: #ffffff;
   border: 1px solid var(--admin-border-subtle);
   border-radius: 8px;
   padding: 7px;
@@ -591,23 +591,23 @@
 }
 
 .admin-icon-btn:hover {
-  color: #ffffff;
-  background: rgba(255, 255, 255, 0.1);
+  color: #0f172a;
+  background: #fefce8;
   border-color: var(--admin-border-strong);
 }
 
 .admin-icon-btn.danger:hover {
-  color: #fb7185;
-  background: rgba(244, 63, 94, 0.15);
-  border-color: rgba(244, 63, 94, 0.4);
+  color: #dc2626;
+  background: #fef2f2;
+  border-color: #fca5a5;
 }
 
 /* Modal Overlay & Card */
 .admin-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(3, 7, 18, 0.75);
-  backdrop-filter: blur(8px);
+  background: rgba(15, 23, 42, 0.45);
+  backdrop-filter: blur(6px);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -617,12 +617,12 @@
 }
 
 .admin-modal-container {
-  background: #0e172a;
+  background: #ffffff;
   border: 1px solid var(--admin-border-strong);
   border-radius: 16px;
   width: 100%;
   max-width: 520px;
-  box-shadow: 0 24px 48px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(255, 255, 255, 0.05);
+  box-shadow: 0 24px 48px -12px rgba(15, 23, 42, 0.24);
   overflow: hidden;
   animation: adminModalScale 0.25s cubic-bezier(0.16, 1, 0.3, 1);
 }
@@ -635,6 +635,7 @@
 .admin-modal-header {
   padding: 20px 24px;
   border-bottom: 1px solid var(--admin-border-subtle);
+  background: #fefce8;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -643,7 +644,7 @@
 .admin-modal-title {
   font-size: 1.15rem;
   font-weight: 700;
-  color: #ffffff;
+  color: #0f172a;
   display: flex;
   align-items: center;
   gap: 10px;
@@ -652,14 +653,14 @@
 
 .admin-modal-body {
   padding: 24px;
+  color: #334155;
 }
 
 .admin-modal-footer {
   padding: 16px 24px;
-  background: rgba(7, 13, 25, 0.5);
+  background: #fffdf5;
   border-top: 1px solid var(--admin-border-subtle);
   display: flex;
   justify-content: flex-end;
   gap: 12px;
 }
-

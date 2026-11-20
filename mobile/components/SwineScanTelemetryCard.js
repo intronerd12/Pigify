@@ -160,7 +160,7 @@ export default function SwineScanTelemetryCard({ scanResult = null }) {
   const pigTempF = ((pigTempC * 9) / 5 + 32).toFixed(1);
   const isHighFever = pigTempC >= 40.5;
   const isMildFever = pigTempC >= 39.6 && pigTempC < 40.5;
-  const tempColor = isHighFever ? '#F43F5E' : isMildFever ? '#F59E0B' : '#10B981';
+  const tempColor = isHighFever ? '#DC2626' : isMildFever ? '#D97706' : '#059669';
 
   const earlyRiskScore = useMemo(() => {
     const behSum = MOBILE_ABNORMAL_BEHAVIORS.reduce(
@@ -203,7 +203,7 @@ export default function SwineScanTelemetryCard({ scanResult = null }) {
     <View style={styles.card}>
       {/* Kicker & Title */}
       <View style={styles.kickerRow}>
-        <Ionicons name="locate" size={13} color="#38BDF8" />
+        <Ionicons name="locate" size={13} color="#0284C7" />
         <Text style={styles.kickerText}>
           BODY PART, IR TEMP (MLX90614), BEHAVIOR & 2-CAMERA SUITE
         </Text>
@@ -217,13 +217,13 @@ export default function SwineScanTelemetryCard({ scanResult = null }) {
       <View style={styles.summaryGrid}>
         <View style={styles.summaryItem}>
           <Text style={styles.summaryLabel}>SCAN DATE & TIME</Text>
-          <Text style={[styles.summaryVal, { color: '#38BDF8', fontSize: 11 }]}>
+          <Text style={[styles.summaryVal, { color: '#0284C7', fontSize: 11 }]}>
             {formattedDateTime}
           </Text>
         </View>
         <View style={styles.summaryItem}>
           <Text style={styles.summaryLabel}>DETECTED BODY PART</Text>
-          <Text style={[styles.summaryVal, { color: '#F8FAFC', fontSize: 11.5 }]} numberOfLines={1}>
+          <Text style={[styles.summaryVal, { color: colors.textMain, fontSize: 11.5 }]} numberOfLines={1}>
             {currentZone.name}
           </Text>
         </View>
@@ -238,7 +238,7 @@ export default function SwineScanTelemetryCard({ scanResult = null }) {
           <Text
             style={[
               styles.summaryVal,
-              { color: earlyRiskScore >= 60 ? '#F43F5E' : '#10B981' },
+              { color: earlyRiskScore >= 60 ? '#DC2626' : '#059669' },
             ]}
           >
             {mealsToday}/6 Meals • {earlyRiskScore}%
@@ -313,7 +313,7 @@ export default function SwineScanTelemetryCard({ scanResult = null }) {
               <Text style={[styles.infoBoxTitle, { color: tempColor }]}>
                 Pig Temp Hardware: Melexis MLX90614 IR Sensor
               </Text>
-              <Text style={{ color: '#FFFFFF', fontWeight: '800', fontSize: 13 }}>
+              <Text style={{ color: colors.textMain, fontWeight: '800', fontSize: 13 }}>
                 {pigTempC.toFixed(1)}°C
               </Text>
             </View>
@@ -323,16 +323,16 @@ export default function SwineScanTelemetryCard({ scanResult = null }) {
 
             <View style={{ flexDirection: 'row', gap: 6, marginTop: 8 }}>
               {[
-                { label: 'Normal (38.9°C)', val: 38.9, col: '#10B981' },
-                { label: 'Mild (40.1°C)', val: 40.1, col: '#F59E0B' },
-                { label: 'ASF Fever (41.3°C)', val: 41.3, col: '#F43F5E' },
+                { label: 'Normal (38.9°C)', val: 38.9, col: '#059669' },
+                { label: 'Mild (40.1°C)', val: 40.1, col: '#D97706' },
+                { label: 'ASF Fever (41.3°C)', val: 41.3, col: '#DC2626' },
               ].map((preset) => (
                 <TouchableOpacity
                   key={preset.label}
                   onPress={() => setPigTempC(preset.val)}
                   style={{
                     flex: 1,
-                    backgroundColor: `${preset.col}22`,
+                    backgroundColor: `${preset.col}18`,
                     borderColor: preset.col,
                     borderWidth: 1,
                     borderRadius: 8,
@@ -340,7 +340,7 @@ export default function SwineScanTelemetryCard({ scanResult = null }) {
                     alignItems: 'center',
                   }}
                 >
-                  <Text style={{ color: '#FFFFFF', fontSize: 10.5, fontWeight: '800' }}>
+                  <Text style={{ color: preset.col, fontSize: 10.5, fontWeight: '800' }}>
                     {preset.label}
                   </Text>
                 </TouchableOpacity>
@@ -364,12 +364,12 @@ export default function SwineScanTelemetryCard({ scanResult = null }) {
                 style={[
                   styles.mealBtn,
                   mealsToday === cnt && {
-                    backgroundColor: cnt <= 2 ? 'rgba(244,63,94,0.25)' : 'rgba(16,185,129,0.25)',
-                    borderColor: cnt <= 2 ? '#F43F5E' : '#10B981',
+                    backgroundColor: cnt <= 2 ? 'rgba(220,38,38,0.14)' : 'rgba(5,150,105,0.14)',
+                    borderColor: cnt <= 2 ? '#DC2626' : '#059669',
                   },
                 ]}
               >
-                <Text style={{ color: '#FFFFFF', fontSize: 11, fontWeight: '800' }}>{cnt}/6 Meals</Text>
+                <Text style={{ color: colors.textMain, fontSize: 11, fontWeight: '800' }}>{cnt}/6 Meals</Text>
               </TouchableOpacity>
             ))}
           </View>
@@ -388,13 +388,13 @@ export default function SwineScanTelemetryCard({ scanResult = null }) {
                 <Ionicons
                   name={checked ? 'checkbox' : 'square-outline'}
                   size={17}
-                  color={checked ? '#F43F5E' : '#64748B'}
+                  color={checked ? '#DC2626' : '#64748B'}
                 />
                 <View style={{ flex: 1, marginLeft: 8 }}>
-                  <Text style={{ color: '#F8FAFC', fontSize: 12, fontWeight: '700' }}>
+                  <Text style={{ color: colors.textMain, fontSize: 12, fontWeight: '700' }}>
                     {beh.label}
                   </Text>
-                  <Text style={{ color: '#38BDF8', fontSize: 10, fontWeight: '700' }}>
+                  <Text style={{ color: colors.cyan, fontSize: 10, fontWeight: '700' }}>
                     {beh.leadTime}
                   </Text>
                 </View>
@@ -460,7 +460,7 @@ const createStyles = (colors, isDark) =>
       backgroundColor: colors.bgCard,
       borderRadius: 20,
       borderWidth: 1,
-      borderColor: isDark ? 'rgba(56, 189, 248, 0.3)' : 'rgba(8, 145, 178, 0.25)',
+      borderColor: colors.borderCard,
       padding: 16,
       marginTop: 14,
     },
@@ -522,8 +522,8 @@ const createStyles = (colors, isDark) =>
       alignItems: 'center',
     },
     tabBtnActive: {
-      backgroundColor: isDark ? 'rgba(244, 63, 94, 0.2)' : 'rgba(225, 29, 72, 0.12)',
-      borderColor: colors.primary,
+      backgroundColor: '#FEF9C3',
+      borderColor: '#CA8A04',
     },
     tabBtnText: {
       fontSize: 10.5,
@@ -531,7 +531,7 @@ const createStyles = (colors, isDark) =>
       color: colors.textMuted,
     },
     tabBtnTextActive: {
-      color: colors.primaryHover,
+      color: '#854D0E',
       fontWeight: '800',
     },
     sectionSubLabel: {
@@ -555,8 +555,8 @@ const createStyles = (colors, isDark) =>
       borderColor: colors.borderCard,
     },
     zoneChipActive: {
-      backgroundColor: isDark ? 'rgba(6, 182, 212, 0.22)' : 'rgba(8, 145, 178, 0.15)',
-      borderColor: colors.cyan,
+      backgroundColor: '#FEF9C3',
+      borderColor: '#EAB308',
     },
     zoneChipText: {
       fontSize: 11,
@@ -564,7 +564,7 @@ const createStyles = (colors, isDark) =>
       color: colors.textMuted,
     },
     zoneChipTextActive: {
-      color: colors.textMain,
+      color: '#0F172A',
       fontWeight: '800',
     },
     infoBox: {
@@ -611,12 +611,12 @@ const createStyles = (colors, isDark) =>
       marginBottom: 6,
     },
     behRowActive: {
-      backgroundColor: isDark ? 'rgba(244, 63, 94, 0.14)' : 'rgba(225, 29, 72, 0.1)',
-      borderColor: colors.primaryHover,
+      backgroundColor: '#FEF2F2',
+      borderColor: '#DC2626',
     },
     alertTriggerBtn: {
       marginTop: 12,
-      backgroundColor: colors.primary,
+      backgroundColor: '#DC2626',
       borderRadius: 12,
       paddingVertical: 11,
       flexDirection: 'row',

@@ -311,23 +311,23 @@ function SwineScanTelemetrySuite({
     if (effectiveTemp >= 40.5) {
       return {
         label: 'CRITICAL HIGH FEVER (PYREXIA)',
-        color: '#f43f5e',
-        bg: 'rgba(244, 63, 94, 0.16)',
+        color: '#dc2626',
+        bg: '#fef2f2',
         note: 'Exceeds 40.5°C ASF / Acute Erysipelas threshold! Immediate isolation & PVO check required.',
       }
     }
     if (effectiveTemp >= 39.6) {
       return {
         label: 'LOW-GRADE FEVER (EARLY WARNING)',
-        color: '#f59e0b',
-        bg: 'rgba(245, 158, 11, 0.16)',
+        color: '#b45309',
+        bg: '#fef9c3',
         note: 'Elevated above normal 38.5°C–39.5°C swine range. Monitor appetite and re-scan in 2 hours.',
       }
     }
     return {
       label: 'NORMAL SWINE BODY TEMP',
-      color: '#10b981',
-      bg: 'rgba(16, 185, 129, 0.15)',
+      color: '#059669',
+      bg: '#ecfdf5',
       note: 'Within healthy physiological range (38.5°C – 39.5°C). No thermal pyrexia detected.',
     }
   }, [effectiveTemp])
@@ -387,13 +387,13 @@ function SwineScanTelemetrySuite({
             gap: '8px',
             padding: '11px 16px',
             borderRadius: '12px',
-            background: 'linear-gradient(135deg, #f43f5e 0%, #be123c 100%)',
-            color: '#ffffff',
-            border: 'none',
+            background: 'linear-gradient(135deg, #fde047 0%, #facc15 100%)',
+            color: '#0f172a',
+            border: '1px solid #ca8a04',
             fontWeight: 800,
             fontSize: '0.82rem',
             cursor: 'pointer',
-            boxShadow: '0 8px 22px rgba(244, 63, 94, 0.35)',
+            boxShadow: '0 6px 18px rgba(234, 179, 8, 0.3)',
           }}
         >
           <BellRing size={15} />
@@ -405,10 +405,10 @@ function SwineScanTelemetrySuite({
       <div className="sst-live-strip">
         <div className="sst-metric-pill">
           <div className="sst-metric-label">
-            <Clock size={12} color="#38bdf8" />
+            <Clock size={12} color="#0284c7" />
             <span>EXACT SCAN DATE &amp; TIME</span>
           </div>
-          <div className="sst-metric-val" style={{ fontSize: '0.86rem', color: '#38bdf8' }}>
+          <div className="sst-metric-val" style={{ fontSize: '0.86rem', color: '#0369a1' }}>
             {formattedScanDateTime}
           </div>
           <div className="sst-metric-note">
@@ -418,16 +418,16 @@ function SwineScanTelemetrySuite({
 
         <div className="sst-metric-pill">
           <div className="sst-metric-label">
-            <Crosshair size={12} color="#06b6d4" />
+            <Crosshair size={12} color="#0284c7" />
             <span>DETECTED PIG BODY PART</span>
           </div>
-          <div className="sst-metric-val" style={{ fontSize: '0.9rem', color: '#ffffff' }}>
+          <div className="sst-metric-val" style={{ fontSize: '0.9rem', color: '#0f172a' }}>
             {currentZone.name}
           </div>
           <div className="sst-metric-note">{currentZone.bboxCoords}</div>
         </div>
 
-        <div className="sst-metric-pill" style={{ borderColor: `${tempStatus.color}55` }}>
+        <div className="sst-metric-pill" style={{ borderColor: `${tempStatus.color}88`, background: tempStatus.bg }}>
           <div className="sst-metric-label">
             <Thermometer size={12} color={tempStatus.color} />
             <span>MLX90614 IR PIG BODY TEMP</span>
@@ -440,12 +440,12 @@ function SwineScanTelemetrySuite({
 
         <div className="sst-metric-pill">
           <div className="sst-metric-label">
-            <Utensils size={12} color={earlyWarningScore >= 60 ? '#f43f5e' : '#10b981'} />
+            <Utensils size={12} color={earlyWarningScore >= 60 ? '#dc2626' : '#059669'} />
             <span>APPETITE &amp; EARLY WARNING</span>
           </div>
           <div
             className="sst-metric-val"
-            style={{ color: earlyWarningScore >= 60 ? '#f43f5e' : '#10b981' }}
+            style={{ color: earlyWarningScore >= 60 ? '#dc2626' : '#059669' }}
           >
             {localMealsToday}/6 Trough Meals &bull; {earlyWarningScore}% Risk
           </div>
@@ -562,7 +562,7 @@ function SwineScanTelemetrySuite({
         <div className="sst-body-grid">
           {/* Left: Interactive 5 Body Part Selector */}
           <div>
-            <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#38bdf8', textTransform: 'uppercase', marginBottom: '10px', letterSpacing: '0.05em' }}>
+            <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0369a1', textTransform: 'uppercase', marginBottom: '10px', letterSpacing: '0.05em' }}>
               Select / Inspect Specific Pig Body Part Detected:
             </div>
             <div className="sst-zone-list">
@@ -576,7 +576,7 @@ function SwineScanTelemetrySuite({
                     className={`sst-zone-card ${isSelected ? 'selected' : ''}`}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                      <div style={{ fontFamily: 'Sora', fontSize: '0.9rem', fontWeight: 800, color: isSelected ? '#38bdf8' : '#ffffff' }}>
+                      <div style={{ fontFamily: 'Sora', fontSize: '0.9rem', fontWeight: 800, color: isSelected ? '#854d0e' : '#0f172a' }}>
                         {zone.name}
                       </div>
                       <span
@@ -585,15 +585,16 @@ function SwineScanTelemetrySuite({
                           fontSize: '0.68rem',
                           padding: '2px 7px',
                           borderRadius: '6px',
-                          background: isSelected ? 'rgba(6, 182, 212, 0.25)' : 'rgba(255, 255, 255, 0.06)',
-                          color: isSelected ? '#ffffff' : '#94a3b8',
+                          background: isSelected ? '#facc15' : '#fefce8',
+                          color: isSelected ? '#0f172a' : '#854d0e',
+                          border: `1px solid ${isSelected ? '#eab308' : '#fde68a'}`,
                           fontWeight: 700,
                         }}
                       >
                         {zone.bboxCoords}
                       </span>
                     </div>
-                    <div style={{ fontSize: '0.75rem', color: '#94a3b8', marginTop: '4px' }}>
+                    <div style={{ fontSize: '0.75rem', color: '#475569', marginTop: '4px' }}>
                       {zone.scientificRegion} &bull; <strong>{zone.cameraAssigned}</strong>
                     </div>
                   </button>
@@ -605,14 +606,15 @@ function SwineScanTelemetrySuite({
           {/* Right: Selected Body Part Clinical & Timestamp Breakdown */}
           <div
             style={{
-              background: 'rgba(10, 15, 28, 0.8)',
-              border: '1px solid rgba(6, 182, 212, 0.3)',
+              background: '#ffffff',
+              border: '1px solid #fde68a',
               borderRadius: '18px',
               padding: '20px',
               display: 'flex',
               flexDirection: 'column',
               justifyContent: 'space-between',
               gap: '14px',
+              boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
             }}
           >
             <div>
@@ -622,39 +624,40 @@ function SwineScanTelemetrySuite({
                     fontFamily: 'JetBrains Mono',
                     fontSize: '0.72rem',
                     fontWeight: 800,
-                    color: '#06b6d4',
-                    background: 'rgba(6, 182, 212, 0.14)',
+                    color: '#0369a1',
+                    background: '#eff6ff',
+                    border: '1px solid #bfdbfe',
                     padding: '4px 10px',
                     borderRadius: '6px',
                   }}
                 >
                   ANATOMICAL LOCALIZATION REPORT
                 </span>
-                <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.75rem', color: '#10b981', fontWeight: 700 }}>
+                <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.75rem', color: '#059669', fontWeight: 700 }}>
                   {formattedScanDateTime}
                 </span>
               </div>
 
-              <h4 style={{ fontFamily: 'Sora', fontSize: '1.18rem', fontWeight: 800, color: '#ffffff', margin: '0 0 4px 0' }}>
+              <h4 style={{ fontFamily: 'Sora', fontSize: '1.18rem', fontWeight: 800, color: '#0f172a', margin: '0 0 4px 0' }}>
                 {currentZone.name}
               </h4>
-              <div style={{ fontSize: '0.8rem', color: '#94a3b8', marginBottom: '14px' }}>
+              <div style={{ fontSize: '0.8rem', color: '#475569', marginBottom: '14px' }}>
                 Anatomical Region: <strong>{currentZone.scientificRegion}</strong> &bull; Bounding Box: <code>{currentZone.bboxCoords}</code>
               </div>
 
               {/* Visual SVG Swine Body-Part Schematic */}
               <div
                 style={{
-                  background: 'rgba(255, 255, 255, 0.03)',
-                  border: '1px solid rgba(255, 255, 255, 0.08)',
+                  background: '#fffdf5',
+                  border: '1px solid #fde68a',
                   borderRadius: '14px',
                   padding: '14px',
                   marginBottom: '14px',
                 }}
               >
-                <div style={{ fontSize: '0.72rem', fontFamily: 'JetBrains Mono', color: '#94a3b8', marginBottom: '8px', display: 'flex', justifyContent: 'space-between' }}>
+                <div style={{ fontSize: '0.72rem', fontFamily: 'JetBrains Mono', color: '#475569', marginBottom: '8px', display: 'flex', justifyContent: 'space-between' }}>
                   <span>EXTERNAL BODY LESION MAPPING (YOLOv8 ROI)</span>
-                  <span style={{ color: '#f43f5e', fontWeight: 800 }}>● ACTIVE ZONE LOCKED</span>
+                  <span style={{ color: '#dc2626', fontWeight: 800 }}>● ACTIVE ZONE LOCKED</span>
                 </div>
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px' }}>
                   {SWINE_ANATOMICAL_ZONES.map((z, idx) => {
@@ -668,14 +671,14 @@ function SwineScanTelemetrySuite({
                           padding: '8px 10px',
                           borderRadius: '10px',
                           cursor: 'pointer',
-                          background: active ? 'rgba(244, 63, 94, 0.2)' : 'rgba(255, 255, 255, 0.03)',
-                          border: `1.5px solid ${active ? '#f43f5e' : 'rgba(255, 255, 255, 0.08)'}`,
+                          background: active ? '#fef9c3' : '#ffffff',
+                          border: `1.5px solid ${active ? '#ca8a04' : '#fde68a'}`,
                         }}
                       >
-                        <div style={{ fontSize: '0.68rem', fontFamily: 'JetBrains Mono', color: active ? '#fb7185' : '#64748b', fontWeight: 800 }}>
+                        <div style={{ fontSize: '0.68rem', fontFamily: 'JetBrains Mono', color: active ? '#854d0e' : '#64748b', fontWeight: 800 }}>
                           ZONE 0{idx + 1} {active ? '• DETECTED' : ''}
                         </div>
-                        <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#ffffff', marginTop: '2px' }}>
+                        <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0f172a', marginTop: '2px' }}>
                           {z.name.split('&')[0]}
                         </div>
                       </div>
@@ -684,10 +687,10 @@ function SwineScanTelemetrySuite({
                 </div>
               </div>
 
-              <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#ffffff', marginBottom: '6px' }}>
+              <div style={{ fontSize: '0.8rem', fontWeight: 800, color: '#0f172a', marginBottom: '6px' }}>
                 External Abnormalities &amp; Diseases Detected on This Body Part:
               </div>
-              <ul style={{ margin: '0 0 12px 0', paddingLeft: '18px', fontSize: '0.8rem', color: '#cbd5e1', lineHeight: 1.55 }}>
+              <ul style={{ margin: '0 0 12px 0', paddingLeft: '18px', fontSize: '0.8rem', color: '#334155', lineHeight: 1.55 }}>
                 {currentZone.primaryDiseases.map((d, i) => (
                   <li key={i}>{d}</li>
                 ))}
@@ -695,12 +698,12 @@ function SwineScanTelemetrySuite({
 
               <div
                 style={{
-                  background: 'rgba(16, 185, 129, 0.08)',
-                  border: '1px solid rgba(16, 185, 129, 0.28)',
+                  background: '#ecfdf5',
+                  border: '1px solid #a7f3d0',
                   borderRadius: '10px',
                   padding: '10px 12px',
                   fontSize: '0.78rem',
-                  color: '#d1fae5',
+                  color: '#065f46',
                   lineHeight: 1.45,
                 }}
               >
@@ -708,7 +711,7 @@ function SwineScanTelemetrySuite({
               </div>
             </div>
 
-            <div style={{ fontSize: '0.74rem', color: '#94a3b8', borderTop: '1px solid rgba(255,255,255,0.08)', paddingTop: '10px' }}>
+            <div style={{ fontSize: '0.74rem', color: '#475569', borderTop: '1px solid #fde68a', paddingTop: '10px' }}>
               <strong>Thermal Note:</strong> {currentZone.thermalNote}
             </div>
           </div>
@@ -723,10 +726,11 @@ function SwineScanTelemetrySuite({
           {/* Left: Pig Temperature Hardware Specification & Simulator */}
           <div
             style={{
-              background: 'rgba(10, 15, 28, 0.82)',
-              border: '1px solid rgba(244, 63, 94, 0.3)',
+              background: '#ffffff',
+              border: '1px solid #fde68a',
               borderRadius: '18px',
               padding: '20px',
+              boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '10px' }}>
@@ -735,8 +739,9 @@ function SwineScanTelemetrySuite({
                   fontFamily: 'JetBrains Mono',
                   fontSize: '0.7rem',
                   fontWeight: 800,
-                  color: '#fb7185',
-                  background: 'rgba(244, 63, 94, 0.15)',
+                  color: '#854d0e',
+                  background: '#fef9c3',
+                  border: '1px solid #fde68a',
                   padding: '4px 10px',
                   borderRadius: '6px',
                 }}
@@ -746,31 +751,31 @@ function SwineScanTelemetrySuite({
               <Thermometer size={18} color={tempStatus.color} />
             </div>
 
-            <h4 style={{ fontFamily: 'Sora', fontSize: '1.1rem', fontWeight: 800, color: '#ffffff', margin: '0 0 6px 0' }}>
+            <h4 style={{ fontFamily: 'Sora', fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', margin: '0 0 6px 0' }}>
               Melexis MLX90614ESF-DCI Non-Contact Infrared (IR) Thermal Sensor
             </h4>
-            <p style={{ fontSize: '0.8rem', color: '#94a3b8', margin: '0 0 14px 0', lineHeight: 1.5 }}>
+            <p style={{ fontSize: '0.8rem', color: '#475569', margin: '0 0 14px 0', lineHeight: 1.5 }}>
               Connected directly to the <strong>Raspberry Pi 5 I2C Bus (GPIO2 SDA / GPIO3 SCL)</strong> beside Camera #2 at the feeder trough.
               Measures core-equivalent temperature at the <strong>Pig&apos;s Ear Base (Tympanic Window) &amp; Periorbital Zone</strong> without stressing or restraining the pig.
             </p>
 
             {/* Hardware Spec Micro Table */}
             <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px', marginBottom: '16px', fontSize: '0.76rem' }}>
-              <div style={{ background: 'rgba(255,255,255,0.03)', padding: '8px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
+              <div style={{ background: '#fffdf5', padding: '8px 10px', borderRadius: '8px', border: '1px solid #fde68a' }}>
                 <div style={{ color: '#64748b', fontSize: '0.66rem', fontWeight: 700 }}>PRIMARY IR HARDWARE</div>
-                <div style={{ color: '#ffffff', fontWeight: 700, marginTop: '2px' }}>Melexis MLX90614ESF-DCI (Medical Grade ±0.2°C)</div>
+                <div style={{ color: '#0f172a', fontWeight: 700, marginTop: '2px' }}>Melexis MLX90614ESF-DCI (Medical Grade ±0.2°C)</div>
               </div>
-              <div style={{ background: 'rgba(255,255,255,0.03)', padding: '8px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
+              <div style={{ background: '#fffdf5', padding: '8px 10px', borderRadius: '8px', border: '1px solid #fde68a' }}>
                 <div style={{ color: '#64748b', fontSize: '0.66rem', fontWeight: 700 }}>CONFIRMATORY PROBE</div>
-                <div style={{ color: '#ffffff', fontWeight: 700, marginTop: '2px' }}>Waterproof DS18B20 Veterinary Rectal Probe</div>
+                <div style={{ color: '#0f172a', fontWeight: 700, marginTop: '2px' }}>Waterproof DS18B20 Veterinary Rectal Probe</div>
               </div>
-              <div style={{ background: 'rgba(255,255,255,0.03)', padding: '8px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
+              <div style={{ background: '#fffdf5', padding: '8px 10px', borderRadius: '8px', border: '1px solid #fde68a' }}>
                 <div style={{ color: '#64748b', fontSize: '0.66rem', fontWeight: 700 }}>SENSING DISTANCE &amp; FOV</div>
-                <div style={{ color: '#38bdf8', fontWeight: 700, marginTop: '2px' }}>15 – 40 cm at Feeder • 5° Narrow Optical FOV</div>
+                <div style={{ color: '#0369a1', fontWeight: 700, marginTop: '2px' }}>15 – 40 cm at Feeder • 5° Narrow Optical FOV</div>
               </div>
-              <div style={{ background: 'rgba(255,255,255,0.03)', padding: '8px 10px', borderRadius: '8px', border: '1px solid rgba(255,255,255,0.06)' }}>
+              <div style={{ background: '#fffdf5', padding: '8px 10px', borderRadius: '8px', border: '1px solid #fde68a' }}>
                 <div style={{ color: '#64748b', fontSize: '0.66rem', fontWeight: 700 }}>SWINE FEVER THRESHOLD</div>
-                <div style={{ color: '#f43f5e', fontWeight: 700, marginTop: '2px' }}>Normal: 38.5–39.5°C | Fever: ≥ 40.5°C</div>
+                <div style={{ color: '#dc2626', fontWeight: 700, marginTop: '2px' }}>Normal: 38.5–39.5°C | Fever: ≥ 40.5°C</div>
               </div>
             </div>
 
@@ -787,7 +792,7 @@ function SwineScanTelemetrySuite({
                 <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.74rem', fontWeight: 800, color: tempStatus.color }}>
                   {tempStatus.label}
                 </span>
-                <span style={{ fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 800, color: '#ffffff' }}>
+                <span style={{ fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
                   {effectiveTemp.toFixed(1)}°C / {tempFahrenheit}°F
                 </span>
               </div>
@@ -807,9 +812,9 @@ function SwineScanTelemetrySuite({
                   type="button"
                   onClick={() => handleTempUpdate(38.9)}
                   style={{
-                    background: 'rgba(16, 185, 129, 0.2)',
-                    border: '1px solid #10b981',
-                    color: '#ffffff',
+                    background: '#ecfdf5',
+                    border: '1px solid #059669',
+                    color: '#047857',
                     borderRadius: '6px',
                     padding: '4px 8px',
                     fontSize: '0.72rem',
@@ -823,9 +828,9 @@ function SwineScanTelemetrySuite({
                   type="button"
                   onClick={() => handleTempUpdate(40.1)}
                   style={{
-                    background: 'rgba(245, 158, 11, 0.2)',
-                    border: '1px solid #f59e0b',
-                    color: '#ffffff',
+                    background: '#fef9c3',
+                    border: '1px solid #eab308',
+                    color: '#854d0e',
                     borderRadius: '6px',
                     padding: '4px 8px',
                     fontSize: '0.72rem',
@@ -839,9 +844,9 @@ function SwineScanTelemetrySuite({
                   type="button"
                   onClick={() => handleTempUpdate(41.3)}
                   style={{
-                    background: 'rgba(244, 63, 94, 0.25)',
-                    border: '1px solid #f43f5e',
-                    color: '#ffffff',
+                    background: '#fef2f2',
+                    border: '1px solid #dc2626',
+                    color: '#b91c1c',
                     borderRadius: '6px',
                     padding: '4px 8px',
                     fontSize: '0.72rem',
@@ -853,17 +858,18 @@ function SwineScanTelemetrySuite({
                 </button>
               </div>
 
-              <div style={{ fontSize: '0.76rem', color: '#e2e8f0' }}>{tempStatus.note}</div>
+              <div style={{ fontSize: '0.76rem', color: '#334155' }}>{tempStatus.note}</div>
             </div>
           </div>
 
           {/* Right: Abnormal Behavior & Loss of Appetite Early Detection */}
           <div
             style={{
-              background: 'rgba(10, 15, 28, 0.82)',
-              border: '1px solid rgba(56, 189, 248, 0.3)',
+              background: '#ffffff',
+              border: '1px solid #fde68a',
               borderRadius: '18px',
               padding: '20px',
+              boxShadow: '0 4px 16px rgba(15, 23, 42, 0.04)',
             }}
           >
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '10px' }}>
@@ -872,23 +878,24 @@ function SwineScanTelemetrySuite({
                   fontFamily: 'JetBrains Mono',
                   fontSize: '0.7rem',
                   fontWeight: 800,
-                  color: '#38bdf8',
-                  background: 'rgba(56, 189, 248, 0.15)',
+                  color: '#0369a1',
+                  background: '#eff6ff',
+                  border: '1px solid #bfdbfe',
                   padding: '4px 10px',
                   borderRadius: '6px',
                 }}
               >
                 EARLY ABNORMAL BEHAVIOR &amp; APPETITE DETECTION
               </span>
-              <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.78rem', fontWeight: 800, color: earlyWarningScore >= 60 ? '#f43f5e' : '#10b981' }}>
+              <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.78rem', fontWeight: 800, color: earlyWarningScore >= 60 ? '#dc2626' : '#059669' }}>
                 EARLY RISK: {earlyWarningScore}%
               </span>
             </div>
 
-            <h4 style={{ fontFamily: 'Sora', fontSize: '1.08rem', fontWeight: 800, color: '#ffffff', margin: '0 0 6px 0' }}>
+            <h4 style={{ fontFamily: 'Sora', fontSize: '1.08rem', fontWeight: 800, color: '#0f172a', margin: '0 0 6px 0' }}>
               Feeder Trough Appetite &amp; Prodromal Behavior Monitor
             </h4>
-            <p style={{ fontSize: '0.79rem', color: '#94a3b8', margin: '0 0 12px 0', lineHeight: 1.45 }}>
+            <p style={{ fontSize: '0.79rem', color: '#475569', margin: '0 0 12px 0', lineHeight: 1.45 }}>
               Detects disease <strong>12–24 hours earlier than skin lesions</strong> by monitoring feeder trough visits (loss of appetite),
               fever huddling, recumbency, and scratching via Camera #1.
             </p>
@@ -896,8 +903,8 @@ function SwineScanTelemetrySuite({
             {/* Daily Feeder Trough Visits Selector */}
             <div
               style={{
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.08)',
+                background: '#fffdf5',
+                border: '1px solid #fde68a',
                 borderRadius: '10px',
                 padding: '10px 12px',
                 marginBottom: '12px',
@@ -909,10 +916,10 @@ function SwineScanTelemetrySuite({
               }}
             >
               <div>
-                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#ffffff' }}>
+                <div style={{ fontSize: '0.78rem', fontWeight: 800, color: '#0f172a' }}>
                   Feeder Trough Visits Today (Appetite Check):
                 </div>
-                <div style={{ fontSize: '0.72rem', color: localMealsToday <= 2 ? '#fb7185' : '#10b981' }}>
+                <div style={{ fontSize: '0.72rem', color: localMealsToday <= 2 ? '#dc2626' : '#059669', fontWeight: 600 }}>
                   {localMealsToday <= 2
                     ? `CRITICAL ANOREXIA: Only ${localMealsToday}/6 meals eaten (Loss of Appetite Detected)`
                     : `Normal Feeding Attendance: ${localMealsToday}/6 meals eaten`}
@@ -927,9 +934,9 @@ function SwineScanTelemetrySuite({
                     style={{
                       padding: '4px 8px',
                       borderRadius: '6px',
-                      border: `1px solid ${localMealsToday === mealCount ? '#38bdf8' : 'rgba(255,255,255,0.12)'}`,
-                      background: localMealsToday === mealCount ? 'rgba(56, 189, 248, 0.22)' : 'rgba(255,255,255,0.04)',
-                      color: '#ffffff',
+                      border: `1px solid ${localMealsToday === mealCount ? '#ca8a04' : '#fde68a'}`,
+                      background: localMealsToday === mealCount ? '#facc15' : '#ffffff',
+                      color: localMealsToday === mealCount ? '#0f172a' : '#334155',
                       fontSize: '0.72rem',
                       fontWeight: 700,
                       cursor: 'pointer',
@@ -953,7 +960,7 @@ function SwineScanTelemetrySuite({
                     style={{ padding: '10px 12px' }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px' }}>
-                      <div style={{ fontSize: '0.82rem', fontWeight: 800, color: isActive ? '#ffffff' : '#cbd5e1' }}>
+                      <div style={{ fontSize: '0.82rem', fontWeight: 800, color: isActive ? '#0f172a' : '#334155' }}>
                         {isActive ? '☑ ' : '☐ '}
                         {beh.label}
                       </div>
@@ -961,14 +968,14 @@ function SwineScanTelemetrySuite({
                         style={{
                           fontFamily: 'JetBrains Mono',
                           fontSize: '0.66rem',
-                          color: isActive ? '#fb7185' : '#38bdf8',
+                          color: isActive ? '#854d0e' : '#0284c7',
                           fontWeight: 700,
                         }}
                       >
                         {beh.earlyLeadTime}
                       </span>
                     </div>
-                    <div style={{ fontSize: '0.73rem', color: '#94a3b8', marginTop: '3px', lineHeight: 1.4 }}>
+                    <div style={{ fontSize: '0.73rem', color: '#475569', marginTop: '3px', lineHeight: 1.4 }}>
                       {beh.description}
                     </div>
                   </div>
@@ -993,11 +1000,12 @@ function SwineScanTelemetrySuite({
                   key={cam.unitId}
                   onClick={() => handleCameraClick(cam.unitId)}
                   style={{
-                    background: isSelected ? 'rgba(244, 63, 94, 0.1)' : 'rgba(10, 15, 28, 0.8)',
-                    border: `1.5px solid ${isSelected ? '#f43f5e' : 'rgba(255, 255, 255, 0.1)'}`,
+                    background: isSelected ? '#fefce8' : '#ffffff',
+                    border: `1.5px solid ${isSelected ? '#ca8a04' : '#fde68a'}`,
                     borderRadius: '18px',
                     padding: '18px 20px',
                     cursor: 'pointer',
+                    boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '8px' }}>
@@ -1006,28 +1014,29 @@ function SwineScanTelemetrySuite({
                         fontFamily: 'JetBrains Mono',
                         fontSize: '0.72rem',
                         fontWeight: 800,
-                        color: isSelected ? '#ffffff' : '#38bdf8',
-                        background: isSelected ? '#f43f5e' : 'rgba(56, 189, 248, 0.15)',
+                        color: isSelected ? '#0f172a' : '#0369a1',
+                        background: isSelected ? '#facc15' : '#eff6ff',
+                        border: `1px solid ${isSelected ? '#eab308' : '#bfdbfe'}`,
                         padding: '3px 9px',
                         borderRadius: '6px',
                       }}
                     >
                       {cam.unitId} &bull; 2-CAMERAPEN ARCHITECTURE
                     </span>
-                    <Video size={17} color={isSelected ? '#f43f5e' : '#38bdf8'} />
+                    <Video size={17} color={isSelected ? '#ca8a04' : '#0284c7'} />
                   </div>
 
-                  <h4 style={{ fontFamily: 'Sora', fontSize: '1.04rem', fontWeight: 800, color: '#ffffff', margin: '0 0 6px 0' }}>
+                  <h4 style={{ fontFamily: 'Sora', fontSize: '1.04rem', fontWeight: 800, color: '#0f172a', margin: '0 0 6px 0' }}>
                     {cam.name}
                   </h4>
-                  <div style={{ fontSize: '0.78rem', color: '#38bdf8', fontWeight: 700, marginBottom: '4px' }}>
+                  <div style={{ fontSize: '0.78rem', color: '#0369a1', fontWeight: 700, marginBottom: '4px' }}>
                     Hardware: {cam.sensorModel}
                   </div>
-                  <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginBottom: '10px' }}>
+                  <div style={{ fontSize: '0.76rem', color: '#475569', marginBottom: '10px' }}>
                     <strong>Mounting Position:</strong> {cam.mountPosition} ({cam.resolutionFps})
                   </div>
 
-                  <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.78rem', color: '#cbd5e1', lineHeight: 1.5 }}>
+                  <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.78rem', color: '#334155', lineHeight: 1.5 }}>
                     {cam.primaryFunctions.map((fn, idx) => (
                       <li key={idx}>{fn}</li>
                     ))}
@@ -1039,14 +1048,14 @@ function SwineScanTelemetrySuite({
 
           {/* Individual Pig Identification + ASF Scanning + Immediate Alert Flow */}
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(280px, 1fr))', gap: '14px' }}>
-            <div style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '16px', padding: '16px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #fde68a', borderRadius: '16px', padding: '16px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                <Tag size={16} color="#10b981" />
-                <strong style={{ fontSize: '0.9rem', color: '#ffffff' }}>
+                <Tag size={16} color="#059669" />
+                <strong style={{ fontSize: '0.9rem', color: '#0f172a' }}>
                   How the System Identifies Which Pig is Affected
                 </strong>
               </div>
-              <ol style={{ margin: 0, paddingLeft: '18px', fontSize: '0.79rem', color: '#cbd5e1', lineHeight: 1.55 }}>
+              <ol style={{ margin: 0, paddingLeft: '18px', fontSize: '0.79rem', color: '#334155', lineHeight: 1.55 }}>
                 <li>
                   <strong>Numbered Ear Tag Recognition:</strong> Each pig wears a high-contrast livestock ear tag (e.g., <code>#LU-B12</code> or <code>#NP-09</code>) read by Camera #2 at the feeder.
                 </li>
@@ -1059,14 +1068,14 @@ function SwineScanTelemetrySuite({
               </ol>
             </div>
 
-            <div style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '16px', padding: '16px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #fde68a', borderRadius: '16px', padding: '16px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                <Camera size={16} color="#38bdf8" />
-                <strong style={{ fontSize: '0.9rem', color: '#ffffff' }}>
+                <Camera size={16} color="#0284c7" />
+                <strong style={{ fontSize: '0.9rem', color: '#0f172a' }}>
                   How the Pig is Scanned for Signs of ASF
                 </strong>
               </div>
-              <ol style={{ margin: 0, paddingLeft: '18px', fontSize: '0.79rem', color: '#cbd5e1', lineHeight: 1.55 }}>
+              <ol style={{ margin: 0, paddingLeft: '18px', fontSize: '0.79rem', color: '#334155', lineHeight: 1.55 }}>
                 <li>
                   <strong>Step 1 (Behavioral Trigger):</strong> Overhead Camera #1 detects if a pig skips feeding (loss of appetite) or huddles in a corner.
                 </li>
@@ -1079,14 +1088,14 @@ function SwineScanTelemetrySuite({
               </ol>
             </div>
 
-            <div style={{ background: 'rgba(255,255,255,0.025)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '16px', padding: '16px' }}>
+            <div style={{ background: '#ffffff', border: '1px solid #fde68a', borderRadius: '16px', padding: '16px' }}>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                <BellRing size={16} color="#f43f5e" />
-                <strong style={{ fontSize: '0.9rem', color: '#ffffff' }}>
+                <BellRing size={16} color="#dc2626" />
+                <strong style={{ fontSize: '0.9rem', color: '#0f172a' }}>
                   How Immediate Alerts Are Triggered
                 </strong>
               </div>
-              <ol style={{ margin: 0, paddingLeft: '18px', fontSize: '0.79rem', color: '#cbd5e1', lineHeight: 1.55 }}>
+              <ol style={{ margin: 0, paddingLeft: '18px', fontSize: '0.79rem', color: '#334155', lineHeight: 1.55 }}>
                 <li>
                   <strong>Instant Edge Trigger (&lt;2s):</strong> When YOLOv8 detects severe lesions OR MLX90614 reads <code>≥40.5°C</code> + anorexia, an immediate Red Alert fires on Web &amp; Mobile.
                 </li>
@@ -1111,27 +1120,28 @@ function SwineScanTelemetrySuite({
             <div
               key={idx}
               style={{
-                background: 'rgba(10, 15, 28, 0.82)',
-                border: '1px solid rgba(255, 255, 255, 0.09)',
+                background: '#ffffff',
+                border: '1px solid #fde68a',
                 borderRadius: '16px',
                 padding: '16px 18px',
                 display: 'flex',
                 flexDirection: 'column',
                 justifyContent: 'space-between',
                 gap: '10px',
+                boxShadow: '0 4px 14px rgba(15, 23, 42, 0.04)',
               }}
             >
               <div>
-                <div style={{ fontFamily: 'JetBrains Mono', fontSize: '0.68rem', color: '#38bdf8', fontWeight: 800, marginBottom: '4px' }}>
+                <div style={{ fontFamily: 'JetBrains Mono', fontSize: '0.68rem', color: '#0369a1', fontWeight: 800, marginBottom: '4px' }}>
                   VALIDATION TARGET &bull; {(item.targetArea || item.panelRef || '').toUpperCase()}
                 </div>
-                <h4 style={{ fontFamily: 'Sora', fontSize: '0.96rem', fontWeight: 800, color: '#ffffff', margin: '0 0 6px 0' }}>
+                <h4 style={{ fontFamily: 'Sora', fontSize: '0.96rem', fontWeight: 800, color: '#0f172a', margin: '0 0 6px 0' }}>
                   {item.phase}
                 </h4>
-                <div style={{ fontSize: '0.76rem', color: '#10b981', fontWeight: 700, marginBottom: '6px' }}>
+                <div style={{ fontSize: '0.76rem', color: '#059669', fontWeight: 700, marginBottom: '6px' }}>
                   {item.metrics}
                 </div>
-                <p style={{ fontSize: '0.78rem', color: '#94a3b8', margin: 0, lineHeight: 1.5 }}>
+                <p style={{ fontSize: '0.78rem', color: '#475569', margin: 0, lineHeight: 1.5 }}>
                   {item.details}
                 </p>
               </div>
@@ -1139,9 +1149,9 @@ function SwineScanTelemetrySuite({
                 style={{
                   fontSize: '0.72rem',
                   fontFamily: 'JetBrains Mono',
-                  color: '#ffffff',
-                  background: 'rgba(16, 185, 129, 0.14)',
-                  border: '1px solid rgba(16, 185, 129, 0.35)',
+                  color: '#047857',
+                  background: '#ecfdf5',
+                  border: '1px solid #a7f3d0',
                   borderRadius: '8px',
                   padding: '6px 10px',
                   fontWeight: 700,

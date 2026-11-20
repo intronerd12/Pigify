@@ -1,59 +1,63 @@
 /* ==========================================================================
-   PIGIFY GLOBAL THEME SYSTEM (DARK & LIGHT TOKENS)
+   PIGIFY GLOBAL THEME SYSTEM — DEPARTMENT OF AGRICULTURE (DA) & LGU BRANDING
+   Primary DA Forest Green (#1B5E20), Leaf Green (#2E7D32), DA Harvest Gold (#FDB813),
+   Barangay Civic Blue (#0038A8), Soft Mint-White (#F4F7F4), Slate Ink (#1E293B)
    ========================================================================== */
 
-/* Dark Mode Tokens (Default) */
 :root,
-[data-theme="dark"] {
-  --bg-page: #070a13;
-  --bg-page-mesh: rgba(255, 255, 255, 0.03);
-  --surface-header: rgba(10, 16, 28, 0.85);
-  --surface-card: rgba(13, 19, 32, 0.82);
-  --surface-card-hover: rgba(18, 26, 44, 0.9);
-  --surface-muted: rgba(255, 255, 255, 0.03);
-  --border-subtle: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
-  --text-main: #f8fafc;
-  --text-muted: #94a3b8;
-  --text-faint: #64748b;
-  --accent-rose: #f43f5e;
-  --accent-rose-glow: rgba(244, 63, 94, 0.35);
-  --accent-emerald: #10b981;
-  --accent-emerald-glow: rgba(16, 185, 129, 0.35);
-  --accent-cyan: #06b6d4;
-  --shadow-card: 0 20px 50px rgba(0, 0, 0, 0.5);
-  --nav-link-color: #cbd5e1;
-  --nav-link-hover: #ffffff;
-  --nav-link-hover-bg: rgba(255, 255, 255, 0.06);
-}
-
-/* Light Mode Tokens */
 [data-theme="light"] {
-  --bg-page: #f8fafc;
-  --bg-page-mesh: rgba(15, 23, 42, 0.03);
-  --surface-header: rgba(255, 255, 255, 0.92);
+  /* Department of Agriculture Official Identity Palette */
+  --da-forest: #1b5e20;
+  --da-leaf: #2e7d32;
+  --da-gold: #fdb813;
+  --da-gold-amber: #ffb300;
+  --lgu-blue: #0038a8;
+
+  /* Background & Surface Neutrals */
+  --bg-page: #f4f7f4;
+  --bg-page-mesh: rgba(27, 94, 32, 0.055);
+  --surface-header: rgba(255, 255, 255, 0.98);
   --surface-card: #ffffff;
-  --surface-card-hover: #ffffff;
-  --surface-muted: #f1f5f9;
-  --border-subtle: #e2e8f0;
-  --border-strong: #cbd5e1;
-  --text-main: #0f172a;
+  --surface-card-hover: #f0f7f0;
+  --surface-muted: #f4f7f4;
+  --surface-gold-soft: #fffbeb;
+  --surface-blue-soft: #eff6ff;
+
+  /* Borders & Typography */
+  --border-subtle: #d1dfd3;
+  --border-strong: #a5c4aa;
+  --border-gold: #fdb813;
+  --text-main: #1e293b;
   --text-muted: #475569;
-  --text-faint: #94a3b8;
-  --accent-rose: #e11d48;
-  --accent-rose-glow: rgba(225, 29, 72, 0.2);
-  --accent-emerald: #059669;
-  --accent-emerald-glow: rgba(5, 150, 105, 0.2);
-  --accent-cyan: #0891b2;
-  --shadow-card: 0 10px 30px rgba(15, 23, 42, 0.08);
-  --nav-link-color: #475569;
-  --nav-link-hover: #0f172a;
-  --nav-link-hover-bg: rgba(15, 23, 42, 0.05);
+  --text-faint: #64748b;
+
+  /* Brand & Biosecurity Alert Accents */
+  --accent-primary: #1b5e20;
+  --accent-primary-hover: #2e7d32;
+  --accent-gold: #fdb813;
+  --accent-gold-hover: #ffb300;
+  --accent-gold-deep: #b45309;
+  --accent-gold-glow: rgba(253, 184, 19, 0.28);
+  --accent-rose: #1b5e20;
+  --accent-rose-glow: rgba(27, 94, 32, 0.2);
+  --accent-emerald: #2e7d32;
+  --accent-emerald-glow: rgba(46, 125, 50, 0.2);
+  --accent-cyan: #0038a8;
+
+  /* 4-Tier Semantic Biosecurity Alerts */
+  --alert-healthy: #2e7d32;
+  --alert-warning: #f59e0b;
+  --alert-suspected: #ea580c;
+  --alert-outbreak: #dc2626;
+  --accent-danger: #dc2626;
+
+  --shadow-card: 0 10px 28px rgba(27, 94, 32, 0.08);
+  --nav-link-color: #334155;
+  --nav-link-hover: #1b5e20;
+  --nav-link-hover-bg: #e8f5e9;
 }
 
-/* Smooth Transition on Theme Switch */
 body {
-  transition: background-color 0.3s ease, color 0.3s ease;
   background-color: var(--bg-page);
   color: var(--text-main);
 }

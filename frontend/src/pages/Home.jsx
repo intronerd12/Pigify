@@ -54,12 +54,39 @@ const SWINE_MODULES = [
   },
   {
     id: 'disease-map',
-    title: 'Disease Map & Local Reports',
-    desc: 'Map of reported swine disease cases to help backyard raisers stay informed about local health status.',
+    title: 'Free ASF Heatmap & GIS Zones',
+    desc: '100% free OpenStreetMap + Leaflet + leaflet.heat ASF infection heatmap weighted by active farm cases.',
     path: '/disease-map',
     icon: <MapPin size={22} />,
-    tag: 'MAP VIEW',
-    kicker: 'Disease Map',
+    tag: 'FREE LEAFLET GIS',
+    kicker: 'Zero-Cost Infection Heatmap',
+  },
+  {
+    id: 'pig-inventory',
+    title: 'Pig Inventory & Owner Registry',
+    desc: 'RSBSA owner registry, health breakdowns (Healthy/Watch/Infected), growth stages & swine breeds.',
+    path: '/pig-inventory',
+    icon: <Layers size={22} />,
+    tag: 'INVENTORY',
+    kicker: 'Headcounts & Sync',
+  },
+  {
+    id: 'barangay-stats',
+    title: 'Barangay Piggery Statistics',
+    desc: 'Directory of all Barangays with piggeries, active infections, morbidity rate % & BBO checkpoints.',
+    path: '/barangay-stats',
+    icon: <BarChart3 size={22} />,
+    tag: 'BARANGAY ACCESS',
+    kicker: 'All Piggery Barangays',
+  },
+  {
+    id: 'dataset-explorer',
+    title: 'Local DB & Dual Annotations',
+    desc: 'Inspect Pigify self-owned farm captures with species/breed bboxes & 6 clinical lesion ROI masks.',
+    path: '/dataset-annotations',
+    icon: <Activity size={22} />,
+    tag: 'LOCAL DATASET',
+    kicker: 'Provenance & BBoxes',
   },
   {
     id: 'environment',
@@ -246,12 +273,12 @@ function Home() {
                           gap: '6px',
                           fontFamily: 'JetBrains Mono',
                           fontSize: '10px',
-                          fontWeight: 700,
-                          color: '#fff',
+                          fontWeight: 800,
+                          color: '#0f172a',
                           padding: '3px 8px',
                           borderRadius: '6px',
-                          background: 'rgba(244, 63, 94, 0.55)',
-                          border: '1px solid rgba(244, 63, 94, 0.65)',
+                          background: 'rgba(250, 204, 21, 0.92)',
+                          border: '1px solid #facc15',
                         }}
                       >
                         <ScanLine size={11} />
@@ -280,7 +307,7 @@ function Home() {
                         transform: 'translate(-50%, -50%)',
                         width: '100px',
                         height: '100px',
-                        border: '1px dashed rgba(244, 63, 94, 0.6)',
+                        border: '1px dashed rgba(250, 204, 21, 0.8)',
                         borderRadius: '8px',
                         pointerEvents: 'none',
                       }}
@@ -310,7 +337,7 @@ function Home() {
                       gap: '4px',
                       fontSize: '12px',
                       fontWeight: 700,
-                      color: 'var(--accent-rose, #f43f5e)',
+                      color: 'var(--accent-gold, #854d0e)',
                       textDecoration: 'none',
                     }}
                   >
@@ -391,7 +418,7 @@ function Home() {
           <section style={{ marginBottom: '36px' }}>
             <div className="pigify-section-head">
               <h2 className="pigify-section-title">
-                <ScanLine size={20} color="#f43f5e" />
+                <ScanLine size={20} color="#1b5e20" />
                 <span>Swine Health Monitoring Modules</span>
               </h2>
               <span
@@ -444,14 +471,14 @@ function Home() {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <Activity size={18} color="#10b981" />
+                <Activity size={18} color="#059669" />
                 <h3
                   style={{
                     fontFamily: 'Sora',
                     fontSize: '17px',
                     fontWeight: 700,
                     margin: 0,
-                    color: 'var(--text-main, #ffffff)',
+                    color: 'var(--text-main, #0f172a)',
                   }}
                 >
                   Recent Scan Records
@@ -461,7 +488,7 @@ function Home() {
                 style={{
                   fontFamily: 'JetBrains Mono',
                   fontSize: '11px',
-                  color: 'var(--text-muted, #94a3b8)',
+                  color: 'var(--text-muted, #64748b)',
                 }}
               >
                 ACTIVITY LOG
@@ -484,7 +511,7 @@ function Home() {
                       style={{
                         fontFamily: 'JetBrains Mono',
                         fontSize: '11px',
-                        color: 'var(--text-muted, #94a3b8)',
+                        color: 'var(--text-muted, #64748b)',
                       }}
                     >
                       {item.confidence} • {item.time}
@@ -514,21 +541,21 @@ function Home() {
       <footer className="pigify-home-footer">
         <div className="pigify-container pigify-footer-inner">
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <span style={{ fontFamily: 'Sora', fontWeight: 800, color: 'var(--text-main, #ffffff)' }}>
+            <span style={{ fontFamily: 'Sora', fontWeight: 800, color: 'var(--text-main, #0f172a)' }}>
               {BRAND_NAME}
             </span>
-            <span style={{ fontSize: '13px', color: 'var(--text-muted, #94a3b8)' }}>
+            <span style={{ fontSize: '13px', color: 'var(--text-muted, #64748b)' }}>
               {BRAND_TAGLINE}
             </span>
           </div>
 
           <div className="pigify-footer-badges">
             <div className="pigify-footer-badge-item">
-              <ShieldCheck size={14} color="#10b981" />
+              <ShieldCheck size={14} color="#059669" />
               <span>Supabase Cloud Auth</span>
             </div>
             <div className="pigify-footer-badge-item">
-              <Cpu size={14} color="#06b6d4" />
+              <Cpu size={14} color="#ca8a04" />
               <span>YOLOv8 Model</span>
             </div>
             <span>© {new Date().getFullYear()} {BRAND_NAME} System</span>

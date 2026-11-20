@@ -169,7 +169,7 @@ export default function EditProfileScreen({ route, navigation, onUpdateUser, use
         if (targetId && currentAvatarUrl) {
           await AsyncStorage.setItem(`@pigify_saved_avatar_${targetId}`, currentAvatarUrl);
         }
-      } catch {}
+      } catch { }
 
       if (typeof onUpdateUser === 'function') {
         await onUpdateUser(finalUser);
@@ -199,7 +199,7 @@ export default function EditProfileScreen({ route, navigation, onUpdateUser, use
             style={styles.backBtn}
             activeOpacity={0.7}
           >
-            <Ionicons name="arrow-back" size={20} color="#f8fafc" />
+            <Ionicons name="arrow-back" size={20} color="#0F172A" />
           </TouchableOpacity>
           <View style={styles.headerTitleWrap}>
             <View style={styles.brandRow}>
@@ -232,7 +232,7 @@ export default function EditProfileScreen({ route, navigation, onUpdateUser, use
                 </View>
               )}
               <View style={styles.cameraBadge}>
-                <Ionicons name="camera" size={17} color="#FFFFFF" />
+                <Ionicons name="camera" size={17} color="#0F172A" />
               </View>
             </TouchableOpacity>
             <Text style={styles.changePhotoText}>Update Clinical Badge Photo</Text>
@@ -251,7 +251,7 @@ export default function EditProfileScreen({ route, navigation, onUpdateUser, use
                 outlineColor={colors.borderCard}
                 activeOutlineColor={colors.primary}
                 style={styles.input}
-                left={<TextInput.Icon icon="account" color="#fb7185" />}
+                left={<TextInput.Icon icon="account" color="#B45309" />}
               />
             </View>
 
@@ -294,16 +294,16 @@ export default function EditProfileScreen({ route, navigation, onUpdateUser, use
             style={styles.saveButtonWrap}
           >
             <LinearGradient
-              colors={['#f43f5e', '#be123c']}
+              colors={['#FDE047', '#FACC15']}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 0 }}
               style={styles.saveGradient}
             >
               {loading ? (
-                <ActivityIndicator size="small" color="#FFFFFF" />
+                <ActivityIndicator size="small" color="#0F172A" />
               ) : (
                 <>
-                  <Ionicons name="checkmark-circle" size={20} color="#FFFFFF" />
+                  <Ionicons name="checkmark-circle" size={20} color="#0F172A" />
                   <Text style={styles.saveBtnText}>Save Profile Credentials</Text>
                 </>
               )}
@@ -387,22 +387,22 @@ const createStyles = (THEME, colors, isDark) =>
       height: 106,
       borderRadius: 53,
       borderWidth: 2,
-      borderColor: '#f43f5e',
+      borderColor: '#EAB308',
     },
     avatarPlaceholder: {
       width: 106,
       height: 106,
       borderRadius: 53,
-      backgroundColor: isDark ? 'rgba(244, 63, 94, 0.15)' : 'rgba(225, 29, 72, 0.1)',
+      backgroundColor: '#FEF9C3',
       borderWidth: 2,
-      borderColor: 'rgba(244, 63, 94, 0.4)',
+      borderColor: '#FACC15',
       alignItems: 'center',
       justifyContent: 'center',
     },
     avatarLetter: {
       fontSize: 42,
       fontWeight: '800',
-      color: '#fb7185',
+      color: '#854D0E',
     },
     cameraBadge: {
       position: 'absolute',
@@ -411,11 +411,11 @@ const createStyles = (THEME, colors, isDark) =>
       width: 34,
       height: 34,
       borderRadius: 17,
-      backgroundColor: '#f43f5e',
+      backgroundColor: '#FACC15',
       alignItems: 'center',
       justifyContent: 'center',
       borderWidth: 2,
-      borderColor: THEME.bg,
+      borderColor: '#FFFFFF',
     },
     changePhotoText: {
       fontSize: 13,
@@ -425,7 +425,7 @@ const createStyles = (THEME, colors, isDark) =>
     },
     roleSubtext: {
       fontSize: 11,
-      color: '#06b6d4',
+      color: '#0284C7',
     },
     formSection: {
       backgroundColor: THEME.cardBg,
@@ -445,7 +445,7 @@ const createStyles = (THEME, colors, isDark) =>
       letterSpacing: 0.6,
     },
     input: {
-      backgroundColor: colors.surfaceMuted,
+      backgroundColor: '#FFFFFF',
       fontSize: 14,
     },
     saveButtonWrap: {
@@ -463,7 +463,7 @@ const createStyles = (THEME, colors, isDark) =>
     saveBtnText: {
       fontSize: 15,
       fontWeight: '800',
-      color: '#FFFFFF',
+      color: '#0F172A',
       letterSpacing: 0.2,
     },
   });

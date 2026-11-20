@@ -9,13 +9,34 @@ CREATE TABLE IF NOT EXISTS public.profiles (
   id          UUID PRIMARY KEY REFERENCES auth.users(id) ON DELETE CASCADE,
   name        TEXT,
   avatar      TEXT DEFAULT '',
-  role        TEXT NOT NULL DEFAULT 'user' CHECK (role IN ('user', 'admin', 'moderator', 'viewer')),
+  role        TEXT NOT NULL DEFAULT 'farm_owner' CHECK (role IN ('user', 'admin', 'moderator', 'viewer', 'farm_owner', 'barangay_official', 'city_vet_admin')),
+  assigned_barangay TEXT DEFAULT '',
+  rsbsa_number TEXT DEFAULT '',
   status      TEXT NOT NULL DEFAULT 'active' CHECK (status IN ('active', 'inactive', 'banned')),
   status_reason TEXT DEFAULT '',
   last_login_at TIMESTAMPTZ,
   created_at  TIMESTAMPTZ DEFAULT NOW(),
   updated_at  TIMESTAMPTZ DEFAULT NOW()
 );
+
+-- Ensure pre-existing profiles tables receive RBAC & Barangay columns + constraint cleanly
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS assigned_barangay TEXT DEFAULT '';
+ALTER TABLE public.profiles ADD COLUMN IF NOT EXISTS rsbsa_number TEXT DEFAULT '';
+DO $$
+BEGIN
+  IF EXISTS (
+    SELECT 1 FROM pg_constraint
+    WHERE conname = 'profiles_role_check'
+      AND conrelid = 'public.profiles'::regclass
+  ) THEN
+    ALTER TABLE public.profiles DROP CONSTRAINT profiles_role_check;
+  END IF;
+  ALTER TABLE public.profiles
+    ADD CONSTRAINT profiles_role_check
+    CHECK (role IN ('user', 'admin', 'moderator', 'viewer', 'farm_owner', 'barangay_official', 'city_vet_admin'));
+EXCEPTION WHEN OTHERS THEN
+  NULL;
+END $$;
 
 -- Auto-update updated_at
 CREATE OR REPLACE FUNCTION update_updated_at()
@@ -202,10 +223,121 @@ CREATE TRIGGER on_auth_user_created
   FOR EACH ROW EXECUTE FUNCTION public.handle_new_user();
 
 -- ============================================================
+-- 7. FARM OWNERS & REGISTERED PIGGERIES (Module 2)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.farm_owners (
+  id                 UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  owner_id           TEXT UNIQUE NOT NULL,
+  user_id            UUID REFERENCES auth.users(id) ON DELETE SET NULL,
+  owner_full_name    TEXT NOT NULL,
+  farm_name          TEXT NOT NULL,
+  contact_number     TEXT,
+  email              TEXT,
+  barangay_name      TEXT NOT NULL,
+  municipality       TEXT DEFAULT 'Luna',
+  province           TEXT DEFAULT 'La Union',
+  exact_address      TEXT,
+  rsbsa_number       TEXT,
+  farm_permit_status TEXT DEFAULT 'Active LGU-MAO Permit',
+  latitude           NUMERIC,
+  longitude          NUMERIC,
+  created_at         TIMESTAMPTZ DEFAULT NOW(),
+  updated_at         TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- ============================================================
+-- 8. PIG INVENTORY & INFECTION TELEMETRY (Module 2 & 4)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.pig_inventories (
+  id                          UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  owner_id                    TEXT UNIQUE NOT NULL REFERENCES public.farm_owners(owner_id) ON DELETE CASCADE,
+  total_pigs                  INTEGER NOT NULL DEFAULT 0,
+  healthy_count               INTEGER NOT NULL DEFAULT 0,
+  under_observation_count     INTEGER NOT NULL DEFAULT 0,
+  infected_or_suspected_count INTEGER NOT NULL DEFAULT 0,
+  quarantined_count           INTEGER NOT NULL DEFAULT 0,
+  mortality_count             INTEGER NOT NULL DEFAULT 0,
+  piglets                     INTEGER NOT NULL DEFAULT 0,
+  growers                     INTEGER NOT NULL DEFAULT 0,
+  finishers                   INTEGER NOT NULL DEFAULT 0,
+  sows                        INTEGER NOT NULL DEFAULT 0,
+  boars                       INTEGER NOT NULL DEFAULT 0,
+  breed_breakdown             JSONB DEFAULT '{}'::JSONB,
+  confirmed_asf_count         INTEGER NOT NULL DEFAULT 0,
+  suspected_count             INTEGER NOT NULL DEFAULT 0,
+  num_of_infections           INTEGER NOT NULL DEFAULT 0,
+  alert_level                 TEXT DEFAULT 'Normal' CHECK (alert_level IN ('Normal', 'Yellow', 'Orange', 'Red')),
+  official_lab_certified      BOOLEAN DEFAULT FALSE,
+  certified_by                TEXT DEFAULT '',
+  updated_at                  TIMESTAMPTZ DEFAULT NOW()
+);
+CREATE UNIQUE INDEX IF NOT EXISTS pig_inventories_owner_id_uidx ON public.pig_inventories (owner_id);
+
+-- ============================================================
+-- 9. BARANGAY BIOSECURITY CHECKPOINTS (Module 3 & 4)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.barangay_checkpoints (
+  id                UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  external_id       TEXT UNIQUE,
+  barangay_name     TEXT NOT NULL,
+  checkpoint_name   TEXT NOT NULL,
+  officer_name      TEXT NOT NULL,
+  officer_role      TEXT NOT NULL,
+  compliance_status TEXT NOT NULL,
+  disinfectant_used TEXT,
+  vehicles_checked  INTEGER DEFAULT 0,
+  notes             TEXT,
+  logged_at         TIMESTAMPTZ DEFAULT NOW()
+);
+ALTER TABLE public.barangay_checkpoints ADD COLUMN IF NOT EXISTS external_id TEXT;
+CREATE UNIQUE INDEX IF NOT EXISTS barangay_checkpoints_external_id_uidx ON public.barangay_checkpoints (external_id);
+
+-- ============================================================
+-- 10. SELF-OWNED DATASET & DUAL ANNOTATIONS REGISTRY (Module 6)
+-- ============================================================
+CREATE TABLE IF NOT EXISTS public.dataset_annotations (
+  id                 UUID PRIMARY KEY DEFAULT gen_random_uuid(),
+  sample_code        TEXT UNIQUE NOT NULL,
+  source_origin      TEXT NOT NULL,
+  capture_date       DATE,
+  farm_location      TEXT,
+  barangay_name      TEXT,
+  camera_angle       TEXT,
+  image_resolution   TEXT,
+  annotated_by       TEXT,
+  verified_by_vet    TEXT,
+  image_url          TEXT NOT NULL,
+  species_scientific TEXT DEFAULT 'Sus scrofa domesticus',
+  breed_class        TEXT NOT NULL,
+  disease_class      TEXT NOT NULL,
+  annotations        JSONB NOT NULL DEFAULT '[]'::JSONB,
+  notes              TEXT,
+  created_at         TIMESTAMPTZ DEFAULT NOW()
+);
+
+-- RLS policies for surveillance, inventory, checkpoints & dataset tables
+ALTER TABLE public.farm_owners ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.pig_inventories ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.barangay_checkpoints ENABLE ROW LEVEL SECURITY;
+ALTER TABLE public.dataset_annotations ENABLE ROW LEVEL SECURITY;
+
+DROP POLICY IF EXISTS "farm_owners_all" ON public.farm_owners;
+CREATE POLICY "farm_owners_all" ON public.farm_owners FOR ALL USING (true);
+
+DROP POLICY IF EXISTS "pig_inventories_all" ON public.pig_inventories;
+CREATE POLICY "pig_inventories_all" ON public.pig_inventories FOR ALL USING (true);
+
+DROP POLICY IF EXISTS "barangay_checkpoints_all" ON public.barangay_checkpoints;
+CREATE POLICY "barangay_checkpoints_all" ON public.barangay_checkpoints FOR ALL USING (true);
+
+DROP POLICY IF EXISTS "dataset_annotations_all" ON public.dataset_annotations;
+CREATE POLICY "dataset_annotations_all" ON public.dataset_annotations FOR ALL USING (true);
+
+-- ============================================================
 -- CREATE YOUR ADMIN USER
 -- After registering your admin account through the app,
 -- run this query replacing the email with your admin email:
 -- ============================================================
 -- UPDATE public.profiles
--- SET role = 'admin'
+-- SET role = 'city_vet_admin'
 -- WHERE id = (SELECT id FROM auth.users WHERE email = 'your-admin@email.com');

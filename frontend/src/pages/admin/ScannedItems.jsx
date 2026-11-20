@@ -380,9 +380,9 @@ const ScannedItems = () => {
                     fontSize: '0.78rem',
                     fontWeight: 700,
                     cursor: 'pointer',
-                    background: gradeFilter === g ? '#15223c' : 'rgba(255,255,255,0.03)',
-                    border: gradeFilter === g ? '1px solid #10b981' : '1px solid var(--admin-border-subtle)',
-                    color: gradeFilter === g ? '#ffffff' : '#94a3b8',
+                    background: gradeFilter === g ? '#facc15' : '#ffffff',
+                    border: gradeFilter === g ? '1px solid #ca8a04' : '1px solid var(--admin-border-subtle)',
+                    color: gradeFilter === g ? '#0f172a' : '#475569',
                     transition: 'all 0.15s ease'
                   }}
                 >
@@ -404,9 +404,9 @@ const ScannedItems = () => {
                   width: '100%',
                   padding: '7px 10px 7px 30px',
                   borderRadius: '7px',
-                  background: 'rgba(255, 255, 255, 0.04)',
+                  background: '#ffffff',
                   border: '1px solid var(--admin-border-subtle)',
-                  color: '#ffffff',
+                  color: '#0f172a',
                   fontSize: '0.82rem',
                   outline: 'none'
                 }}
@@ -419,7 +419,7 @@ const ScannedItems = () => {
       {/* Main Table */}
       {loading ? (
         <div className="si-empty-card">
-          <RefreshCcw size={28} className="si-spin" style={{ color: '#10b981', marginBottom: '14px' }} />
+          <RefreshCcw size={28} className="si-spin" style={{ color: '#ca8a04', marginBottom: '14px' }} />
           <div className="si-empty-title">Loading swine diagnostic feed...</div>
         </div>
       ) : filteredScans.length === 0 ? (
@@ -451,7 +451,7 @@ const ScannedItems = () => {
                 // Display condition cleanly
                 const displayCondition = scan?.swine_condition || scan?.details || scan?.condition || 'Healthy Dermis Baseline';
 
-                const scanNotes = scan?.details && scan?.details !== rawCondition
+                const scanNotes = scan?.details && scan?.details !== displayCondition
                   ? scan.details
                   : 'Symptoms logged via YOLOv8 model';
 
@@ -484,8 +484,8 @@ const ScannedItems = () => {
                     </td>
                     <td>
                       <div className="si-cell-stack" style={{ maxWidth: '380px' }}>
-                        <div className="si-cell-primary" style={{ color: '#e2e8f0' }}>
-                          <Stethoscope size={14} style={{ color: '#38bdf8', flexShrink: 0 }} />
+                        <div className="si-cell-primary" style={{ color: '#0f172a' }}>
+                          <Stethoscope size={14} style={{ color: '#0284c7', flexShrink: 0 }} />
                           <span style={{ fontWeight: 700 }}>{displayCondition}</span>
                         </div>
                         <div className="si-cell-secondary si-notes">
@@ -505,8 +505,8 @@ const ScannedItems = () => {
                       </div>
                     </td>
                     <td>
-                      <div className="si-cell-primary" style={{ fontSize: '0.82rem', color: '#94a3b8' }}>
-                        <MapPin size={13} style={{ color: '#10b981', flexShrink: 0 }} />
+                      <div className="si-cell-primary" style={{ fontSize: '0.82rem', color: '#475569' }}>
+                        <MapPin size={13} style={{ color: '#059669', flexShrink: 0 }} />
                         {getSafeLocation(scan.location)}
                       </div>
                     </td>

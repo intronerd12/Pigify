@@ -13,7 +13,7 @@ export default function PageLoader({ label = 'Loading Pigify...' }) {
         minHeight: '60vh',
         width: '100%',
         padding: '32px 16px',
-        color: 'var(--text-main, #f8fafc)',
+        color: '#0f172a',
         fontFamily: 'system-ui, -apple-system, sans-serif',
       }}
     >
@@ -22,9 +22,9 @@ export default function PageLoader({ label = 'Loading Pigify...' }) {
           width: '38px',
           height: '38px',
           borderRadius: '50%',
-          border: '3px solid rgba(244, 63, 94, 0.2)',
-          borderTopColor: '#f43f5e',
-          borderRightColor: '#10b981',
+          border: '3px solid #fef08a',
+          borderTopColor: '#eab308',
+          borderRightColor: '#059669',
           animation: 'pigify-spin 0.75s cubic-bezier(0.4, 0, 0.2, 1) infinite',
           willChange: 'transform',
         }}
@@ -35,7 +35,7 @@ export default function PageLoader({ label = 'Loading Pigify...' }) {
           fontSize: '0.85rem',
           fontWeight: 600,
           letterSpacing: '0.5px',
-          color: 'var(--text-muted, #94a3b8)',
+          color: '#64748b',
           fontFamily: "'JetBrains Mono', monospace",
         }}
       >

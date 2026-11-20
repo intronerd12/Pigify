@@ -7,6 +7,8 @@ import ProtectedRoute from './components/admin/ProtectedRoute'
 import UserProtectedRoute from './components/UserProtectedRoute'
 import { API_BASE_URL } from './config/api'
 import { ThemeProvider } from './context/ThemeContext'
+import { RoleProvider } from './context/RoleContext'
+import RoleMatrixModal from './components/rbac/RoleMatrixModal'
 import './theme.css'
 import './components/marketing/MarketingNav.css'
 import './App.css'
@@ -62,6 +64,7 @@ const Analytics = lazyWithRetry(() => import('./pages/admin/Analytics'))
 const ScannedItems = lazyWithRetry(() => import('./pages/admin/ScannedItems'))
 const ApiMonitoring = lazyWithRetry(() => import('./pages/admin/ApiMonitoring'))
 const EnvironmentalData = lazyWithRetry(() => import('./pages/admin/environmentaldata'))
+const AdminSurveillance = lazyWithRetry(() => import('./pages/admin/AdminSurveillance'))
 
 function App() {
   const forcedLogoutRef = useRef(false)
@@ -166,58 +169,68 @@ function App() {
 
   return (
     <ThemeProvider>
-      <BrowserRouter>
-        <Toaster position="top-center" reverseOrder={false} />
-        <Suspense fallback={<PageLoader />}>
-          <Routes>
-            <Route path="/" element={<Landing />} />
-            <Route path="/about" element={<About />} />
-            <Route path="/how-it-works" element={<HowItWorks />} />
-            <Route path="/features" element={<Features />} />
-            <Route path="/login" element={<Auth />} />
-            {/* User Routes - Protected against unauthorized URL copy/paste bypass */}
-            <Route element={<UserProtectedRoute />}>
-              <Route path="/home" element={<Home />} />
-              <Route path="/overview" element={<Overview />} />
-              <Route path="/ai-analysis" element={<AiAnalysis />} />
-              <Route path="/sorting-grading" element={<SortingGrading />} />
-              <Route path="/environment" element={<Environment />} />
-              <Route path="/disease-map" element={<DiseaseMap />} />
-              <Route path="/community" element={<CommunityForum />} />
-              <Route path="/chatbot" element={<ChatbotPage />} />
-              <Route path="/profile" element={<UserProfile />} />
-              <Route path="/settings" element={<Navigate to="/profile" replace />} />
-              <Route path="/user-features" element={<Navigate to="/community" replace />} />
-              <Route path="/marketplace" element={<Navigate to="/community" replace />} />
-              <Route path="/user-admin" element={<Navigate to="/community" replace />} />
-            </Route>
-
-            {/* Admin Routes - Protected */}
-            <Route element={<ProtectedRoute />}>
-              <Route path="/admin" element={<AdminLayout />}>
-                <Route index element={<Dashboard />} />
-                <Route path="users" element={<UserManagement />} />
-                <Route path="analytics" element={<Analytics />} />
-                <Route path="scans" element={<ScannedItems />} />
-                <Route path="api-health" element={<ApiMonitoring />} />
-                <Route path="features" element={<AdminFeatures />} />
-                <Route path="tabs" element={<FeatureShowcase />} />
-                <Route path="ai-analysis" element={<AdminAiAnalysis />} />
-                <Route path="marketplace" element={<AdminMarketplace />} />
-                <Route path="environment" element={<EnvironmentalData />} />
-                <Route path="*" element={<Navigate to="/admin" replace />} />
+      <RoleProvider>
+        <BrowserRouter>
+          <Toaster position="top-center" reverseOrder={false} />
+          <RoleMatrixModal />
+          <Suspense fallback={<PageLoader />}>
+            <Routes>
+              <Route path="/" element={<Landing />} />
+              <Route path="/about" element={<About />} />
+              <Route path="/how-it-works" element={<HowItWorks />} />
+              <Route path="/features" element={<Features />} />
+              <Route path="/login" element={<Auth />} />
+              {/* User Routes - Protected against unauthorized URL copy/paste bypass */}
+              <Route element={<UserProtectedRoute />}>
+                <Route path="/home" element={<Home />} />
+                <Route path="/overview" element={<Overview />} />
+                <Route path="/ai-analysis" element={<AiAnalysis />} />
+                <Route path="/sorting-grading" element={<SortingGrading />} />
+                <Route path="/disease-map" element={<DiseaseMap initialTab="map" />} />
+                <Route path="/pig-inventory" element={<DiseaseMap initialTab="inventory" />} />
+                <Route path="/barangay-stats" element={<DiseaseMap initialTab="barangays" />} />
+                <Route path="/dataset-annotations" element={<DiseaseMap initialTab="dataset" />} />
+                <Route path="/environment" element={<Environment />} />
+                <Route path="/community" element={<CommunityForum />} />
+                <Route path="/chatbot" element={<ChatbotPage />} />
+                <Route path="/profile" element={<UserProfile />} />
+                <Route path="/settings" element={<Navigate to="/profile" replace />} />
+                <Route path="/user-features" element={<Navigate to="/community" replace />} />
+                <Route path="/marketplace" element={<Navigate to="/community" replace />} />
+                <Route path="/user-admin" element={<Navigate to="/community" replace />} />
               </Route>
-            </Route>
 
-            <Route path="*" element={<Navigate to="/" replace />} />
-          </Routes>
-        </Suspense>
-        {mountChatbot && (
-          <Suspense fallback={null}>
-            <PigifyChatbot />
+              {/* Admin Routes - Protected */}
+              <Route element={<ProtectedRoute />}>
+                <Route path="/admin" element={<AdminLayout />}>
+                  <Route index element={<Dashboard />} />
+                  <Route path="heatmap" element={<AdminSurveillance section="heatmap" />} />
+                  <Route path="inventory" element={<AdminSurveillance section="inventory" />} />
+                  <Route path="barangays" element={<AdminSurveillance section="barangays" />} />
+                  <Route path="dataset" element={<AdminSurveillance section="dataset" />} />
+                  <Route path="users" element={<UserManagement />} />
+                  <Route path="analytics" element={<Analytics />} />
+                  <Route path="scans" element={<ScannedItems />} />
+                  <Route path="api-health" element={<ApiMonitoring />} />
+                  <Route path="features" element={<AdminFeatures />} />
+                  <Route path="tabs" element={<FeatureShowcase />} />
+                  <Route path="ai-analysis" element={<AdminAiAnalysis />} />
+                  <Route path="marketplace" element={<AdminMarketplace />} />
+                  <Route path="environment" element={<EnvironmentalData />} />
+                  <Route path="*" element={<Navigate to="/admin" replace />} />
+                </Route>
+              </Route>
+
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
           </Suspense>
-        )}
-      </BrowserRouter>
+          {mountChatbot && (
+            <Suspense fallback={null}>
+              <PigifyChatbot />
+            </Suspense>
+          )}
+        </BrowserRouter>
+      </RoleProvider>
     </ThemeProvider>
   )
 }

@@ -25,10 +25,18 @@ import {
   Navigation,
   Zap,
   Eye,
+  Database,
+  Flame,
+  Users,
 } from 'lucide-react'
 import UserHeader from '../components/user/UserHeader'
 import { API_BASE_URL } from '../config/api'
 import { BRAND_NAME } from '../config/brand'
+import { useRole } from '../context/RoleContext'
+import AsfLeafletHeatmap from '../components/map/AsfLeafletHeatmap'
+import PigInventoryPanel from '../components/surveillance/PigInventoryPanel'
+import BarangayStatisticsPanel from '../components/surveillance/BarangayStatisticsPanel'
+import DatasetExplorerPanel from '../components/surveillance/DatasetExplorerPanel'
 import {
   PVO_DIRECTORY,
   ASF_GOVERNANCE_ROLES,
@@ -71,7 +79,7 @@ const BASE_LUNA_FARMS = [
     x: 315,
     y: 205,
     status: 'Infected Zone (Red)',
-    severityColor: '#f43f5e',
+    severityColor: '#dc2626',
     activeAlert: 'Active ASF Alert // Under 1km Cordon',
     suspectedCondition: 'African Swine Fever (ASF)',
     quarantineRadiusKm: 1.0,
@@ -387,7 +395,7 @@ function buildScenarioFarms(scenarioType, customEpicenterId = 'luna-farm-01', cu
       return {
         ...f,
         status: 'Infected Zone (Red)',
-        severityColor: '#f43f5e',
+        severityColor: '#dc2626',
         activeAlert: `EPICENTER: ${customDisease} // 1km Lockdown Cordon`,
         suspectedCondition: customDisease,
         quarantineRadiusKm: 1.0,
@@ -404,7 +412,7 @@ function buildScenarioFarms(scenarioType, customEpicenterId = 'luna-farm-01', cu
       return {
         ...f,
         status: 'Infected Zone (Red)',
-        severityColor: '#f43f5e',
+        severityColor: '#dc2626',
         activeAlert: `Red Cordon (${distKm.toFixed(1)} km from ${epicenter.barangay.replace('Barangay ', '')})`,
         suspectedCondition: 'High Contagion Risk (Immediate Cordon)',
         quarantineRadiusKm: 1.0,
@@ -439,14 +447,73 @@ function buildScenarioFarms(scenarioType, customEpicenterId = 'luna-farm-01', cu
   })
 }
 
-function DiseaseMap() {
+function DiseaseMap({ initialTab = 'map' }) {
+  const { activeRole, assignedBarangay, activeOwnerId, roleMeta, setRoleMatrixOpen, surveillanceFetch } = useRole()
   const [activeScenario, setActiveScenario] = useState('barrientos_asf')
   const [farms, setFarms] = useState(() => buildScenarioFarms('barrientos_asf', 'luna-farm-01'))
   const [selectedFarm, setSelectedFarm] = useState(() => buildScenarioFarms('barrientos_asf', 'luna-farm-01')[0])
   const [filterBreed, setFilterBreed] = useState('ALL')
   const [filterZone, setFilterZone] = useState('ALL')
-  const [activeTab, setActiveTab] = useState('map') // 'map' | 'demo_guide' | 'roles' | 'disinfection'
-  const [mapMode, setMapMode] = useState('radar') // 'radar' | 'satellite'
+  const [activeTab, setActiveTab] = useState(initialTab) // 'map' | 'inventory' | 'barangays' | 'dataset' | 'roles' | 'disinfection'
+  const [mapMode, setMapMode] = useState('heatmap') // 'heatmap' (Leaflet Free OSM) | 'radar' (Tactical SVG)
+
+  const [selectedBarangayFilter, setSelectedBarangayFilter] = useState('ALL')
+  const [heatmapData, setHeatmapData] = useState({
+    markers: [],
+    barangaysWithPiggeries: [],
+    allBarangayNames: [],
+    center: { lat: 16.853, lng: 120.3802 },
+  })
+  const [ownersPayload, setOwnersPayload] = useState({ owners: [], totals: {}, cctvSyncLog: [], scopedNote: '' })
+  const [barangaysPayload, setBarangaysPayload] = useState({ barangays: [], citySummary: {}, checkpoints: [] })
+  const [datasetPayload, setDatasetPayload] = useState({ records: [], summary: {} })
+
+  useEffect(() => {
+    setActiveTab(initialTab || 'map')
+  }, [initialTab])
+
+  const loadSurveillanceModules = React.useCallback(async () => {
+    try {
+      const [hRes, oRes, bRes, dRes] = await Promise.all([
+        surveillanceFetch(`/api/surveillance/heatmap?barangay=${encodeURIComponent(selectedBarangayFilter)}`),
+        surveillanceFetch('/api/surveillance/owners'),
+        surveillanceFetch('/api/surveillance/barangays'),
+        surveillanceFetch('/api/surveillance/dataset'),
+      ])
+      if (hRes.ok) setHeatmapData(await hRes.json())
+      if (oRes.ok) setOwnersPayload(await oRes.json())
+      if (bRes.ok) setBarangaysPayload(await bRes.json())
+      if (dRes.ok) setDatasetPayload(await dRes.json())
+    } catch (err) {
+      console.warn('[DiseaseMap] surveillance sync notice:', err?.message)
+    }
+  }, [surveillanceFetch, selectedBarangayFilter])
+
+  useEffect(() => {
+    loadSurveillanceModules()
+  }, [loadSurveillanceModules, activeRole, assignedBarangay, activeOwnerId])
+
+  useEffect(() => {
+    let es
+    try {
+      es = new EventSource(`${API_BASE_URL}/api/cctv/alerts/stream`)
+      es.addEventListener('inventory_updated', () => {
+        loadSurveillanceModules()
+      })
+      es.addEventListener('asf_alert', () => {
+        loadSurveillanceModules()
+      })
+    } catch (err) {
+      console.warn('[DiseaseMap] EventSource unavailable:', err?.message)
+    }
+    return () => {
+      try {
+        es?.close()
+      } catch {
+        // Ignore EventSource cleanup close errors on unmount
+      }
+    }
+  }, [loadSurveillanceModules])
   const [activeDemoStep, setActiveDemoStep] = useState(1)
   const [eventLog, setEventLog] = useState([
     {
@@ -506,7 +573,7 @@ function DiseaseMap() {
                 x: base.x,
                 y: base.y,
                 severityColor: f.status?.includes('Red')
-                  ? '#f43f5e'
+                  ? '#dc2626'
                   : f.status?.includes('Pink')
                     ? '#ec4899'
                     : f.status?.includes('Yellow')
@@ -801,35 +868,82 @@ function DiseaseMap() {
             </p>
 
             {/* Sub-Nav Bar */}
-            <div style={{ display: 'flex', gap: '10px', marginTop: '18px', flexWrap: 'wrap' }}>
+            <div style={{ display: 'flex', gap: '8px', marginTop: '18px', flexWrap: 'wrap', alignItems: 'center' }}>
               <button
                 type="button"
                 onClick={() => setActiveTab('map')}
                 className={`lp-btn-secondary ${activeTab === 'map' ? 'lp-btn-primary' : ''}`}
-                style={{ padding: '8px 18px', fontSize: '0.84rem' }}
+                style={{ padding: '8px 15px', fontSize: '0.82rem' }}
               >
-                <Compass size={15} />
-                <span>Luna, La Union GIS &amp; Outbreak Demo</span>
+                <Flame size={15} />
+                <span>Free ASF Heatmap &amp; GIS</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab('inventory')}
+                className={`lp-btn-secondary ${activeTab === 'inventory' ? 'lp-btn-primary' : ''}`}
+                style={{ padding: '8px 15px', fontSize: '0.82rem' }}
+              >
+                <Layers size={15} />
+                <span>Pig &amp; Owner Inventory ({ownersPayload.owners?.length || 0})</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab('barangays')}
+                className={`lp-btn-secondary ${activeTab === 'barangays' ? 'lp-btn-primary' : ''}`}
+                style={{ padding: '8px 15px', fontSize: '0.82rem' }}
+              >
+                <Users size={15} />
+                <span>Barangay Piggery Stats ({barangaysPayload.barangays?.length || 0})</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setActiveTab('dataset')}
+                className={`lp-btn-secondary ${activeTab === 'dataset' ? 'lp-btn-primary' : ''}`}
+                style={{ padding: '8px 15px', fontSize: '0.82rem' }}
+              >
+                <Database size={15} />
+                <span>Local DB &amp; Annotations</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveTab('roles')}
                 className={`lp-btn-secondary ${activeTab === 'roles' ? 'lp-btn-primary' : ''}`}
-                style={{ padding: '8px 18px', fontSize: '0.84rem' }}
+                style={{ padding: '8px 15px', fontSize: '0.82rem' }}
               >
                 <UserCheck size={15} />
-                <span>Who Checks &amp; Reports ASF? (5-Tier SOP)</span>
+                <span>RBAC &amp; SOP</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setActiveTab('disinfection')}
                 className={`lp-btn-secondary ${activeTab === 'disinfection' ? 'lp-btn-primary' : ''}`}
-                style={{ padding: '8px 18px', fontSize: '0.84rem' }}
+                style={{ padding: '8px 15px', fontSize: '0.82rem' }}
               >
                 <ShieldCheck size={15} />
-                <span>Sick Pig Disinfection Protocols</span>
+                <span>Disinfection</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => setRoleMatrixOpen(true)}
+                className="lp-btn-secondary"
+                style={{
+                  padding: '8px 14px',
+                  fontSize: '0.8rem',
+                  borderColor: roleMeta.color,
+                  background: roleMeta.bg,
+                  color: roleMeta.color,
+                  fontWeight: 800,
+                }}
+              >
+                <ShieldAlert size={14} />
+                <span>Role: {roleMeta.badgeLabel}</span>
               </button>
 
               <button
@@ -837,14 +951,15 @@ function DiseaseMap() {
                 onClick={() => handleOpenReportModal()}
                 className="lp-btn-primary"
                 style={{
-                  padding: '8px 18px',
-                  fontSize: '0.84rem',
-                  background: 'linear-gradient(135deg, #f43f5e, #be123c)',
-                  borderColor: 'rgba(244,63,94,0.5)',
+                  padding: '8px 16px',
+                  fontSize: '0.82rem',
+                  background: 'linear-gradient(135deg, #dc2626, #b91c1c)',
+                  borderColor: 'rgba(220,38,38,0.6)',
+                  color: '#ffffff',
                 }}
               >
                 <Send size={15} />
-                <span>Report Incident to MAO Luna / OPVet</span>
+                <span>Report to MAO / OPVet</span>
               </button>
             </div>
           </div>
@@ -872,9 +987,9 @@ function DiseaseMap() {
                       type="button"
                       onClick={() => handleSelectScenario('all_green')}
                       style={{
-                        background: 'rgba(16, 185, 129, 0.15)',
-                        border: '1px solid rgba(16, 185, 129, 0.4)',
-                        color: '#10b981',
+                        background: '#ecfdf5',
+                        border: '1px solid #a7f3d0',
+                        color: '#047857',
                         borderRadius: '8px',
                         padding: '5px 11px',
                         fontSize: '11.5px',
@@ -900,7 +1015,7 @@ function DiseaseMap() {
                   >
                     <div className="luna-scenario-top">
                       <span>Scenario 1: Brgy. Barrientos ASF Outbreak</span>
-                      <span style={{ color: '#f43f5e', fontFamily: 'JetBrains Mono', fontSize: '10px' }}>RED ALERT</span>
+                      <span style={{ color: '#dc2626', fontFamily: 'JetBrains Mono', fontSize: '10px', fontWeight: 800 }}>RED ALERT</span>
                     </div>
                     <span className="luna-scenario-desc">
                       Simulates an acute ASF detection in central Luna. Projects 1km Red, 7km Pink, and 10km Yellow rings.
@@ -1015,70 +1130,74 @@ function DiseaseMap() {
               >
                 <div
                   style={{
-                    background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                    border: '1px solid rgba(244, 63, 94, 0.35)',
+                    background: '#ffffff',
+                    border: '1px solid #fecaca',
                     borderRadius: '16px',
                     padding: '14px 18px',
+                    boxShadow: '0 4px 14px rgba(15, 23, 42, 0.05)',
                   }}
                 >
-                  <div style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: '#f43f5e', fontWeight: 700 }}>
+                  <div style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: '#dc2626', fontWeight: 700 }}>
                     RED ZONE (0-1 KM)
                   </div>
-                  <div style={{ fontFamily: 'Sora', fontSize: '1.55rem', fontWeight: 800, color: '#ffffff', marginTop: '4px' }}>
+                  <div style={{ fontFamily: 'Sora', fontSize: '1.55rem', fontWeight: 800, color: '#0f172a', marginTop: '4px' }}>
                     {stats.redInfected} {stats.redInfected === 1 ? 'Barangay' : 'Barangays'}
                   </div>
-                  <small style={{ fontSize: '11px', color: 'var(--text-muted, #94a3b8)' }}>Lockdown Cordon in Luna</small>
+                  <small style={{ fontSize: '11px', color: '#64748b' }}>Lockdown Cordon in Luna</small>
                 </div>
 
                 <div
                   style={{
-                    background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                    border: '1px solid rgba(236, 72, 153, 0.35)',
+                    background: '#ffffff',
+                    border: '1px solid #fbcfe8',
                     borderRadius: '16px',
                     padding: '14px 18px',
+                    boxShadow: '0 4px 14px rgba(15, 23, 42, 0.05)',
                   }}
                 >
-                  <div style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: '#ec4899', fontWeight: 700 }}>
+                  <div style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: '#db2777', fontWeight: 700 }}>
                     PINK BUFFER (1-7 KM)
                   </div>
-                  <div style={{ fontFamily: 'Sora', fontSize: '1.55rem', fontWeight: 800, color: '#ffffff', marginTop: '4px' }}>
+                  <div style={{ fontFamily: 'Sora', fontSize: '1.55rem', fontWeight: 800, color: '#0f172a', marginTop: '4px' }}>
                     {stats.bufferPink} Barangays
                   </div>
-                  <small style={{ fontSize: '11px', color: 'var(--text-muted, #94a3b8)' }}>Daily Footbath &amp; MAO Check</small>
+                  <small style={{ fontSize: '11px', color: '#64748b' }}>Daily Footbath &amp; MAO Check</small>
                 </div>
 
                 <div
                   style={{
-                    background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                    border: '1px solid rgba(245, 158, 11, 0.35)',
+                    background: '#ffffff',
+                    border: '1px solid #fde047',
                     borderRadius: '16px',
                     padding: '14px 18px',
+                    boxShadow: '0 4px 14px rgba(15, 23, 42, 0.05)',
                   }}
                 >
-                  <div style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: '#f59e0b', fontWeight: 700 }}>
+                  <div style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: '#b45309', fontWeight: 700 }}>
                     YELLOW ZONE (7-10 KM)
                   </div>
-                  <div style={{ fontFamily: 'Sora', fontSize: '1.55rem', fontWeight: 800, color: '#ffffff', marginTop: '4px' }}>
+                  <div style={{ fontFamily: 'Sora', fontSize: '1.55rem', fontWeight: 800, color: '#0f172a', marginTop: '4px' }}>
                     {stats.yellowSurveillance} Barangays
                   </div>
-                  <small style={{ fontSize: '11px', color: 'var(--text-muted, #94a3b8)' }}>Highway Checkpoint &amp; PCR</small>
+                  <small style={{ fontSize: '11px', color: '#64748b' }}>Highway Checkpoint &amp; PCR</small>
                 </div>
 
                 <div
                   style={{
-                    background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                    border: '1px solid rgba(16, 185, 129, 0.35)',
+                    background: '#ffffff',
+                    border: '1px solid #a7f3d0',
                     borderRadius: '16px',
                     padding: '14px 18px',
+                    boxShadow: '0 4px 14px rgba(15, 23, 42, 0.05)',
                   }}
                 >
-                  <div style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: '#10b981', fontWeight: 700 }}>
+                  <div style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: '#059669', fontWeight: 700 }}>
                     GREEN ZONE (&gt;10 KM / SAFE)
                   </div>
-                  <div style={{ fontFamily: 'Sora', fontSize: '1.55rem', fontWeight: 800, color: '#ffffff', marginTop: '4px' }}>
+                  <div style={{ fontFamily: 'Sora', fontSize: '1.55rem', fontWeight: 800, color: '#0f172a', marginTop: '4px' }}>
                     {stats.greenFree} Barangays
                   </div>
-                  <small style={{ fontSize: '11px', color: 'var(--text-muted, #94a3b8)' }}>
+                  <small style={{ fontSize: '11px', color: '#64748b' }}>
                     {stats.totalSwineHeads} Total Swine Monitored
                   </small>
                 </div>
@@ -1089,12 +1208,13 @@ function DiseaseMap() {
                 {/* ── LEFT: LUNA, LA UNION GIS MAP CANVAS (TACTICAL RADAR + LIVE SATELLITE) ── */}
                 <div
                   style={{
-                    background: 'var(--surface-card, rgba(13, 19, 32, 0.9))',
-                    border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
+                    background: '#ffffff',
+                    border: '1px solid #fde68a',
                     borderRadius: '24px',
                     padding: '22px',
                     position: 'relative',
                     overflow: 'hidden',
+                    boxShadow: '0 10px 28px rgba(15, 23, 42, 0.06)',
                   }}
                 >
                   <div className="lp-card-reticle top-left" />
@@ -1112,12 +1232,12 @@ function DiseaseMap() {
                     }}
                   >
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <Radio size={16} color="#f43f5e" className="pigify-pulse" />
+                      <Radio size={16} color="#dc2626" className="pigify-pulse" />
                       <div>
-                        <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.05rem', fontWeight: 800, color: '#ffffff' }}>
+                        <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.05rem', fontWeight: 800, color: '#0f172a' }}>
                           Municipality of Luna, La Union GIS
                         </h3>
-                        <span style={{ fontSize: '11px', color: '#94a3b8', fontFamily: 'JetBrains Mono' }}>
+                        <span style={{ fontSize: '11px', color: '#64748b', fontFamily: 'JetBrains Mono' }}>
                           Region I (Ilocos) &bull; 16.8530&deg;N, 120.3802&deg;E
                         </span>
                       </div>
@@ -1128,19 +1248,19 @@ function DiseaseMap() {
                       <div className="luna-map-mode-toggle">
                         <button
                           type="button"
+                          className={`luna-mode-btn ${mapMode === 'heatmap' ? 'active' : ''}`}
+                          onClick={() => setMapMode('heatmap')}
+                        >
+                          <Flame size={13} />
+                          <span>Free OSM Heatmap (Leaflet)</span>
+                        </button>
+                        <button
+                          type="button"
                           className={`luna-mode-btn ${mapMode === 'radar' ? 'active' : ''}`}
                           onClick={() => setMapMode('radar')}
                         >
                           <Compass size={13} />
                           <span>Tactical Zoning GIS</span>
-                        </button>
-                        <button
-                          type="button"
-                          className={`luna-mode-btn ${mapMode === 'satellite' ? 'active' : ''}`}
-                          onClick={() => setMapMode('satellite')}
-                        >
-                          <Eye size={13} />
-                          <span>Live Street / OSM Map</span>
                         </button>
                       </div>
 
@@ -1148,11 +1268,12 @@ function DiseaseMap() {
                         value={filterBreed}
                         onChange={(e) => setFilterBreed(e.target.value)}
                         style={{
-                          background: 'rgba(255, 255, 255, 0.05)',
-                          border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.15))',
+                          background: '#fffdf5',
+                          border: '1px solid #fde68a',
                           borderRadius: '8px',
-                          color: '#ffffff',
+                          color: '#0f172a',
                           fontSize: '0.75rem',
+                          fontWeight: 600,
                           padding: '6px 9px',
                           cursor: 'pointer',
                         }}
@@ -1166,11 +1287,12 @@ function DiseaseMap() {
                         value={filterZone}
                         onChange={(e) => setFilterZone(e.target.value)}
                         style={{
-                          background: 'rgba(255, 255, 255, 0.05)',
-                          border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.15))',
+                          background: '#fffdf5',
+                          border: '1px solid #fde68a',
                           borderRadius: '8px',
-                          color: '#ffffff',
+                          color: '#0f172a',
                           fontSize: '0.75rem',
+                          fontWeight: 600,
                           padding: '6px 9px',
                           cursor: 'pointer',
                         }}
@@ -1205,12 +1327,12 @@ function DiseaseMap() {
                             <path d="M 30 0 L 0 0 0 30" fill="none" stroke="rgba(16, 185, 129, 0.06)" strokeWidth="0.9" />
                           </pattern>
                           <pattern id="lunaRestrictedHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                            <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(244, 63, 94, 0.14)" strokeWidth="3" />
+                            <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(220, 38, 38, 0.16)" strokeWidth="3" />
                           </pattern>
                           <radialGradient id="redOutbreakGlow">
-                            <stop offset="0%" stopColor="rgba(244, 63, 94, 0.52)" />
-                            <stop offset="60%" stopColor="rgba(244, 63, 94, 0.18)" />
-                            <stop offset="100%" stopColor="rgba(244, 63, 94, 0.0)" />
+                            <stop offset="0%" stopColor="rgba(220, 38, 38, 0.52)" />
+                            <stop offset="60%" stopColor="rgba(220, 38, 38, 0.18)" />
+                            <stop offset="100%" stopColor="rgba(220, 38, 38, 0.0)" />
                           </radialGradient>
                           <linearGradient id="seaGradient" x1="0%" y1="0%" x2="100%" y2="0%">
                             <stop offset="0%" stopColor="rgba(6, 182, 212, 0.22)" />
@@ -1259,7 +1381,7 @@ function DiseaseMap() {
                         <path
                           d="M 195 20 L 385 35 L 455 170 L 445 340 L 335 455 L 105 465 Q 125 350 145 235 T 195 20 Z"
                           fill="rgba(16, 185, 129, 0.05)"
-                          stroke={stats.redInfected > 0 ? '#f43f5e' : '#10b981'}
+                          stroke={stats.redInfected > 0 ? '#dc2626' : '#10b981'}
                           strokeWidth="3"
                         />
                         <path
@@ -1303,13 +1425,13 @@ function DiseaseMap() {
                         />
 
                         {/* Restricted Outer Perimeter Labels for Neighboring Towns */}
-                        <text x="245" y="15" fill="rgba(244, 63, 94, 0.78)" fontSize="8" fontFamily="JetBrains Mono" fontWeight="bold">
+                        <text x="245" y="15" fill="rgba(250, 204, 21, 0.85)" fontSize="8" fontFamily="JetBrains Mono" fontWeight="bold">
                           [OUTER PERIMETER LOCKED: BANGAR — OUTSIDE STUDY AREA]
                         </text>
-                        <text x="348" y="298" fill="rgba(244, 63, 94, 0.72)" fontSize="7.5" fontFamily="JetBrains Mono" fontWeight="bold">
+                        <text x="348" y="298" fill="rgba(250, 204, 21, 0.82)" fontSize="7.5" fontFamily="JetBrains Mono" fontWeight="bold">
                           [LOCKED: BALAOAN &rarr;]
                         </text>
-                        <text x="155" y="488" fill="rgba(244, 63, 94, 0.78)" fontSize="8" fontFamily="JetBrains Mono" fontWeight="bold">
+                        <text x="155" y="488" fill="rgba(250, 204, 21, 0.85)" fontSize="8" fontFamily="JetBrains Mono" fontWeight="bold">
                           [OUTER PERIMETER LOCKED: BACNOTAN — OUTSIDE STUDY AREA]
                         </text>
 
@@ -1512,8 +1634,8 @@ function DiseaseMap() {
                                   cx="0"
                                   cy="0"
                                   r="15"
-                                  fill="rgba(244, 63, 94, 0.28)"
-                                  stroke="rgba(244, 63, 94, 0.65)"
+                                  fill="rgba(220, 38, 38, 0.28)"
+                                  stroke="rgba(220, 38, 38, 0.72)"
                                   strokeWidth="1"
                                 />
                               )}
@@ -1553,8 +1675,8 @@ function DiseaseMap() {
                           position: 'absolute',
                           top: '12px',
                           left: '12px',
-                          background: 'rgba(7, 10, 19, 0.92)',
-                          border: '1px solid rgba(244, 63, 94, 0.48)',
+                          background: 'rgba(15, 23, 42, 0.92)',
+                          border: '1px solid rgba(250, 204, 21, 0.5)',
                           borderRadius: '10px',
                           padding: '7px 11px',
                           fontFamily: 'JetBrains Mono',
@@ -1563,10 +1685,10 @@ function DiseaseMap() {
                           pointerEvents: 'none',
                         }}
                       >
-                        <div style={{ color: '#fb7185', fontWeight: 800 }}>
+                        <div style={{ color: '#facc15', fontWeight: 800 }}>
                           ● QUARANTINE AREA LOCKED: LUNA, LA UNION ONLY
                         </div>
-                        <div style={{ color: '#94a3b8', fontSize: '9px', marginTop: '2px' }}>
+                        <div style={{ color: '#cbd5e1', fontSize: '9px', marginTop: '2px' }}>
                           OUTER PERIMETER SHROUDED &bull; 8 BARANGAYS ACTIVE
                         </div>
                       </div>
@@ -1578,8 +1700,8 @@ function DiseaseMap() {
                           bottom: '12px',
                           left: '12px',
                           right: '12px',
-                          background: 'rgba(7, 10, 19, 0.9)',
-                          border: '1px solid rgba(255, 255, 255, 0.12)',
+                          background: 'rgba(15, 23, 42, 0.92)',
+                          border: '1px solid rgba(250, 204, 21, 0.35)',
                           borderRadius: '10px',
                           padding: '8px 12px',
                           display: 'flex',
@@ -1588,11 +1710,12 @@ function DiseaseMap() {
                           gap: '10px',
                           fontSize: '10px',
                           fontFamily: 'JetBrains Mono',
+                          color: '#f8fafc',
                           backdropFilter: 'blur(8px)',
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#f43f5e' }} />
+                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#dc2626' }} />
                           <span>Red (Infected 1km)</span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -1600,11 +1723,11 @@ function DiseaseMap() {
                           <span>Pink (Buffer 7km)</span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#f59e0b' }} />
+                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#eab308' }} />
                           <span>Yellow (Surveillance 10km)</span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
-                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#3b82f6' }} />
+                          <span style={{ width: '8px', height: '8px', borderRadius: '50%', background: '#38bdf8' }} />
                           <span>MAO Luna / OPVet</span>
                         </div>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -1614,106 +1737,33 @@ function DiseaseMap() {
                       </div>
                     </div>
                   ) : (
-                    /* MODE 2: LIVE OPENSTREETMAP / SATELLITE GEOGRAPHIC EMBED OF LUNA, LA UNION */
-                    <div
-                      style={{
-                        position: 'relative',
-                        width: '100%',
-                        height: '490px',
-                        borderRadius: '16px',
-                        border: '1px solid rgba(255, 255, 255, 0.14)',
-                        overflow: 'hidden',
-                        background: '#0f172a',
+                    /* MODE 2: 100% FREE INTERACTIVE LEAFLET + OPENSTREETMAP + LEAFLET.HEAT INFECTION HEATMAP */
+                    <AsfLeafletHeatmap
+                      markers={heatmapData.markers || []}
+                      barangays={heatmapData.barangaysWithPiggeries || []}
+                      center={heatmapData.center || { lat: 16.853, lng: 120.3802 }}
+                      selectedBarangay={selectedBarangayFilter}
+                      onBarangayFilterChange={setSelectedBarangayFilter}
+                      activeRole={activeRole}
+                      assignedBarangay={assignedBarangay}
+                      allBarangayNames={heatmapData.allBarangayNames || []}
+                      onSelectOwner={(marker) => {
+                        if (marker?.farmName) {
+                          toast(
+                            `${marker.farmName} (${marker.barangayName}) • ${marker.num_of_infections || 0} active infections`,
+                            { icon: '🐷' },
+                          )
+                        }
                       }}
-                    >
-                      <iframe
-                        title="Luna, La Union Live Geographic Map"
-                        width="100%"
-                        height="100%"
-                        style={{ border: 0, filter: 'contrast(1.04)' }}
-                        loading="lazy"
-                        src={`https://www.openstreetmap.org/export/embed.html?bbox=120.3350%2C16.8150%2C120.4250%2C16.8850&layer=mapnik&marker=${selectedFarm ? `${selectedFarm.latitude}%2C${selectedFarm.longitude}` : '16.8530%2C120.3802'
-                          }`}
-                      />
-                      {/* Game-Style Quarantine Perimeter Vignette & Border Frame over Live Map */}
-                      <div
-                        style={{
-                          position: 'absolute',
-                          inset: 0,
-                          pointerEvents: 'none',
-                          boxShadow: 'inset 0 0 85px 34px rgba(5, 9, 20, 0.88)',
-                          border: '2px solid rgba(244, 63, 94, 0.58)',
-                          borderRadius: '16px',
-                        }}
-                      />
-                      <div
-                        style={{
-                          position: 'absolute',
-                          top: '12px',
-                          left: '12px',
-                          background: 'rgba(7, 10, 19, 0.92)',
-                          border: '1px solid rgba(244, 63, 94, 0.5)',
-                          borderRadius: '10px',
-                          padding: '7px 11px',
-                          fontFamily: 'JetBrains Mono',
-                          fontSize: '10px',
-                          color: '#f8fafc',
-                          pointerEvents: 'none',
-                        }}
-                      >
-                        <div style={{ color: '#fb7185', fontWeight: 800 }}>
-                          ● QUARANTINE ZONE LOCKED: LUNA, LA UNION ONLY
-                        </div>
-                        <div style={{ color: '#94a3b8', fontSize: '9px', marginTop: '2px' }}>
-                          RESTRICTED OUTER BOUNDARY &bull; 16.8530°N, 120.3802°E
-                        </div>
-                      </div>
-                      <div
-                        style={{
-                          position: 'absolute',
-                          bottom: '12px',
-                          left: '12px',
-                          right: '12px',
-                          background: 'rgba(7, 10, 19, 0.92)',
-                          border: '1px solid rgba(255, 255, 255, 0.15)',
-                          borderRadius: '12px',
-                          padding: '10px 14px',
-                          display: 'flex',
-                          alignItems: 'center',
-                          justifyContent: 'space-between',
-                          flexWrap: 'wrap',
-                          gap: '10px',
-                        }}
-                      >
-                        <div>
-                          <div style={{ fontSize: '12px', fontWeight: 800, color: '#ffffff' }}>
-                            Pinned: {selectedFarm ? `${selectedFarm.name} (${selectedFarm.barangay})` : 'Luna, La Union'}
-                          </div>
-                          <div style={{ fontSize: '11px', color: '#38bdf8', fontFamily: 'JetBrains Mono' }}>
-                            GPS: {selectedFarm ? `${selectedFarm.latitude.toFixed(4)}°N, ${selectedFarm.longitude.toFixed(4)}°E` : '16.8530°N, 120.3802°E'}
-                          </div>
-                        </div>
-                        <a
-                          href={`https://www.google.com/maps/search/?api=1&query=${selectedFarm ? `${selectedFarm.latitude},${selectedFarm.longitude}` : '16.8530,120.3802'
-                            }`}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="lp-btn-primary"
-                          style={{ padding: '6px 12px', fontSize: '11.5px', textDecoration: 'none' }}
-                        >
-                          <ExternalLink size={12} />
-                          <span>Open in Google Maps</span>
-                        </a>
-                      </div>
-                    </div>
+                    />
                   )}
 
                   {/* Map Telemetry Footer & Live Event Log */}
                   <div
                     style={{
                       marginTop: '14px',
-                      background: 'rgba(255, 255, 255, 0.02)',
-                      border: '1px solid rgba(255, 255, 255, 0.06)',
+                      background: '#fffdf5',
+                      border: '1px solid #fde68a',
                       borderRadius: '12px',
                       padding: '10px 14px',
                     }}
@@ -1726,7 +1776,7 @@ function DiseaseMap() {
                         marginBottom: '6px',
                         fontSize: '10.5px',
                         fontFamily: 'JetBrains Mono',
-                        color: '#94a3b8',
+                        color: '#64748b',
                       }}
                     >
                       <span>LIVE LUNA, LA UNION SURVEILLANCE LOG</span>
@@ -1736,7 +1786,7 @@ function DiseaseMap() {
                         style={{
                           background: 'transparent',
                           border: 'none',
-                          color: '#06b6d4',
+                          color: '#b45309',
                           cursor: 'pointer',
                           fontWeight: 700,
                           fontSize: '11px',
@@ -1751,7 +1801,7 @@ function DiseaseMap() {
                           key={ev.id}
                           style={{
                             fontSize: '11.5px',
-                            color: ev.type === 'red' ? '#fb7185' : ev.type === 'green' ? '#34d399' : '#cbd5e1',
+                            color: ev.type === 'red' ? '#dc2626' : ev.type === 'green' ? '#047857' : '#334155',
                             display: 'flex',
                             gap: '8px',
                           }}
@@ -1769,18 +1819,19 @@ function DiseaseMap() {
                 {/* ── RIGHT: SELECTED LUNA BARANGAY INSPECTOR & SIMULATION CONTROLS ── */}
                 <div
                   style={{
-                    background: 'var(--surface-card, rgba(13, 19, 32, 0.9))',
-                    border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
+                    background: '#ffffff',
+                    border: '1px solid #fde68a',
                     borderRadius: '24px',
                     padding: '22px',
                     position: 'relative',
+                    boxShadow: '0 10px 28px rgba(15, 23, 42, 0.06)',
                   }}
                 >
                   <div className="lp-card-reticle top-left" />
                   <div className="lp-card-reticle bottom-right" />
 
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                    <div style={{ fontFamily: 'JetBrains Mono', fontSize: '10.5px', color: 'var(--text-muted, #94a3b8)', textTransform: 'uppercase' }}>
+                    <div style={{ fontFamily: 'JetBrains Mono', fontSize: '10.5px', color: '#64748b', textTransform: 'uppercase' }}>
                       LUNA BARANGAY INSPECTOR
                     </div>
                     <span
@@ -1800,25 +1851,25 @@ function DiseaseMap() {
 
                   {selectedFarm ? (
                     <div>
-                      <h2 style={{ fontFamily: 'Sora', fontSize: '1.3rem', fontWeight: 800, color: '#ffffff', margin: '0 0 4px 0' }}>
+                      <h2 style={{ fontFamily: 'Sora', fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', margin: '0 0 4px 0' }}>
                         {selectedFarm.name}
                       </h2>
-                      <div style={{ fontSize: '0.84rem', color: '#38bdf8', fontWeight: 700, marginBottom: '4px' }}>
+                      <div style={{ fontSize: '0.84rem', color: '#0284c7', fontWeight: 700, marginBottom: '4px' }}>
                         {selectedFarm.barangay}, {selectedFarm.municipality}, {selectedFarm.province}
                       </div>
-                      <div style={{ fontSize: '0.76rem', color: 'var(--text-muted, #94a3b8)', marginBottom: '14px' }}>
+                      <div style={{ fontSize: '0.76rem', color: '#64748b', marginBottom: '14px' }}>
                         {selectedFarm.sector}
                       </div>
 
                       {/* INTERACTIVE BARANGAY OUTBREAK TRIGGER CONTROLS */}
                       <div className="luna-sim-control-box">
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                          <span style={{ fontSize: '11px', fontWeight: 800, color: '#fb7185', fontFamily: 'JetBrains Mono' }}>
+                          <span style={{ fontSize: '11px', fontWeight: 800, color: '#b45309', fontFamily: 'JetBrains Mono' }}>
                             DEMO: TEST INFECTION AT THIS BARANGAY
                           </span>
-                          <Sparkles size={13} color="#fb7185" />
+                          <Sparkles size={13} color="#ca8a04" />
                         </div>
-                        <div style={{ fontSize: '11.5px', color: '#94a3b8', marginTop: '3px' }}>
+                        <div style={{ fontSize: '11.5px', color: '#475569', marginTop: '3px' }}>
                           Simulate what happens if an infection breaks out in <strong>{selectedFarm.barangay}</strong>:
                         </div>
                         <div className="luna-sim-btn-row">
@@ -1851,55 +1902,55 @@ function DiseaseMap() {
 
                       {/* Detail Metrics List */}
                       <div style={{ display: 'grid', gap: '9px', marginBottom: '16px' }}>
-                        <div style={{ background: 'rgba(255,255,255,0.03)', padding: '9px 13px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-                          <small style={{ fontSize: '10px', color: 'var(--text-muted, #94a3b8)', fontFamily: 'JetBrains Mono' }}>DETECTED / MONITORED CONDITION</small>
+                        <div style={{ background: '#fffdf5', padding: '9px 13px', borderRadius: '10px', border: '1px solid #fde68a' }}>
+                          <small style={{ fontSize: '10px', color: '#64748b', fontFamily: 'JetBrains Mono' }}>DETECTED / MONITORED CONDITION</small>
                           <div style={{ fontWeight: 700, fontSize: '0.88rem', color: selectedFarm.severityColor, marginTop: '2px' }}>
                             {selectedFarm.suspectedCondition || selectedFarm.activeAlert}
                           </div>
                         </div>
 
-                        <div style={{ background: 'rgba(255,255,255,0.03)', padding: '9px 13px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-                          <small style={{ fontSize: '10px', color: 'var(--text-muted, #94a3b8)', fontFamily: 'JetBrains Mono' }}>SWINE BREED CATEGORY</small>
-                          <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#ffffff', marginTop: '2px' }}>
+                        <div style={{ background: '#fffdf5', padding: '9px 13px', borderRadius: '10px', border: '1px solid #fde68a' }}>
+                          <small style={{ fontSize: '10px', color: '#64748b', fontFamily: 'JetBrains Mono' }}>SWINE BREED CATEGORY</small>
+                          <div style={{ fontWeight: 700, fontSize: '0.88rem', color: '#0f172a', marginTop: '2px' }}>
                             {selectedFarm.breedType}
                           </div>
                         </div>
 
                         <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '9px' }}>
-                          <div style={{ background: 'rgba(255,255,255,0.03)', padding: '9px 13px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-                            <small style={{ fontSize: '10px', color: 'var(--text-muted, #94a3b8)', fontFamily: 'JetBrains Mono' }}>HERD TOTAL</small>
-                            <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#10b981', marginTop: '2px' }}>
+                          <div style={{ background: '#fffdf5', padding: '9px 13px', borderRadius: '10px', border: '1px solid #fde68a' }}>
+                            <small style={{ fontSize: '10px', color: '#64748b', fontFamily: 'JetBrains Mono' }}>HERD TOTAL</small>
+                            <div style={{ fontWeight: 800, fontSize: '1.1rem', color: '#059669', marginTop: '2px' }}>
                               {selectedFarm.pigCount} Heads
                             </div>
                           </div>
 
-                          <div style={{ background: 'rgba(255,255,255,0.03)', padding: '9px 13px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-                            <small style={{ fontSize: '10px', color: 'var(--text-muted, #94a3b8)', fontFamily: 'JetBrains Mono' }}>LUNA GPS COORDS</small>
-                            <div style={{ fontWeight: 700, fontSize: '0.78rem', color: '#ffffff', marginTop: '4px', fontFamily: 'JetBrains Mono' }}>
+                          <div style={{ background: '#fffdf5', padding: '9px 13px', borderRadius: '10px', border: '1px solid #fde68a' }}>
+                            <small style={{ fontSize: '10px', color: '#64748b', fontFamily: 'JetBrains Mono' }}>LUNA GPS COORDS</small>
+                            <div style={{ fontWeight: 700, fontSize: '0.78rem', color: '#0f172a', marginTop: '4px', fontFamily: 'JetBrains Mono' }}>
                               {selectedFarm.latitude.toFixed(4)}&deg;N, {selectedFarm.longitude.toFixed(4)}&deg;E
                             </div>
                           </div>
                         </div>
 
                         {distanceFromEpicenterKm !== null && distanceFromEpicenterKm > 0 && (
-                          <div style={{ background: 'rgba(56, 189, 248, 0.08)', padding: '9px 13px', borderRadius: '10px', border: '1px solid rgba(56, 189, 248, 0.28)' }}>
-                            <small style={{ fontSize: '10px', color: '#38bdf8', fontFamily: 'JetBrains Mono' }}>DISTANCE FROM ACTIVE OUTBREAK EPICENTER</small>
-                            <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#ffffff', marginTop: '2px' }}>
+                          <div style={{ background: '#eff6ff', padding: '9px 13px', borderRadius: '10px', border: '1px solid #bfdbfe' }}>
+                            <small style={{ fontSize: '10px', color: '#0369a1', fontFamily: 'JetBrains Mono' }}>DISTANCE FROM ACTIVE OUTBREAK EPICENTER</small>
+                            <div style={{ fontWeight: 800, fontSize: '0.92rem', color: '#0f172a', marginTop: '2px' }}>
                               {distanceFromEpicenterKm.toFixed(2)} km from {activeEpicenter?.barangay}
                             </div>
                           </div>
                         )}
 
-                        <div style={{ background: 'rgba(255,255,255,0.03)', padding: '9px 13px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-                          <small style={{ fontSize: '10px', color: 'var(--text-muted, #94a3b8)', fontFamily: 'JetBrains Mono' }}>LGU &amp; PROVINCIAL AUTHORITY</small>
-                          <div style={{ fontWeight: 700, fontSize: '0.84rem', color: '#38bdf8', marginTop: '2px' }}>
+                        <div style={{ background: '#fffdf5', padding: '9px 13px', borderRadius: '10px', border: '1px solid #fde68a' }}>
+                          <small style={{ fontSize: '10px', color: '#64748b', fontFamily: 'JetBrains Mono' }}>LGU &amp; PROVINCIAL AUTHORITY</small>
+                          <div style={{ fontWeight: 700, fontSize: '0.84rem', color: '#0284c7', marginTop: '2px' }}>
                             {selectedFarm.nearestPvo}
                           </div>
                         </div>
 
-                        <div style={{ background: 'rgba(255,255,255,0.03)', padding: '9px 13px', borderRadius: '10px', border: '1px solid rgba(255,255,255,0.06)' }}>
-                          <small style={{ fontSize: '10px', color: 'var(--text-muted, #94a3b8)', fontFamily: 'JetBrains Mono' }}>RAISER &amp; CONTACT</small>
-                          <div style={{ fontWeight: 700, fontSize: '0.84rem', color: '#ffffff', marginTop: '2px' }}>
+                        <div style={{ background: '#fffdf5', padding: '9px 13px', borderRadius: '10px', border: '1px solid #fde68a' }}>
+                          <small style={{ fontSize: '10px', color: '#64748b', fontFamily: 'JetBrains Mono' }}>RAISER &amp; CONTACT</small>
+                          <div style={{ fontWeight: 700, fontSize: '0.84rem', color: '#0f172a', marginTop: '2px' }}>
                             {selectedFarm.owner} &bull; {selectedFarm.contact}
                           </div>
                         </div>
@@ -1911,20 +1962,15 @@ function DiseaseMap() {
                           borderRadius: '12px',
                           padding: '12px 14px',
                           marginBottom: '16px',
-                          background: selectedFarm.status.includes('Red')
-                            ? 'rgba(244, 63, 94, 0.12)'
-                            : 'rgba(6, 182, 212, 0.1)',
-                          border: `1px solid ${selectedFarm.status.includes('Red')
-                            ? 'rgba(244, 63, 94, 0.35)'
-                            : 'rgba(6, 182, 212, 0.3)'
-                            }`,
+                          background: selectedFarm.status.includes('Red') ? '#fef2f2' : '#eff6ff',
+                          border: `1px solid ${selectedFarm.status.includes('Red') ? '#fecaca' : '#bfdbfe'}`,
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '5px' }}>
                           <ShieldAlert size={15} color={selectedFarm.severityColor} />
-                          <strong style={{ fontSize: '0.82rem', color: '#ffffff' }}>Mandated LGU Luna Biosecurity Action:</strong>
+                          <strong style={{ fontSize: '0.82rem', color: '#0f172a' }}>Mandated LGU Luna Biosecurity Action:</strong>
                         </div>
-                        <p style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94a3b8)', lineHeight: 1.45, margin: 0 }}>
+                        <p style={{ fontSize: '0.78rem', color: '#475569', lineHeight: 1.45, margin: 0 }}>
                           {selectedFarm.status.includes('Red')
                             ? 'CRITICAL RED ZONE (0-1 KM): Complete barangay pen lockdown. No live pig movement across Luna borders. 24/7 MAO Luna & OPVet La Union checkpoint active. Apply 2% Virkon S & slaked lime.'
                             : selectedFarm.status.includes('Pink')
@@ -1945,7 +1991,9 @@ function DiseaseMap() {
                             width: '100%',
                             justifyContent: 'center',
                             padding: '11px',
-                            background: 'linear-gradient(135deg, #f43f5e, #be123c)',
+                            background: 'linear-gradient(135deg, #dc2626, #b91c1c)',
+                            border: '1px solid #991b1b',
+                            color: '#ffffff',
                           }}
                         >
                           <Send size={15} />
@@ -1976,14 +2024,14 @@ function DiseaseMap() {
               <div className="luna-barangay-directory">
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '10px' }}>
                   <div>
-                    <div style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: '#06b6d4', fontWeight: 700 }}>
+                    <div style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: '#0284c7', fontWeight: 700 }}>
                       LUNA, LA UNION FIELD MONITORING SITES (8 MONITORED BARANGAYS)
                     </div>
-                    <h3 style={{ margin: '4px 0 0 0', fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 800, color: '#ffffff' }}>
+                    <h3 style={{ margin: '4px 0 0 0', fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
                       Click Any Barangay to Inspect or Simulate an Infection
                     </h3>
                   </div>
-                  <span style={{ fontSize: '12px', color: '#94a3b8' }}>
+                  <span style={{ fontSize: '12px', color: '#475569' }}>
                     Showing {filteredFarms.length} of {farms.length} Barangays in Luna, La Union
                   </span>
                 </div>
@@ -1998,7 +2046,7 @@ function DiseaseMap() {
                         onClick={() => setSelectedFarm(farm)}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '6px' }}>
-                          <span style={{ fontSize: '12.5px', fontWeight: 800, color: '#ffffff' }}>
+                          <span style={{ fontSize: '12.5px', fontWeight: 800, color: '#0f172a' }}>
                             {farm.barangay}
                           </span>
                           <span
@@ -2011,8 +2059,8 @@ function DiseaseMap() {
                             }}
                           />
                         </div>
-                        <div style={{ fontSize: '11.5px', color: '#cbd5e1', fontWeight: 600 }}>{farm.name}</div>
-                        <div style={{ fontSize: '11px', color: '#94a3b8' }}>
+                        <div style={{ fontSize: '11.5px', color: '#334155', fontWeight: 600 }}>{farm.name}</div>
+                        <div style={{ fontSize: '11px', color: '#64748b' }}>
                           {farm.pigCount} Heads &bull; {farm.breedType.split('(')[0].trim()}
                         </div>
                         <div
@@ -2035,17 +2083,66 @@ function DiseaseMap() {
           </section>
         )}
 
+        {/* ── TAB: PIG & OWNER INVENTORY REGISTRY (MODULE 2) ── */}
+        {activeTab === 'inventory' && (
+          <section className="mk-section" style={{ paddingTop: '8px' }}>
+            <div className="container-pro">
+              <PigInventoryPanel
+                owners={ownersPayload.owners || []}
+                totals={ownersPayload.totals || {}}
+                cctvSyncLog={ownersPayload.cctvSyncLog || []}
+                scopedNote={ownersPayload.scopedNote || ''}
+                selectedBarangay={selectedBarangayFilter}
+                onBarangayChange={setSelectedBarangayFilter}
+                onRefresh={loadSurveillanceModules}
+              />
+            </div>
+          </section>
+        )}
+
+        {/* ── TAB: BARANGAY PIGGERY STATISTICS & CHECKPOINTS (MODULE 4) ── */}
+        {activeTab === 'barangays' && (
+          <section className="mk-section" style={{ paddingTop: '8px' }}>
+            <div className="container-pro">
+              <BarangayStatisticsPanel
+                barangays={barangaysPayload.barangays || []}
+                citySummary={barangaysPayload.citySummary || {}}
+                checkpoints={barangaysPayload.checkpoints || []}
+                onSelectBarangayFilter={(barangayName) => {
+                  setSelectedBarangayFilter(barangayName)
+                  setActiveTab('map')
+                }}
+                onRefresh={loadSurveillanceModules}
+              />
+            </div>
+          </section>
+        )}
+
+        {/* ── TAB: PIGIFY LOCAL DB & DUAL ANNOTATIONS EXPLORER (MODULE 6) ── */}
+        {activeTab === 'dataset' && (
+          <section className="mk-section" style={{ paddingTop: '8px' }}>
+            <div className="container-pro">
+              <DatasetExplorerPanel
+                records={datasetPayload.records || []}
+                summary={datasetPayload.summary || {}}
+                onRefresh={loadSurveillanceModules}
+              />
+            </div>
+          </section>
+        )}
+
         {/* ── 3. TAB: RESPONSIBILITY CHAIN & REPORTING HIERARCHY ── */}
         {activeTab === 'roles' && (
           <section className="mk-section" style={{ paddingTop: '10px' }}>
             <div className="container-pro">
               <div
                 style={{
-                  background: 'var(--surface-card, rgba(13, 19, 32, 0.9))',
-                  border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
+                  background: '#ffffff',
+                  border: '1px solid #fde68a',
                   borderRadius: '24px',
                   padding: '32px',
                   marginBottom: '30px',
+                  boxShadow: '0 10px 28px rgba(15, 23, 42, 0.06)',
                 }}
               >
                 <div style={{ maxWidth: '780px', marginBottom: '28px' }}>
@@ -2053,10 +2150,10 @@ function DiseaseMap() {
                     <span className="mk-kicker-dot" />
                     <span>EPIDEMIOLOGY GOVERNANCE &bull; LUNA, LA UNION &amp; BAI PROTOCOL</span>
                   </div>
-                  <h2 style={{ fontFamily: 'Sora', fontSize: '1.8rem', fontWeight: 800, color: '#ffffff', margin: '8px 0 12px 0' }}>
+                  <h2 style={{ fontFamily: 'Sora', fontSize: '1.8rem', fontWeight: 800, color: '#0f172a', margin: '8px 0 12px 0' }}>
                     Who is Responsible for Checking and Reporting ASF Spread in Luna, La Union?
                   </h2>
-                  <p style={{ color: 'var(--text-muted, #94a3b8)', lineHeight: 1.6, fontSize: '0.95rem' }}>
+                  <p style={{ color: '#475569', lineHeight: 1.6, fontSize: '0.95rem' }}>
                     In accordance with Department of Agriculture Administrative Order No. 22 and the National <em>Bantay ASF sa Barangay (BABay ASF)</em> Program implemented in La Union,
                     disease detection, verification, and contagion containment follow a strict 5-tier chain of command:
                   </p>
@@ -2069,8 +2166,8 @@ function DiseaseMap() {
                       key={tier.tier}
                       style={{
                         borderRadius: '16px',
-                        background: 'rgba(255, 255, 255, 0.02)',
-                        border: `1px solid ${tier.color}35`,
+                        background: '#fffdf5',
+                        border: `1px solid ${tier.color}40`,
                         padding: '20px 24px',
                         position: 'relative',
                         display: 'grid',
@@ -2095,17 +2192,17 @@ function DiseaseMap() {
                         >
                           TIER {tier.tier} &bull; {tier.badge}
                         </span>
-                        <h4 style={{ fontFamily: 'Sora', fontSize: '1.05rem', fontWeight: 700, color: '#ffffff', margin: '0 0 4px 0' }}>
+                        <h4 style={{ fontFamily: 'Sora', fontSize: '1.05rem', fontWeight: 700, color: '#0f172a', margin: '0 0 4px 0' }}>
                           {tier.roleTitle}
                         </h4>
-                        <small style={{ color: 'var(--text-muted, #94a3b8)', fontSize: '0.8rem' }}>{tier.designation}</small>
+                        <small style={{ color: '#64748b', fontSize: '0.8rem' }}>{tier.designation}</small>
                       </div>
 
                       <div>
                         <div style={{ fontWeight: 700, fontSize: '0.84rem', color: tier.color, marginBottom: '8px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                           Core Responsibilities &amp; Verification Duties:
                         </div>
-                        <ul style={{ margin: 0, paddingLeft: '18px', color: 'var(--text-muted, #94a3b8)', fontSize: '0.88rem', lineHeight: 1.6 }}>
+                        <ul style={{ margin: 0, paddingLeft: '18px', color: '#334155', fontSize: '0.88rem', lineHeight: 1.6 }}>
                           {tier.responsibilities.map((resp, i) => (
                             <li key={i} style={{ marginBottom: '6px' }}>
                               {resp}
@@ -2123,16 +2220,16 @@ function DiseaseMap() {
                     marginTop: '24px',
                     padding: '16px 20px',
                     borderRadius: '14px',
-                    background: 'rgba(244, 63, 94, 0.08)',
-                    border: '1px solid rgba(244, 63, 94, 0.3)',
+                    background: '#fef2f2',
+                    border: '1px solid #fecaca',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '12px',
                   }}
                 >
-                  <Award size={22} color="#f43f5e" style={{ flexShrink: 0 }} />
-                  <p style={{ margin: 0, fontSize: '0.85rem', color: 'var(--text-muted, #94a3b8)', lineHeight: 1.5 }}>
-                    <strong style={{ color: '#ffffff' }}>Epidemiological Protocol (Luna, La Union):</strong> The <strong>Municipal Agriculture Office (MAO Luna)</strong> and the <strong>Office of the Provincial Veterinarian (OPVet La Union)</strong> are the primary statutory bodies responsible for on-ground epidemiological checking and testing of whether ASF is contagious and spreading across barangays. The <strong>Bureau of Animal Industry (BAI / DA-RFO I)</strong> provides confirmatory RT-PCR diagnostics, while the <strong>Luna Backyard Farmer</strong> acts as the first observer using Pigify.
+                  <Award size={22} color="#dc2626" style={{ flexShrink: 0 }} />
+                  <p style={{ margin: 0, fontSize: '0.85rem', color: '#7f1d1d', lineHeight: 1.5 }}>
+                    <strong style={{ color: '#0f172a' }}>Epidemiological Protocol (Luna, La Union):</strong> The <strong>Municipal Agriculture Office (MAO Luna)</strong> and the <strong>Office of the Provincial Veterinarian (OPVet La Union)</strong> are the primary statutory bodies responsible for on-ground epidemiological checking and testing of whether ASF is contagious and spreading across barangays. The <strong>Bureau of Animal Industry (BAI / DA-RFO I)</strong> provides confirmatory RT-PCR diagnostics, while the <strong>Luna Backyard Farmer</strong> acts as the first observer using Pigify.
                   </p>
                 </div>
               </div>
@@ -2146,11 +2243,12 @@ function DiseaseMap() {
             <div className="container-pro">
               <div
                 style={{
-                  background: 'var(--surface-card, rgba(13, 19, 32, 0.9))',
-                  border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
+                  background: '#ffffff',
+                  border: '1px solid #fde68a',
                   borderRadius: '24px',
                   padding: '32px',
                   marginBottom: '30px',
+                  boxShadow: '0 10px 28px rgba(15, 23, 42, 0.06)',
                 }}
               >
                 <div style={{ maxWidth: '800px', marginBottom: '28px' }}>
@@ -2158,10 +2256,10 @@ function DiseaseMap() {
                     <span className="mk-kicker-dot" />
                     <span>CARE &amp; ISOLATION &bull; LUNA BACKYARD SWINE GUIDELINES</span>
                   </div>
-                  <h2 style={{ fontFamily: 'Sora', fontSize: '1.8rem', fontWeight: 800, color: '#ffffff', margin: '8px 0 12px 0' }}>
+                  <h2 style={{ fontFamily: 'Sora', fontSize: '1.8rem', fontWeight: 800, color: '#0f172a', margin: '8px 0 12px 0' }}>
                     What Should Be Done When a Pig Shows Signs of Illness?
                   </h2>
-                  <p style={{ color: 'var(--text-muted, #94a3b8)', lineHeight: 1.6, fontSize: '0.95rem' }}>
+                  <p style={{ color: '#475569', lineHeight: 1.6, fontSize: '0.95rem' }}>
                     Immediate actions must focus on stopping disease transmission to healthy herd members, applying chemical virucidal disinfection,
                     and logging the incident with MAO Luna and OPVet La Union. Follow this standard 5-step containment protocol:
                   </p>
@@ -2174,8 +2272,8 @@ function DiseaseMap() {
                       key={st.step}
                       style={{
                         borderRadius: '16px',
-                        background: 'rgba(255, 255, 255, 0.02)',
-                        border: '1px solid rgba(255, 255, 255, 0.08)',
+                        background: '#fffdf5',
+                        border: '1px solid #fde68a',
                         padding: '24px',
                       }}
                     >
@@ -2186,8 +2284,9 @@ function DiseaseMap() {
                               width: '28px',
                               height: '28px',
                               borderRadius: '50%',
-                              background: 'var(--accent-rose, #f43f5e)',
-                              color: '#ffffff',
+                              background: '#facc15',
+                              color: '#0f172a',
+                              border: '1px solid #eab308',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
@@ -2198,11 +2297,11 @@ function DiseaseMap() {
                           >
                             {st.step}
                           </span>
-                          <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 700, color: '#ffffff' }}>
+                          <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 700, color: '#0f172a' }}>
                             {st.title}
                           </h3>
                         </div>
-                        <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: '#06b6d4', fontWeight: 700 }}>
+                        <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: '#0284c7', fontWeight: 700 }}>
                           {st.tag}
                         </span>
                       </div>
@@ -2213,33 +2312,33 @@ function DiseaseMap() {
                             <div
                               key={idx}
                               style={{
-                                background: 'rgba(255,255,255,0.03)',
+                                background: '#ffffff',
                                 borderRadius: '12px',
                                 padding: '14px 18px',
-                                border: '1px solid rgba(255,255,255,0.06)',
+                                border: '1px solid #fde68a',
                               }}
                             >
                               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
-                                <strong style={{ color: '#10b981', fontSize: '0.98rem' }}>{ag.name}</strong>
-                                <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: '#f59e0b', fontWeight: 700 }}>
+                                <strong style={{ color: '#059669', fontSize: '0.98rem' }}>{ag.name}</strong>
+                                <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: '#b45309', fontWeight: 700 }}>
                                   Contact: {ag.contactTime}
                                 </span>
                               </div>
-                              <div style={{ fontSize: '0.86rem', color: '#ffffff', marginBottom: '4px' }}>
-                                <span style={{ color: 'var(--text-muted, #94a3b8)' }}>Mixing Ratio: </span>
+                              <div style={{ fontSize: '0.86rem', color: '#0f172a', marginBottom: '4px' }}>
+                                <span style={{ color: '#64748b' }}>Mixing Ratio: </span>
                                 <strong>{ag.ratio}</strong>
                               </div>
-                              <div style={{ fontSize: '0.82rem', color: 'var(--text-muted, #94a3b8)', marginBottom: '4px' }}>
+                              <div style={{ fontSize: '0.82rem', color: '#475569', marginBottom: '4px' }}>
                                 <span>Target Diseases: </span> {ag.target}
                               </div>
-                              <div style={{ fontSize: '0.8rem', color: 'var(--text-muted, #94a3b8)', fontStyle: 'italic' }}>
+                              <div style={{ fontSize: '0.8rem', color: '#64748b', fontStyle: 'italic' }}>
                                 {ag.instructions}
                               </div>
                             </div>
                           ))}
                         </div>
                       ) : (
-                        <ul style={{ margin: 0, paddingLeft: '20px', color: 'var(--text-muted, #94a3b8)', fontSize: '0.9rem', lineHeight: 1.6 }}>
+                        <ul style={{ margin: 0, paddingLeft: '20px', color: '#334155', fontSize: '0.9rem', lineHeight: 1.6 }}>
                           {st.actions.map((act, i) => (
                             <li key={i} style={{ marginBottom: '8px' }}>
                               {act}
@@ -2262,8 +2361,8 @@ function DiseaseMap() {
               position: 'fixed',
               inset: 0,
               zIndex: 9999,
-              background: 'rgba(3, 7, 18, 0.85)',
-              backdropFilter: 'blur(8px)',
+              background: 'rgba(15, 23, 42, 0.55)',
+              backdropFilter: 'blur(6px)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -2272,22 +2371,22 @@ function DiseaseMap() {
           >
             <div
               style={{
-                background: 'var(--surface-card, #0d1320)',
-                border: '1px solid rgba(244, 63, 94, 0.4)',
+                background: '#ffffff',
+                border: '1px solid #fde68a',
                 borderRadius: '24px',
                 width: '100%',
                 maxWidth: '680px',
                 maxHeight: '90vh',
                 overflowY: 'auto',
                 padding: '30px',
-                boxShadow: '0 25px 60px rgba(0, 0, 0, 0.6)',
+                boxShadow: '0 24px 60px rgba(15, 23, 42, 0.22)',
                 position: 'relative',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                  <ShieldAlert size={22} color="#f43f5e" />
-                  <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 800, color: '#ffffff' }}>
+                  <ShieldAlert size={22} color="#dc2626" />
+                  <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
                     MAO Luna &amp; OPVet La Union Incident Dispatch
                   </h3>
                 </div>
@@ -2300,7 +2399,7 @@ function DiseaseMap() {
                   style={{
                     background: 'transparent',
                     border: 'none',
-                    color: 'var(--text-muted, #94a3b8)',
+                    color: '#64748b',
                     fontSize: '1.2rem',
                     cursor: 'pointer',
                   }}
@@ -2316,17 +2415,17 @@ function DiseaseMap() {
                       width: '64px',
                       height: '64px',
                       borderRadius: '50%',
-                      background: 'rgba(16, 185, 129, 0.15)',
-                      border: '1px solid rgba(16, 185, 129, 0.4)',
+                      background: '#ecfdf5',
+                      border: '1px solid #a7f3d0',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
                       margin: '0 auto 16px auto',
                     }}
                   >
-                    <CheckCircle2 size={36} color="#10b981" />
+                    <CheckCircle2 size={36} color="#059669" />
                   </div>
-                  <h4 style={{ fontFamily: 'Sora', fontSize: '1.3rem', fontWeight: 800, color: '#ffffff', marginBottom: '8px' }}>
+                  <h4 style={{ fontFamily: 'Sora', fontSize: '1.3rem', fontWeight: 800, color: '#0f172a', marginBottom: '8px' }}>
                     Official Incident Dispatched
                   </h4>
                   <div
@@ -2334,8 +2433,9 @@ function DiseaseMap() {
                       fontFamily: 'JetBrains Mono',
                       fontSize: '1.05rem',
                       fontWeight: 800,
-                      color: '#06b6d4',
-                      background: 'rgba(6, 182, 212, 0.1)',
+                      color: '#0369a1',
+                      background: '#eff6ff',
+                      border: '1px solid #bfdbfe',
                       padding: '8px 16px',
                       borderRadius: '8px',
                       display: 'inline-block',
@@ -2344,19 +2444,19 @@ function DiseaseMap() {
                   >
                     REF: {dispatchedConfirmation.incidentRef}
                   </div>
-                  <p style={{ color: 'var(--text-muted, #94a3b8)', fontSize: '0.9rem', lineHeight: 1.6, maxWidth: '500px', margin: '0 auto 20px auto' }}>
+                  <p style={{ color: '#475569', fontSize: '0.9rem', lineHeight: 1.6, maxWidth: '500px', margin: '0 auto 20px auto' }}>
                     Your emergency notice for <strong>{reportForm.barangay}, {reportForm.municipality}, {reportForm.province}</strong> has been logged into the surveillance queue of <strong>MAO Luna</strong> and <strong>OPVet La Union</strong>.
                     A Barangay Biosecurity Officer (BBO) and municipal livestock inspector will be deployed for clinical verification.
                   </p>
 
-                  <div style={{ background: 'rgba(255,255,255,0.03)', padding: '16px', borderRadius: '12px', textAlign: 'left', marginBottom: '24px' }}>
-                    <div style={{ fontSize: '0.84rem', color: '#ffffff', fontWeight: 700, marginBottom: '6px' }}>
+                  <div style={{ background: '#fffdf5', border: '1px solid #fde68a', padding: '16px', borderRadius: '12px', textAlign: 'left', marginBottom: '24px' }}>
+                    <div style={{ fontSize: '0.84rem', color: '#0f172a', fontWeight: 700, marginBottom: '6px' }}>
                       MAO Luna &amp; OPVet La Union Emergency Hotlines:
                     </div>
-                    <div style={{ fontFamily: 'JetBrains Mono', color: '#38bdf8', fontSize: '0.95rem' }}>
+                    <div style={{ fontFamily: 'JetBrains Mono', color: '#0284c7', fontSize: '0.95rem', fontWeight: 700 }}>
                       (072) 607-1124 &bull; 0917-842-5510 &bull; (072) 242-5550
                     </div>
-                    <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94a3b8)', marginTop: '4px' }}>
+                    <div style={{ fontSize: '0.78rem', color: '#64748b', marginTop: '4px' }}>
                       Reference Form: BAI Swine Disease Incident Notice (Form 1 - Region I)
                     </div>
                   </div>
@@ -2375,13 +2475,13 @@ function DiseaseMap() {
                 </div>
               ) : (
                 <form onSubmit={handleSubmitPvoReport} style={{ display: 'grid', gap: '14px' }}>
-                  <div style={{ fontSize: '0.84rem', color: 'var(--text-muted, #94a3b8)', lineHeight: 1.5 }}>
+                  <div style={{ fontSize: '0.84rem', color: '#475569', lineHeight: 1.5 }}>
                     Generate an official BAI Form 1 incident transmission directly to the <strong>Municipal Agriculture Office (MAO Luna)</strong> and <strong>OPVet La Union</strong> upon suspecting African Swine Fever (ASF) or contagious swine illness.
                   </div>
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '12px' }}>
                     <div>
-                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', marginBottom: '6px', display: 'block' }}>
+                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '6px', display: 'block' }}>
                         Farm Name / Pen Site
                       </label>
                       <input
@@ -2394,7 +2494,7 @@ function DiseaseMap() {
                       />
                     </div>
                     <div>
-                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', marginBottom: '6px', display: 'block' }}>
+                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '6px', display: 'block' }}>
                         Owner / Raiser Name
                       </label>
                       <input
@@ -2410,7 +2510,7 @@ function DiseaseMap() {
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px' }}>
                     <div>
-                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', marginBottom: '6px', display: 'block' }}>
+                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '6px', display: 'block' }}>
                         Province
                       </label>
                       <select
@@ -2426,7 +2526,7 @@ function DiseaseMap() {
                       </select>
                     </div>
                     <div>
-                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', marginBottom: '6px', display: 'block' }}>
+                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '6px', display: 'block' }}>
                         Municipality
                       </label>
                       <input
@@ -2439,7 +2539,7 @@ function DiseaseMap() {
                       />
                     </div>
                     <div>
-                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', marginBottom: '6px', display: 'block' }}>
+                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '6px', display: 'block' }}>
                         Barangay in Luna
                       </label>
                       <input
@@ -2455,7 +2555,7 @@ function DiseaseMap() {
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1.2fr 1fr', gap: '12px' }}>
                     <div>
-                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', marginBottom: '6px', display: 'block' }}>
+                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '6px', display: 'block' }}>
                         Swine Breed Category
                       </label>
                       <select
@@ -2470,7 +2570,7 @@ function DiseaseMap() {
                       </select>
                     </div>
                     <div>
-                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', marginBottom: '6px', display: 'block' }}>
+                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '6px', display: 'block' }}>
                         Contact Phone
                       </label>
                       <input
@@ -2486,7 +2586,7 @@ function DiseaseMap() {
 
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr 1fr', gap: '12px' }}>
                     <div>
-                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', marginBottom: '6px', display: 'block' }}>
+                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '6px', display: 'block' }}>
                         Total Herd
                       </label>
                       <input
@@ -2498,7 +2598,7 @@ function DiseaseMap() {
                       />
                     </div>
                     <div>
-                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', marginBottom: '6px', display: 'block' }}>
+                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '6px', display: 'block' }}>
                         Sick Pigs
                       </label>
                       <input
@@ -2510,7 +2610,7 @@ function DiseaseMap() {
                       />
                     </div>
                     <div>
-                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', marginBottom: '6px', display: 'block' }}>
+                      <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '6px', display: 'block' }}>
                         Dead Pigs
                       </label>
                       <input
@@ -2524,7 +2624,7 @@ function DiseaseMap() {
                   </div>
 
                   <div>
-                    <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', marginBottom: '6px', display: 'block' }}>
+                    <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '6px', display: 'block' }}>
                       Clinical Symptoms Observed
                     </label>
                     <textarea
@@ -2553,7 +2653,9 @@ function DiseaseMap() {
                       style={{
                         flex: 2,
                         justifyContent: 'center',
-                        background: 'linear-gradient(135deg, #f43f5e, #be123c)',
+                        background: 'linear-gradient(135deg, #dc2626, #b91c1c)',
+                        border: '1px solid #991b1b',
+                        color: '#ffffff',
                       }}
                     >
                       {submittingReport ? (
@@ -2577,8 +2679,8 @@ function DiseaseMap() {
       </main>
 
       <footer className="lp-footer" style={{ marginTop: '40px' }}>
-        <div className="container-pro" style={{ textAlign: 'center', color: 'var(--text-muted, #94a3b8)' }}>
-          <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main, #ffffff)', marginBottom: '6px' }}>{BRAND_NAME}</div>
+        <div className="container-pro" style={{ textAlign: 'center', color: '#475569' }}>
+          <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '6px' }}>{BRAND_NAME}</div>
           <div style={{ fontSize: '0.85rem' }}>
             Luna, La Union Swine Disease Surveillance &bull; MAO Luna &amp; OPVet La Union Incident Dispatcher &bull; BABay ASF
           </div>

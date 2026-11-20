@@ -41,6 +41,7 @@ import {
   Wifi,
 } from 'lucide-react'
 import UserHeader from '../components/user/UserHeader'
+import CctvSurveillanceHub from '../components/user/CctvSurveillanceHub'
 import SwineScanTelemetrySuite, {
   SWINE_ANATOMICAL_ZONES,
   formatExactScanDateTime,
@@ -893,10 +894,10 @@ function AiAnalysis() {
               <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#10b981', background: 'rgba(16,185,129,0.12)', border: '1px solid rgba(16,185,129,0.3)', borderRadius: '999px', padding: '5px 12px' }}>
                 Native Pig Melanin Calibrated
               </span>
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#06b6d4', background: 'rgba(6,182,212,0.12)', border: '1px solid rgba(6,182,212,0.3)', borderRadius: '999px', padding: '5px 12px' }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#0369a1', background: '#eff6ff', border: '1px solid #bfdbfe', borderRadius: '999px', padding: '5px 12px' }}>
                 Symptom Checklist &amp; Observation
               </span>
-              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#f43f5e', background: 'rgba(244,63,94,0.12)', border: '1px solid rgba(244,63,94,0.3)', borderRadius: '999px', padding: '5px 12px' }}>
+              <span style={{ fontSize: '0.78rem', fontWeight: 700, color: '#b45309', background: '#fef9c3', border: '1px solid #fde047', borderRadius: '999px', padding: '5px 12px' }}>
                 Veterinary Contact &amp; Referral
               </span>
               <Link
@@ -904,9 +905,9 @@ function AiAnalysis() {
                 style={{
                   fontSize: '0.78rem',
                   fontWeight: 700,
-                  color: '#38bdf8',
-                  background: 'rgba(56,189,248,0.12)',
-                  border: '1px solid rgba(56,189,248,0.3)',
+                  color: '#047857',
+                  background: '#ecfdf5',
+                  border: '1px solid #a7f3d0',
                   borderRadius: '999px',
                   padding: '5px 12px',
                   textDecoration: 'none',
@@ -923,14 +924,19 @@ function AiAnalysis() {
         </section>
 
         {/* ================================================================
+            1B. MULTI-CAMERA CCTV BYTETRACK & TWO-STAGE ASF VALIDATION HUB
+            ================================================================ */}
+        <CctvSurveillanceHub />
+
+        {/* ================================================================
             2. SCANNER WORKSPACE GRID
             ================================================================ */}
         <section className="mk-section" style={{ paddingTop: '10px' }}>
           <div className="container-pro">
             <div
+              className="ai-scanner-split-grid"
               style={{
                 display: 'grid',
-                gridTemplateColumns: 'minmax(340px, 1.05fr) minmax(320px, 0.95fr)',
                 gap: '24px',
                 alignItems: 'start',
               }}
@@ -940,10 +946,10 @@ function AiAnalysis() {
                 style={{
                   position: 'relative',
                   borderRadius: '24px',
-                  background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                  border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
+                  background: '#ffffff',
+                  border: '1px solid #fde68a',
                   padding: '28px',
-                  boxShadow: 'var(--shadow-card, 0 20px 50px rgba(0, 0, 0, 0.3))',
+                  boxShadow: '0 10px 28px rgba(15, 23, 42, 0.06)',
                 }}
               >
                 <div className="lp-card-reticle top-left" />
@@ -952,8 +958,8 @@ function AiAnalysis() {
                 {/* Header & Acquisition Mode Switcher */}
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '8px' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                    <ScanLine size={18} color="var(--accent-rose, #f43f5e)" />
-                    <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>
+                    <ScanLine size={18} color="#ca8a04" />
+                    <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 700, color: '#0f172a' }}>
                       Swine Dermal Optical Acquisition
                     </h3>
                   </div>
@@ -964,7 +970,7 @@ function AiAnalysis() {
                       style={{
                         background: 'transparent',
                         border: 'none',
-                        color: 'var(--accent-rose, #f43f5e)',
+                        color: '#dc2626',
                         fontSize: '0.82rem',
                         fontWeight: 700,
                         cursor: 'pointer',
@@ -979,12 +985,13 @@ function AiAnalysis() {
                 <div
                   style={{
                     display: 'flex',
-                    background: 'rgba(255, 255, 255, 0.04)',
+                    background: '#fffdf5',
                     padding: '4px',
                     borderRadius: '12px',
                     marginBottom: '18px',
-                    border: '1px solid rgba(255, 255, 255, 0.08)',
+                    border: '1px solid #fde68a',
                     gap: '4px',
+                    flexWrap: 'wrap',
                   }}
                 >
                   <button
@@ -995,6 +1002,7 @@ function AiAnalysis() {
                     }}
                     style={{
                       flex: 1,
+                      minWidth: '170px',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -1002,21 +1010,21 @@ function AiAnalysis() {
                       padding: '10px 14px',
                       borderRadius: '8px',
                       border: 'none',
-                      background: acquisitionMode === 'raspi' ? 'linear-gradient(135deg, #f43f5e, #be123c)' : 'transparent',
-                      color: '#ffffff',
+                      background: acquisitionMode === 'raspi' ? 'linear-gradient(135deg, #facc15, #eab308)' : 'transparent',
+                      color: acquisitionMode === 'raspi' ? '#0f172a' : '#475569',
                       fontWeight: 700,
                       fontSize: '0.85rem',
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
-                      boxShadow: acquisitionMode === 'raspi' ? '0 4px 14px rgba(244, 63, 94, 0.35)' : 'none',
+                      boxShadow: acquisitionMode === 'raspi' ? '0 4px 12px rgba(234, 179, 8, 0.25)' : 'none',
                     }}
                   >
                     <span>🍓 Raspberry Pi 5 Edge Cam</span>
                     <span
                       style={{
                         fontSize: '10px',
-                        background: acquisitionMode === 'raspi' ? 'rgba(0, 0, 0, 0.3)' : 'rgba(244, 63, 94, 0.2)',
-                        color: acquisitionMode === 'raspi' ? '#ffffff' : '#fb7185',
+                        background: acquisitionMode === 'raspi' ? 'rgba(15, 23, 42, 0.12)' : '#fef9c3',
+                        color: acquisitionMode === 'raspi' ? '#0f172a' : '#854d0e',
                         padding: '2px 6px',
                         borderRadius: '999px',
                         fontWeight: 800,
@@ -1031,6 +1039,7 @@ function AiAnalysis() {
                     onClick={() => setAcquisitionMode('upload')}
                     style={{
                       flex: 1,
+                      minWidth: '150px',
                       display: 'flex',
                       alignItems: 'center',
                       justifyContent: 'center',
@@ -1038,12 +1047,13 @@ function AiAnalysis() {
                       padding: '10px 14px',
                       borderRadius: '8px',
                       border: 'none',
-                      background: acquisitionMode === 'upload' ? 'rgba(255, 255, 255, 0.12)' : 'transparent',
-                      color: acquisitionMode === 'upload' ? '#ffffff' : 'var(--text-muted, #94a3b8)',
+                      background: acquisitionMode === 'upload' ? 'linear-gradient(135deg, #0ea5e9, #0284c7)' : 'transparent',
+                      color: acquisitionMode === 'upload' ? '#ffffff' : '#475569',
                       fontWeight: 700,
                       fontSize: '0.85rem',
                       cursor: 'pointer',
                       transition: 'all 0.2s ease',
+                      boxShadow: acquisitionMode === 'upload' ? '0 4px 14px rgba(14, 165, 233, 0.25)' : 'none',
                     }}
                   >
                     <UploadCloud size={16} />
@@ -1057,8 +1067,8 @@ function AiAnalysis() {
                     {/* Edge Telemetry Status Bar */}
                     <div
                       style={{
-                        background: 'rgba(10, 15, 28, 0.85)',
-                        border: '1px solid rgba(16, 185, 129, 0.3)',
+                        background: '#fffdf5',
+                        border: '1px solid #fde68a',
                         borderRadius: '14px',
                         padding: '12px 16px',
                         display: 'flex',
@@ -1074,11 +1084,11 @@ function AiAnalysis() {
                               width: '8px',
                               height: '8px',
                               borderRadius: '50%',
-                              backgroundColor: raspiConnected ? '#10b981' : '#f43f5e',
-                              boxShadow: raspiConnected ? '0 0 8px #10b981' : 'none',
+                              backgroundColor: raspiConnected ? '#059669' : '#dc2626',
+                              boxShadow: raspiConnected ? '0 0 8px rgba(5, 150, 105, 0.4)' : 'none',
                             }}
                           />
-                          <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#ffffff' }}>
+                          <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#0f172a' }}>
                             Raspberry Pi 5 Node &bull; {raspiConnected ? 'ONLINE (1080p @ 30FPS)' : 'STANDBY'}
                           </span>
                         </div>
@@ -1089,9 +1099,9 @@ function AiAnalysis() {
                             onClick={testRaspiConnection}
                             title="Ping Raspberry Pi 5 Edge Node"
                             style={{
-                              background: 'rgba(255, 255, 255, 0.06)',
-                              border: '1px solid rgba(255, 255, 255, 0.15)',
-                              color: 'var(--text-main, #ffffff)',
+                              background: '#ffffff',
+                              border: '1px solid #fde68a',
+                              color: '#0f172a',
                               padding: '4px 8px',
                               borderRadius: '6px',
                               fontSize: '11px',
@@ -1102,7 +1112,7 @@ function AiAnalysis() {
                               gap: '4px',
                             }}
                           >
-                            <Radio size={12} color="#10b981" />
+                            <Radio size={12} color="#059669" />
                             <span>Ping Node</span>
                           </button>
 
@@ -1114,9 +1124,9 @@ function AiAnalysis() {
                             }}
                             title="Configure Raspberry Pi 5 IP"
                             style={{
-                              background: 'rgba(255, 255, 255, 0.06)',
-                              border: '1px solid rgba(255, 255, 255, 0.15)',
-                              color: 'var(--text-main, #ffffff)',
+                              background: '#ffffff',
+                              border: '1px solid #fde68a',
+                              color: '#0f172a',
                               padding: '4px 8px',
                               borderRadius: '6px',
                               fontSize: '11px',
@@ -1127,7 +1137,7 @@ function AiAnalysis() {
                               gap: '4px',
                             }}
                           >
-                            <Settings size={12} color="#38bdf8" />
+                            <Settings size={12} color="#0284c7" />
                             <span>IP Config</span>
                           </button>
                         </div>
@@ -1135,29 +1145,29 @@ function AiAnalysis() {
 
                       {/* Hardware Specs Micro Grid */}
                       <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', fontSize: '0.74rem' }}>
-                        <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '6px 8px', borderRadius: '8px' }}>
+                        <div style={{ background: '#ffffff', border: '1px solid #fef3c7', padding: '6px 8px', borderRadius: '8px' }}>
                           <div style={{ color: '#64748b', fontSize: '9px', textTransform: 'uppercase', fontWeight: 700 }}>Host IP / Port</div>
-                          <div style={{ color: '#ffffff', fontWeight: 700, fontFamily: 'JetBrains Mono', marginTop: '2px' }}>{raspiHost}</div>
+                          <div style={{ color: '#0f172a', fontWeight: 700, fontFamily: 'JetBrains Mono', marginTop: '2px' }}>{raspiHost}</div>
                         </div>
-                        <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '6px 8px', borderRadius: '8px' }}>
+                        <div style={{ background: '#ffffff', border: '1px solid #fef3c7', padding: '6px 8px', borderRadius: '8px' }}>
                           <div style={{ color: '#64748b', fontSize: '9px', textTransform: 'uppercase', fontWeight: 700 }}>BCM2712 CPU Temp</div>
-                          <div style={{ color: '#38bdf8', fontWeight: 700, fontFamily: 'JetBrains Mono', marginTop: '2px' }}>{raspiTemp}</div>
+                          <div style={{ color: '#0284c7', fontWeight: 700, fontFamily: 'JetBrains Mono', marginTop: '2px' }}>{raspiTemp}</div>
                         </div>
-                        <div style={{ background: 'rgba(255, 255, 255, 0.03)', padding: '6px 8px', borderRadius: '8px' }}>
+                        <div style={{ background: '#ffffff', border: '1px solid #fef3c7', padding: '6px 8px', borderRadius: '8px' }}>
                           <div style={{ color: '#64748b', fontSize: '9px', textTransform: 'uppercase', fontWeight: 700 }}>Network Latency</div>
-                          <div style={{ color: '#10b981', fontWeight: 700, fontFamily: 'JetBrains Mono', marginTop: '2px' }}>{raspiLatency}ms &bull; 30FPS</div>
+                          <div style={{ color: '#059669', fontWeight: 700, fontFamily: 'JetBrains Mono', marginTop: '2px' }}>{raspiLatency}ms &bull; 30FPS</div>
                         </div>
                       </div>
                     </div>
 
                     {/* Pen Sector Selector Tabs */}
                     <div>
-                      <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', marginBottom: '8px' }}>
+                      <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '8px', flexWrap: 'wrap', gap: '4px' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <Video size={13} color="#f43f5e" />
+                          <Video size={13} color="#ca8a04" />
                           <span>Select Active Raspberry Pi Pen Feed:</span>
                         </span>
-                        <span style={{ fontSize: '10px', color: '#94a3b8', fontFamily: 'JetBrains Mono' }}>
+                        <span style={{ fontSize: '10px', color: '#64748b', fontFamily: 'JetBrains Mono' }}>
                           IMX708 AUTOFOCUS
                         </span>
                       </label>
@@ -1173,8 +1183,8 @@ function AiAnalysis() {
                               setSelectedBreed(feed.breedId)
                             }}
                             style={{
-                              background: raspiPenIndex === idx ? 'rgba(244, 63, 94, 0.18)' : 'rgba(255, 255, 255, 0.03)',
-                              border: `1px solid ${raspiPenIndex === idx ? '#f43f5e' : 'rgba(255, 255, 255, 0.1)'}`,
+                              background: raspiPenIndex === idx ? '#fefce8' : '#fffdf5',
+                              border: `1px solid ${raspiPenIndex === idx ? '#eab308' : '#fde68a'}`,
                               borderRadius: '10px',
                               padding: '8px 10px',
                               textAlign: 'left',
@@ -1182,10 +1192,10 @@ function AiAnalysis() {
                               transition: 'all 0.15s ease',
                             }}
                           >
-                            <div style={{ fontSize: '0.8rem', fontWeight: 800, color: raspiPenIndex === idx ? '#f43f5e' : '#ffffff' }}>
+                            <div style={{ fontSize: '0.8rem', fontWeight: 800, color: raspiPenIndex === idx ? '#854d0e' : '#0f172a' }}>
                               {feed.id}
                             </div>
-                            <div style={{ fontSize: '10px', color: '#94a3b8', marginTop: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
+                            <div style={{ fontSize: '10px', color: '#64748b', marginTop: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>
                               {feed.breedLabel.includes('Native') ? 'Native Pig' : 'Commercial'}
                             </div>
                           </button>
@@ -1199,10 +1209,10 @@ function AiAnalysis() {
                         position: 'relative',
                         borderRadius: '16px',
                         overflow: 'hidden',
-                        border: '2px solid rgba(244, 63, 94, 0.4)',
-                        background: '#070a13',
+                        border: '2px solid #eab308',
+                        background: '#020617',
                         minHeight: '260px',
-                        boxShadow: 'inset 0 0 40px rgba(0, 0, 0, 0.8)',
+                        boxShadow: 'inset 0 0 36px rgba(2, 6, 23, 0.7)',
                       }}
                     >
                       <img
@@ -1224,8 +1234,8 @@ function AiAnalysis() {
                           position: 'absolute',
                           inset: 0,
                           pointerEvents: 'none',
-                          background: 'radial-gradient(circle at center, transparent 45%, rgba(0,0,0,0.55) 100%)',
-                          border: '1px solid rgba(244, 63, 94, 0.5)',
+                          background: 'radial-gradient(circle at center, transparent 45%, rgba(0,0,0,0.45) 100%)',
+                          border: '1px solid rgba(250, 204, 21, 0.45)',
                         }}
                       >
                         {/* Top-Left Telemetry Tag */}
@@ -1237,16 +1247,16 @@ function AiAnalysis() {
                             display: 'flex',
                             alignItems: 'center',
                             gap: '6px',
-                            background: 'rgba(0, 0, 0, 0.75)',
+                            background: 'rgba(15, 23, 42, 0.85)',
                             padding: '4px 8px',
                             borderRadius: '6px',
-                            border: '1px solid rgba(255, 255, 255, 0.15)',
+                            border: '1px solid rgba(250, 204, 21, 0.35)',
                             fontSize: '10px',
                             fontFamily: 'JetBrains Mono',
                             color: '#ffffff',
                           }}
                         >
-                          <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#f43f5e', boxShadow: '0 0 6px #f43f5e' }} />
+                          <span style={{ width: '6px', height: '6px', borderRadius: '50%', background: '#dc2626', boxShadow: '0 0 6px #dc2626' }} />
                           <span>[REC] RPi 5 &bull; 1080p@30FPS</span>
                         </div>
 
@@ -1256,13 +1266,13 @@ function AiAnalysis() {
                             position: 'absolute',
                             top: '10px',
                             right: '10px',
-                            background: 'rgba(244, 63, 94, 0.85)',
+                            background: 'rgba(250, 204, 21, 0.92)',
                             padding: '4px 8px',
                             borderRadius: '6px',
                             fontSize: '10px',
                             fontFamily: 'JetBrains Mono',
-                            color: '#ffffff',
-                            fontWeight: 700,
+                            color: '#0f172a',
+                            fontWeight: 800,
                           }}
                         >
                           {RASPI_FEED_PRESETS[raspiPenIndex].id} &bull; {RASPI_FEED_PRESETS[raspiPenIndex].swineId}
@@ -1277,15 +1287,15 @@ function AiAnalysis() {
                             transform: 'translate(-50%, -50%)',
                             width: '120px',
                             height: '120px',
-                            border: '1px dashed rgba(244, 63, 94, 0.65)',
+                            border: '1px dashed rgba(250, 204, 21, 0.8)',
                             borderRadius: '12px',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
                           }}
                         >
-                          <div style={{ width: '8px', height: '8px', background: 'rgba(244, 63, 94, 0.8)', borderRadius: '50%' }} />
-                          <div style={{ position: 'absolute', top: '-18px', fontSize: '9px', fontFamily: 'JetBrains Mono', color: '#fb7185', fontWeight: 700 }}>
+                          <div style={{ width: '8px', height: '8px', background: '#facc15', borderRadius: '50%' }} />
+                          <div style={{ position: 'absolute', top: '-18px', fontSize: '9px', fontFamily: 'JetBrains Mono', color: '#fde047', fontWeight: 700 }}>
                             {RASPI_FEED_PRESETS[raspiPenIndex].telemetry.focus}
                           </div>
                         </div>
@@ -1302,8 +1312,8 @@ function AiAnalysis() {
                             alignItems: 'center',
                             fontSize: '9px',
                             fontFamily: 'JetBrains Mono',
-                            color: 'rgba(255, 255, 255, 0.85)',
-                            background: 'rgba(0, 0, 0, 0.65)',
+                            color: 'rgba(255, 255, 255, 0.92)',
+                            background: 'rgba(15, 23, 42, 0.78)',
                             padding: '3px 8px',
                             borderRadius: '4px',
                           }}
@@ -1318,11 +1328,11 @@ function AiAnalysis() {
                             style={{
                               position: 'absolute',
                               inset: 0,
-                              background: 'rgba(255, 255, 255, 0.4)',
+                              background: 'rgba(255, 255, 255, 0.45)',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
-                              color: '#000000',
+                              color: '#0f172a',
                               fontWeight: 900,
                               fontFamily: 'Sora',
                               fontSize: '1.1rem',
@@ -1348,8 +1358,10 @@ function AiAnalysis() {
                         padding: '16px',
                         fontSize: '0.96rem',
                         fontWeight: 800,
-                        background: 'linear-gradient(135deg, #f43f5e 0%, #be123c 100%)',
-                        boxShadow: '0 8px 24px rgba(244, 63, 94, 0.4)',
+                        background: 'linear-gradient(135deg, #facc15 0%, #eab308 100%)',
+                        color: '#0f172a',
+                        border: '1px solid #ca8a04',
+                        boxShadow: '0 8px 20px rgba(234, 179, 8, 0.25)',
                       }}
                     >
                       {raspiCapturing ? (
@@ -1372,8 +1384,10 @@ function AiAnalysis() {
                         display: 'flex',
                         alignItems: 'center',
                         justifyContent: 'space-between',
-                        background: 'rgba(255, 255, 255, 0.03)',
-                        border: `1px solid ${autoSurveillance ? 'rgba(16, 185, 129, 0.4)' : 'rgba(255, 255, 255, 0.08)'}`,
+                        gap: '10px',
+                        flexWrap: 'wrap',
+                        background: '#fffdf5',
+                        border: `1px solid ${autoSurveillance ? '#a7f3d0' : '#fde68a'}`,
                         borderRadius: '12px',
                         padding: '10px 14px',
                       }}
@@ -1384,20 +1398,20 @@ function AiAnalysis() {
                             width: '28px',
                             height: '28px',
                             borderRadius: '6px',
-                            background: autoSurveillance ? 'rgba(16, 185, 129, 0.15)' : 'rgba(255, 255, 255, 0.05)',
+                            background: autoSurveillance ? '#ecfdf5' : '#fefce8',
                             display: 'flex',
                             alignItems: 'center',
                             justifyContent: 'center',
-                            color: autoSurveillance ? '#10b981' : '#94a3b8',
+                            color: autoSurveillance ? '#059669' : '#854d0e',
                           }}
                         >
                           <Zap size={14} />
                         </div>
                         <div>
-                          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#ffffff' }}>
+                          <div style={{ fontSize: '0.82rem', fontWeight: 700, color: '#0f172a' }}>
                             Autonomous Pen Surveillance (15s Interval)
                           </div>
-                          <div style={{ fontSize: '11px', color: '#94a3b8' }}>
+                          <div style={{ fontSize: '11px', color: '#64748b' }}>
                             {autoSurveillance
                               ? `● ACTIVE: Triggering auto scan in ${autoSurveillanceCountdown}s`
                               : 'Continuous automated background biosecurity monitoring'}
@@ -1409,9 +1423,9 @@ function AiAnalysis() {
                         type="button"
                         onClick={() => setAutoSurveillance(!autoSurveillance)}
                         style={{
-                          background: autoSurveillance ? '#10b981' : 'rgba(255, 255, 255, 0.1)',
-                          color: '#ffffff',
-                          border: 'none',
+                          background: autoSurveillance ? '#059669' : '#facc15',
+                          color: autoSurveillance ? '#ffffff' : '#0f172a',
+                          border: autoSurveillance ? '1px solid #047857' : '1px solid #eab308',
                           borderRadius: '8px',
                           padding: '6px 12px',
                           fontSize: '11px',
@@ -1428,13 +1442,13 @@ function AiAnalysis() {
                   <form onSubmit={handleAnalyze} style={{ display: 'flex', flexDirection: 'column', gap: '16px' }}>
                     {/* Pig Breed Selection Selector */}
                     <div>
-                      <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', marginBottom: '8px' }}>
+                      <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
                         <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <Sliders size={13} color="#06b6d4" />
+                          <Sliders size={13} color="#0284c7" />
                           <span>Swine Breed / Species Type</span>
                         </span>
                         {selectedBreed === 'philippine_native' && (
-                          <span style={{ fontSize: '10px', color: '#10b981', fontFamily: 'JetBrains Mono' }}>
+                          <span style={{ fontSize: '10px', color: '#059669', fontFamily: 'JetBrains Mono' }}>
                             ● MELANIN CALIBRATED
                           </span>
                         )}
@@ -1452,7 +1466,7 @@ function AiAnalysis() {
                         ))}
                       </select>
 
-                      <div style={{ fontSize: '0.74rem', color: 'var(--text-muted, #94a3b8)', marginTop: '4px', lineHeight: 1.4 }}>
+                      <div style={{ fontSize: '0.74rem', color: '#475569', marginTop: '4px', lineHeight: 1.4 }}>
                         <Info size={11} style={{ display: 'inline', marginRight: '4px', verticalAlign: 'middle' }} />
                         {currentBreedObj.diagnosticNote}
                       </div>
@@ -1461,9 +1475,9 @@ function AiAnalysis() {
                     {/* Image Upload Dropzone */}
                     <label
                       style={{
-                        border: '2px dashed var(--border-strong, rgba(244, 63, 94, 0.35))',
+                        border: '2px dashed #eab308',
                         borderRadius: '16px',
-                        background: 'rgba(255, 255, 255, 0.02)',
+                        background: '#fffdf5',
                         minHeight: '240px',
                         display: 'flex',
                         alignItems: 'center',
@@ -1488,8 +1502,8 @@ function AiAnalysis() {
                               position: 'absolute',
                               inset: 0,
                               pointerEvents: 'none',
-                              border: '1px solid rgba(244, 63, 94, 0.6)',
-                              background: 'radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.4) 100%)',
+                              border: '2px solid rgba(250, 204, 21, 0.75)',
+                              background: 'radial-gradient(circle at center, transparent 40%, rgba(0,0,0,0.35) 100%)',
                             }}
                           >
                             <div
@@ -1499,11 +1513,11 @@ function AiAnalysis() {
                                 left: '10px',
                                 fontFamily: 'JetBrains Mono',
                                 fontSize: '10px',
-                                color: '#ffffff',
-                                background: 'rgba(244,63,94,0.85)',
+                                color: '#0f172a',
+                                background: 'rgba(250, 204, 21, 0.94)',
                                 padding: '3px 8px',
                                 borderRadius: '4px',
-                                fontWeight: 700,
+                                fontWeight: 800,
                               }}
                             >
                               SUBJECT: {selectedBreed === 'philippine_native' ? 'NATIVE PIG' : 'COMMERCIAL SWINE'}
@@ -1511,15 +1525,15 @@ function AiAnalysis() {
                           </div>
                         </div>
                       ) : (
-                        <div style={{ textAlign: 'center', padding: '30px 20px', color: 'var(--text-muted, #94a3b8)' }}>
+                        <div style={{ textAlign: 'center', padding: '30px 20px', color: '#475569' }}>
                           <div
                             style={{
                               width: '56px',
                               height: '56px',
                               borderRadius: '50%',
-                              background: 'rgba(244, 63, 94, 0.1)',
-                              border: '1px solid rgba(244, 63, 94, 0.3)',
-                              color: 'var(--accent-rose, #f43f5e)',
+                              background: '#fef9c3',
+                              border: '1px solid #fde047',
+                              color: '#b45309',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
@@ -1528,7 +1542,7 @@ function AiAnalysis() {
                           >
                             <Camera size={26} />
                           </div>
-                          <div style={{ fontWeight: 700, fontSize: '1rem', color: 'var(--text-main, #ffffff)', marginBottom: '4px' }}>
+                          <div style={{ fontWeight: 700, fontSize: '1rem', color: '#0f172a', marginBottom: '4px' }}>
                             Upload Swine Skin Photograph
                           </div>
                           <div style={{ fontSize: '0.82rem', maxWidth: '300px', margin: '0 auto' }}>
@@ -1555,8 +1569,8 @@ function AiAnalysis() {
                     {/* Pen Identifier & Swine ID Inputs */}
                     <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '14px' }}>
                       <div>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-main, #ffffff)', marginBottom: '8px' }}>
-                          <MapPin size={13} color="var(--accent-rose, #f43f5e)" />
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
+                          <MapPin size={13} color="#ca8a04" />
                           <span>Pen Location</span>
                         </label>
                         <div className="pigify-input-box">
@@ -1572,8 +1586,8 @@ function AiAnalysis() {
                         </div>
                       </div>
                       <div>
-                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', fontWeight: 700, color: 'var(--text-main, #ffffff)', marginBottom: '8px' }}>
-                          <Tag size={13} color="var(--accent-emerald, #10b981)" />
+                        <label style={{ display: 'flex', alignItems: 'center', gap: '6px', fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', marginBottom: '8px' }}>
+                          <Tag size={13} color="#059669" />
                           <span>Swine Identifier</span>
                         </label>
                         <div className="pigify-input-box">
@@ -1614,9 +1628,9 @@ function AiAnalysis() {
                 )}
 
                 {/* ── Quick Sample Selector: Native Pigs vs Commercial Breeds ── */}
-                <div style={{ marginTop: '22px', paddingTop: '18px', borderTop: '1px solid var(--border-subtle, rgba(255,255,255,0.08))' }}>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px' }}>
-                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: 'var(--text-muted, #94a3b8)', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
+                <div style={{ marginTop: '22px', paddingTop: '18px', borderTop: '1px solid #fde68a' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '10px', flexWrap: 'wrap', gap: '8px' }}>
+                    <div style={{ fontSize: '0.78rem', fontWeight: 700, color: '#475569', textTransform: 'uppercase', letterSpacing: '0.08em' }}>
                       System Validation Test Cases:
                     </div>
 
@@ -1625,13 +1639,13 @@ function AiAnalysis() {
                         type="button"
                         onClick={() => setTestSampleGroup('NATIVE')}
                         style={{
-                          background: testSampleGroup === 'NATIVE' ? 'rgba(6, 182, 212, 0.2)' : 'transparent',
-                          border: `1px solid ${testSampleGroup === 'NATIVE' ? '#06b6d4' : 'rgba(255,255,255,0.1)'}`,
+                          background: testSampleGroup === 'NATIVE' ? '#eff6ff' : '#fffdf5',
+                          border: `1px solid ${testSampleGroup === 'NATIVE' ? '#0284c7' : '#fde68a'}`,
                           borderRadius: '6px',
                           padding: '3px 8px',
                           fontSize: '11px',
                           fontWeight: 700,
-                          color: testSampleGroup === 'NATIVE' ? '#06b6d4' : 'var(--text-muted, #94a3b8)',
+                          color: testSampleGroup === 'NATIVE' ? '#0369a1' : '#64748b',
                           cursor: 'pointer',
                         }}
                       >
@@ -1641,13 +1655,13 @@ function AiAnalysis() {
                         type="button"
                         onClick={() => setTestSampleGroup('COMMERCIAL')}
                         style={{
-                          background: testSampleGroup === 'COMMERCIAL' ? 'rgba(244, 63, 94, 0.2)' : 'transparent',
-                          border: `1px solid ${testSampleGroup === 'COMMERCIAL' ? '#f43f5e' : 'rgba(255,255,255,0.1)'}`,
+                          background: testSampleGroup === 'COMMERCIAL' ? '#fef9c3' : '#fffdf5',
+                          border: `1px solid ${testSampleGroup === 'COMMERCIAL' ? '#eab308' : '#fde68a'}`,
                           borderRadius: '6px',
                           padding: '3px 8px',
                           fontSize: '11px',
                           fontWeight: 700,
-                          color: testSampleGroup === 'COMMERCIAL' ? '#f43f5e' : 'var(--text-muted, #94a3b8)',
+                          color: testSampleGroup === 'COMMERCIAL' ? '#854d0e' : '#64748b',
                           cursor: 'pointer',
                         }}
                       >
@@ -1663,12 +1677,13 @@ function AiAnalysis() {
                         type="button"
                         onClick={() => handleLoadSample(sample)}
                         style={{
-                          background: 'rgba(255, 255, 255, 0.04)',
-                          border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
+                          background: '#fffdf5',
+                          border: '1px solid #fde68a',
                           borderRadius: '8px',
                           padding: '6px 10px',
                           fontSize: '0.78rem',
-                          color: 'var(--text-main, #ffffff)',
+                          fontWeight: 600,
+                          color: '#0f172a',
                           cursor: 'pointer',
                           display: 'inline-flex',
                           alignItems: 'center',
@@ -1676,7 +1691,7 @@ function AiAnalysis() {
                           transition: 'all 0.2s ease',
                         }}
                       >
-                        <Sparkles size={12} color={testSampleGroup === 'NATIVE' ? '#06b6d4' : '#f43f5e'} />
+                        <Sparkles size={12} color={testSampleGroup === 'NATIVE' ? '#0284c7' : '#ca8a04'} />
                         <span>{sample.name}</span>
                       </button>
                     ))}
@@ -1689,10 +1704,10 @@ function AiAnalysis() {
                 style={{
                   position: 'relative',
                   borderRadius: '24px',
-                  background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                  border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
+                  background: '#ffffff',
+                  border: '1px solid #fde68a',
                   padding: '28px',
-                  boxShadow: 'var(--shadow-card, 0 20px 50px rgba(0, 0, 0, 0.3))',
+                  boxShadow: '0 10px 28px rgba(15, 23, 42, 0.06)',
                   minHeight: '480px',
                   display: 'flex',
                   flexDirection: 'column',
@@ -1705,8 +1720,8 @@ function AiAnalysis() {
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px' }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                      <Activity size={18} color="var(--accent-emerald, #10b981)" />
-                      <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>
+                      <Activity size={18} color="#059669" />
+                      <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 700, color: '#0f172a' }}>
                         Detection &amp; Analysis Output
                       </h3>
                     </div>
@@ -1714,7 +1729,7 @@ function AiAnalysis() {
                       style={{
                         fontFamily: 'JetBrains Mono',
                         fontSize: '11px',
-                        color: analysisResult ? 'var(--accent-emerald, #10b981)' : 'var(--text-muted, #94a3b8)',
+                        color: analysisResult ? '#059669' : '#64748b',
                         fontWeight: 700,
                       }}
                     >
@@ -1725,15 +1740,16 @@ function AiAnalysis() {
                   {!analysisResult ? (
                     <div
                       style={{
-                        border: '1px dashed var(--border-subtle, rgba(255, 255, 255, 0.15))',
+                        border: '1px dashed #fde047',
                         borderRadius: '16px',
+                        background: '#fffdf5',
                         minHeight: '340px',
                         display: 'flex',
                         flexDirection: 'column',
                         alignItems: 'center',
                         justifyContent: 'center',
                         textAlign: 'center',
-                        color: 'var(--text-muted, #94a3b8)',
+                        color: '#475569',
                         padding: '30px 20px',
                       }}
                     >
@@ -1742,17 +1758,17 @@ function AiAnalysis() {
                           width: '54px',
                           height: '54px',
                           borderRadius: '50%',
-                          background: 'rgba(255, 255, 255, 0.03)',
+                          background: '#fef9c3',
                           display: 'flex',
                           alignItems: 'center',
                           justifyContent: 'center',
                           marginBottom: '12px',
-                          border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
+                          border: '1px solid #fde047',
                         }}
                       >
-                        <Cpu size={24} color="var(--text-muted, #94a3b8)" />
+                        <Cpu size={24} color="#854d0e" />
                       </div>
-                      <div style={{ fontFamily: 'Sora', fontSize: '1.05rem', fontWeight: 700, color: 'var(--text-main, #ffffff)', marginBottom: '6px' }}>
+                      <div style={{ fontFamily: 'Sora', fontSize: '1.05rem', fontWeight: 700, color: '#0f172a', marginBottom: '6px' }}>
                         No Diagnostic Scan Active
                       </div>
                       <p style={{ fontSize: '0.85rem', maxWidth: '340px', margin: 0, lineHeight: 1.5 }}>
@@ -1768,15 +1784,15 @@ function AiAnalysis() {
                           padding: '16px 20px',
                           background:
                             analysisResult.severity === 'Normal'
-                              ? 'rgba(16, 185, 129, 0.12)'
+                              ? '#ecfdf5'
                               : analysisResult.severity === 'Mild'
-                                ? 'rgba(245, 158, 11, 0.12)'
-                                : 'rgba(244, 63, 94, 0.14)',
+                                ? '#fefce8'
+                                : '#fef2f2',
                           border: `1px solid ${analysisResult.severity === 'Normal'
-                            ? 'rgba(16, 185, 129, 0.35)'
+                            ? '#a7f3d0'
                             : analysisResult.severity === 'Mild'
-                              ? 'rgba(245, 158, 11, 0.35)'
-                              : 'rgba(244, 63, 94, 0.4)'
+                              ? '#fde047'
+                              : '#fecaca'
                             }`,
                           display: 'flex',
                           alignItems: 'center',
@@ -1786,13 +1802,13 @@ function AiAnalysis() {
                         }}
                       >
                         <div>
-                          <div style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', fontWeight: 700, color: 'var(--text-muted, #94a3b8)', textTransform: 'uppercase' }}>
+                          <div style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', fontWeight: 700, color: '#475569', textTransform: 'uppercase' }}>
                             Detected Symptom Class &bull; {analysisResult.breedLabel || currentBreedObj.name}
                           </div>
-                          <div style={{ fontFamily: 'Sora', fontSize: '1.25rem', fontWeight: 800, color: 'var(--text-main, #ffffff)', marginTop: '2px' }}>
+                          <div style={{ fontFamily: 'Sora', fontSize: '1.25rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>
                             {analysisResult.condition}
                           </div>
-                          <div style={{ fontSize: '0.8rem', color: 'var(--text-muted, #94a3b8)', marginTop: '4px' }}>
+                          <div style={{ fontSize: '0.8rem', color: '#475569', marginTop: '4px' }}>
                             Location: {analysisResult.penId} • Subject: {analysisResult.swineId}
                           </div>
                         </div>
@@ -1809,10 +1825,10 @@ function AiAnalysis() {
                               color: '#ffffff',
                               background:
                                 analysisResult.severity === 'Normal'
-                                  ? '#10b981'
+                                  ? '#059669'
                                   : analysisResult.severity === 'Mild'
-                                    ? '#f59e0b'
-                                    : '#f43f5e',
+                                    ? '#d97706'
+                                    : '#dc2626',
                             }}
                           >
                             {analysisResult.severity.toUpperCase()}
@@ -1826,8 +1842,8 @@ function AiAnalysis() {
                           style={{
                             borderRadius: '14px',
                             padding: '12px 16px',
-                            background: 'rgba(244, 63, 94, 0.08)',
-                            border: '1px solid rgba(244, 63, 94, 0.28)',
+                            background: '#fffdf5',
+                            border: '1px solid #fde68a',
                             display: 'flex',
                             flexDirection: 'column',
                             gap: '8px',
@@ -1835,8 +1851,8 @@ function AiAnalysis() {
                         >
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: '6px' }}>
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                              <Cpu size={16} color="var(--accent-rose, #f43f5e)" />
-                              <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#ffffff' }}>
+                              <Cpu size={16} color="#ca8a04" />
+                              <span style={{ fontSize: '0.84rem', fontWeight: 800, color: '#0f172a' }}>
                                 Edge Hardware: {analysisResult.hardwareSource}
                               </span>
                             </div>
@@ -1845,11 +1861,11 @@ function AiAnalysis() {
                                 fontSize: '10px',
                                 fontWeight: 800,
                                 fontFamily: 'JetBrains Mono',
-                                color: '#10b981',
-                                background: 'rgba(16, 185, 129, 0.15)',
+                                color: '#047857',
+                                background: '#ecfdf5',
                                 padding: '2px 8px',
                                 borderRadius: '4px',
-                                border: '1px solid rgba(16, 185, 129, 0.3)',
+                                border: '1px solid #a7f3d0',
                               }}
                             >
                               ● IMX708 1080p@30FPS
@@ -1858,21 +1874,21 @@ function AiAnalysis() {
 
                           {analysisResult.hardwareTelemetry && (
                             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, 1fr)', gap: '8px', fontSize: '0.74rem' }}>
-                              <div style={{ background: 'rgba(0, 0, 0, 0.25)', padding: '6px 8px', borderRadius: '6px' }}>
+                              <div style={{ background: '#ffffff', border: '1px solid #fef3c7', padding: '6px 8px', borderRadius: '6px' }}>
                                 <div style={{ fontSize: '9px', textTransform: 'uppercase', color: '#64748b', fontWeight: 700 }}>Host IP</div>
-                                <div style={{ color: '#ffffff', fontWeight: 700, fontFamily: 'JetBrains Mono', marginTop: '2px' }}>
+                                <div style={{ color: '#0f172a', fontWeight: 700, fontFamily: 'JetBrains Mono', marginTop: '2px' }}>
                                   {analysisResult.hardwareTelemetry.hostIp || raspiHost}
                                 </div>
                               </div>
-                              <div style={{ background: 'rgba(0, 0, 0, 0.25)', padding: '6px 8px', borderRadius: '6px' }}>
+                              <div style={{ background: '#ffffff', border: '1px solid #fef3c7', padding: '6px 8px', borderRadius: '6px' }}>
                                 <div style={{ fontSize: '9px', textTransform: 'uppercase', color: '#64748b', fontWeight: 700 }}>SoC Temp</div>
-                                <div style={{ color: '#38bdf8', fontWeight: 700, fontFamily: 'JetBrains Mono', marginTop: '2px' }}>
+                                <div style={{ color: '#0284c7', fontWeight: 700, fontFamily: 'JetBrains Mono', marginTop: '2px' }}>
                                   {analysisResult.hardwareTelemetry.cpuTemp || '47.6°C'}
                                 </div>
                               </div>
-                              <div style={{ background: 'rgba(0, 0, 0, 0.25)', padding: '6px 8px', borderRadius: '6px' }}>
+                              <div style={{ background: '#ffffff', border: '1px solid #fef3c7', padding: '6px 8px', borderRadius: '6px' }}>
                                 <div style={{ fontSize: '9px', textTransform: 'uppercase', color: '#64748b', fontWeight: 700 }}>Latency</div>
-                                <div style={{ color: '#10b981', fontWeight: 700, fontFamily: 'JetBrains Mono', marginTop: '2px' }}>
+                                <div style={{ color: '#059669', fontWeight: 700, fontFamily: 'JetBrains Mono', marginTop: '2px' }}>
                                   {analysisResult.hardwareTelemetry.latency || '36ms'}
                                 </div>
                               </div>
@@ -1885,18 +1901,18 @@ function AiAnalysis() {
                       {analysisResult.melaninCompensationApplied && (
                         <div
                           style={{
-                            background: 'rgba(6, 182, 212, 0.08)',
-                            border: '1px solid rgba(6, 182, 212, 0.25)',
+                            background: '#eff6ff',
+                            border: '1px solid #bfdbfe',
                             borderRadius: '10px',
                             padding: '10px 14px',
                             display: 'flex',
                             alignItems: 'center',
                             gap: '8px',
                             fontSize: '0.8rem',
-                            color: '#38bdf8',
+                            color: '#1e3a8a',
                           }}
                         >
-                          <Sparkles size={14} color="#06b6d4" />
+                          <Sparkles size={14} color="#0284c7" />
                           <span>
                             <strong>Philippine Native Pig Dermal Calibration:</strong> Contrast normalization applied to detect obscured raised plaques under dark coarse pigmentation.
                           </span>
@@ -1909,68 +1925,68 @@ function AiAnalysis() {
                           style={{
                             padding: '12px 14px',
                             borderRadius: '12px',
-                            background: 'rgba(255, 255, 255, 0.02)',
-                            border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+                            background: '#fffdf5',
+                            border: '1px solid #fde68a',
                           }}
                         >
-                          <div style={{ fontFamily: 'JetBrains Mono', fontSize: '10px', color: 'var(--text-muted, #94a3b8)' }}>
+                          <div style={{ fontFamily: 'JetBrains Mono', fontSize: '10px', color: '#64748b' }}>
                             CONFIDENCE
                           </div>
-                          <div style={{ fontFamily: 'Sora', fontSize: '1.15rem', fontWeight: 800, color: '#10b981', marginTop: '2px' }}>
+                          <div style={{ fontFamily: 'Sora', fontSize: '1.15rem', fontWeight: 800, color: '#059669', marginTop: '2px' }}>
                             {analysisResult.confidence}
                           </div>
-                          <small style={{ fontSize: '10px', color: 'var(--text-muted, #94a3b8)' }}>YOLO Multiclass</small>
+                          <small style={{ fontSize: '10px', color: '#64748b' }}>YOLO Multiclass</small>
                         </div>
 
                         <div
                           style={{
                             padding: '12px 14px',
                             borderRadius: '12px',
-                            background: 'rgba(255, 255, 255, 0.02)',
-                            border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+                            background: '#fffdf5',
+                            border: '1px solid #fde68a',
                           }}
                         >
-                          <div style={{ fontFamily: 'JetBrains Mono', fontSize: '10px', color: 'var(--text-muted, #94a3b8)' }}>
+                          <div style={{ fontFamily: 'JetBrains Mono', fontSize: '10px', color: '#64748b' }}>
                             DERMAL AREA
                           </div>
-                          <div style={{ fontFamily: 'Sora', fontSize: '1.15rem', fontWeight: 800, color: 'var(--text-main, #ffffff)', marginTop: '2px' }}>
+                          <div style={{ fontFamily: 'Sora', fontSize: '1.15rem', fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>
                             {analysisResult.affectedArea}
                           </div>
-                          <small style={{ fontSize: '10px', color: 'var(--text-muted, #94a3b8)' }}>Surface Segmented</small>
+                          <small style={{ fontSize: '10px', color: '#64748b' }}>Surface Segmented</small>
                         </div>
 
                         <div
                           style={{
                             padding: '12px 14px',
                             borderRadius: '12px',
-                            background: 'rgba(255, 255, 255, 0.02)',
-                            border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+                            background: '#fffdf5',
+                            border: '1px solid #fde68a',
                           }}
                         >
-                          <div style={{ fontFamily: 'JetBrains Mono', fontSize: '10px', color: 'var(--text-muted, #94a3b8)' }}>
+                          <div style={{ fontFamily: 'JetBrains Mono', fontSize: '10px', color: '#64748b' }}>
                             SEVERITY LEVEL
                           </div>
-                          <div style={{ fontFamily: 'Sora', fontSize: '1.15rem', fontWeight: 800, color: 'var(--accent-rose, #f43f5e)', marginTop: '2px' }}>
+                          <div style={{ fontFamily: 'Sora', fontSize: '1.15rem', fontWeight: 800, color: '#b45309', marginTop: '2px' }}>
                             Tier {analysisResult.severityGrade}
                           </div>
-                          <small style={{ fontSize: '10px', color: 'var(--text-muted, #94a3b8)' }}>Severity Classification</small>
+                          <small style={{ fontSize: '10px', color: '#64748b' }}>Severity Classification</small>
                         </div>
 
                         <div
                           style={{
                             padding: '12px 14px',
                             borderRadius: '12px',
-                            background: 'rgba(255, 255, 255, 0.02)',
-                            border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+                            background: '#fffdf5',
+                            border: '1px solid #fde68a',
                           }}
                         >
-                          <div style={{ fontFamily: 'JetBrains Mono', fontSize: '10px', color: 'var(--text-muted, #94a3b8)' }}>
+                          <div style={{ fontFamily: 'JetBrains Mono', fontSize: '10px', color: '#64748b' }}>
                             BREED IMPACT
                           </div>
-                          <div style={{ fontFamily: 'Sora', fontSize: '1rem', fontWeight: 800, color: '#38bdf8', marginTop: '2px' }}>
+                          <div style={{ fontFamily: 'Sora', fontSize: '1rem', fontWeight: 800, color: '#0284c7', marginTop: '2px' }}>
                             {selectedBreed === 'philippine_native' ? 'Native Pig' : 'Commercial'}
                           </div>
-                          <small style={{ fontSize: '10px', color: 'var(--text-muted, #94a3b8)' }}>Host Specificity</small>
+                          <small style={{ fontSize: '10px', color: '#64748b' }}>Host Specificity</small>
                         </div>
                       </div>
 
@@ -1979,8 +1995,8 @@ function AiAnalysis() {
                         style={{
                           borderRadius: '14px',
                           padding: '14px',
-                          background: 'rgba(56, 189, 248, 0.08)',
-                          border: '1px solid rgba(56, 189, 248, 0.3)',
+                          background: '#eff6ff',
+                          border: '1px solid #bfdbfe',
                           display: 'grid',
                           gridTemplateColumns: 'repeat(2, 1fr)',
                           gap: '10px',
@@ -1988,49 +2004,49 @@ function AiAnalysis() {
                         }}
                       >
                         <div>
-                          <div style={{ fontSize: '10px', fontFamily: 'JetBrains Mono', color: '#38bdf8', fontWeight: 800 }}>
+                          <div style={{ fontSize: '10px', fontFamily: 'JetBrains Mono', color: '#0369a1', fontWeight: 800 }}>
                             DETECTED PIG BODY PART
                           </div>
-                          <div style={{ fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>
+                          <div style={{ fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>
                             {analysisResult.bodyPart || inferBodyPartFromCondition(analysisResult.condition).name}
                           </div>
-                          <small style={{ color: '#94a3b8', fontSize: '10px' }}>
+                          <small style={{ color: '#475569', fontSize: '10px' }}>
                             {analysisResult.bodyPartCoords || 'Anatomical ROI Segmented'}
                           </small>
                         </div>
 
                         <div>
-                          <div style={{ fontSize: '10px', fontFamily: 'JetBrains Mono', color: '#38bdf8', fontWeight: 800 }}>
+                          <div style={{ fontSize: '10px', fontFamily: 'JetBrains Mono', color: '#0369a1', fontWeight: 800 }}>
                             SCAN DATE &amp; TIME (PHT)
                           </div>
-                          <div style={{ fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>
+                          <div style={{ fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>
                             {analysisResult.formattedDateTime || formatExactScanDateTime(analysisResult.timestamp)}
                           </div>
-                          <small style={{ color: '#94a3b8', fontSize: '10px' }}>
+                          <small style={{ color: '#475569', fontSize: '10px' }}>
                             {analysisResult.pigIdTag || `Ear-Tag #${analysisResult.swineId || 'LU-12'}`}
                           </small>
                         </div>
 
                         <div>
-                          <div style={{ fontSize: '10px', fontFamily: 'JetBrains Mono', color: '#fb7185', fontWeight: 800 }}>
+                          <div style={{ fontSize: '10px', fontFamily: 'JetBrains Mono', color: '#dc2626', fontWeight: 800 }}>
                             PIG BODY TEMP (MLX90614 IR)
                           </div>
-                          <div style={{ fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>
+                          <div style={{ fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>
                             {analysisResult.pigBodyTemp || `${pigBodyTemp.toFixed(1)}°C`} &bull; Ear-Base IR
                           </div>
-                          <small style={{ color: '#94a3b8', fontSize: '10px' }}>
+                          <small style={{ color: '#475569', fontSize: '10px' }}>
                             Hardware: Melexis MLX90614 (I2C)
                           </small>
                         </div>
 
                         <div>
-                          <div style={{ fontSize: '10px', fontFamily: 'JetBrains Mono', color: '#10b981', fontWeight: 800 }}>
+                          <div style={{ fontSize: '10px', fontFamily: 'JetBrains Mono', color: '#059669', fontWeight: 800 }}>
                             BEHAVIOR &amp; CAMERA RIG
                           </div>
-                          <div style={{ fontWeight: 800, color: '#ffffff', marginTop: '2px' }}>
+                          <div style={{ fontWeight: 800, color: '#0f172a', marginTop: '2px' }}>
                             {analysisResult.appetiteBehavior || 'Loss of Appetite (1/6 Meals)'}
                           </div>
-                          <small style={{ color: '#94a3b8', fontSize: '10px' }}>
+                          <small style={{ color: '#475569', fontSize: '10px' }}>
                             2-Camera Setup (Cam #1 + Cam #2)
                           </small>
                         </div>
@@ -2041,17 +2057,17 @@ function AiAnalysis() {
                         style={{
                           borderRadius: '14px',
                           padding: '14px',
-                          background: 'rgba(255, 255, 255, 0.03)',
-                          border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+                          background: '#fffdf5',
+                          border: '1px solid #fde68a',
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                          <Sliders size={15} color="#06b6d4" />
-                          <strong style={{ fontSize: '0.85rem', color: '#ffffff' }}>
+                          <Sliders size={15} color="#0284c7" />
+                          <strong style={{ fontSize: '0.85rem', color: '#0f172a' }}>
                             Species &amp; Breed Susceptibility Insight:
                           </strong>
                         </div>
-                        <p style={{ fontSize: '0.82rem', color: 'var(--text-muted, #94a3b8)', lineHeight: 1.5, margin: 0 }}>
+                        <p style={{ fontSize: '0.82rem', color: '#475569', lineHeight: 1.5, margin: 0 }}>
                           {analysisResult.breedSusceptibility}
                         </p>
                       </div>
@@ -2061,17 +2077,17 @@ function AiAnalysis() {
                         style={{
                           borderRadius: '14px',
                           padding: '14px',
-                          background: 'rgba(255, 255, 255, 0.03)',
-                          border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+                          background: '#fffdf5',
+                          border: '1px solid #fde68a',
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '6px' }}>
-                          <ShieldAlert size={16} color="var(--accent-rose, #f43f5e)" />
-                          <strong style={{ fontSize: '0.88rem', color: 'var(--text-main, #ffffff)' }}>
+                          <ShieldAlert size={16} color="#dc2626" />
+                          <strong style={{ fontSize: '0.88rem', color: '#0f172a' }}>
                             Recommended Farmer Action &amp; Pen Care:
                           </strong>
                         </div>
-                        <p style={{ fontSize: '0.84rem', color: 'var(--text-muted, #94a3b8)', lineHeight: 1.5, margin: 0 }}>
+                        <p style={{ fontSize: '0.84rem', color: '#334155', lineHeight: 1.5, margin: 0 }}>
                           {analysisResult.recommendation}
                         </p>
                       </div>
@@ -2086,17 +2102,17 @@ function AiAnalysis() {
                             style={{
                               borderRadius: '14px',
                               padding: '16px',
-                              background: 'rgba(244, 63, 94, 0.15)',
-                              border: '1px solid #f43f5e',
+                              background: '#fef2f2',
+                              border: '1px solid #fca5a5',
                             }}
                           >
                             <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '8px' }}>
-                              <ShieldAlert size={18} color="#f43f5e" />
-                              <strong style={{ fontSize: '0.9rem', color: '#ffffff' }}>
+                              <ShieldAlert size={18} color="#dc2626" />
+                              <strong style={{ fontSize: '0.9rem', color: '#dc2626' }}>
                                 CRITICAL ALERT &bull; PVO NOTIFICATION REQUIRED
                               </strong>
                             </div>
-                            <p style={{ fontSize: '0.82rem', color: 'var(--text-muted, #94a3b8)', margin: '0 0 12px 0', lineHeight: 1.5 }}>
+                            <p style={{ fontSize: '0.82rem', color: '#7f1d1d', margin: '0 0 12px 0', lineHeight: 1.5 }}>
                               Symptoms indicate acute hemorrhagic or high-mortality swine illness. The Provincial Veterinary Office (PVO) must be notified immediately to contain potential spread.
                             </p>
 
@@ -2109,8 +2125,9 @@ function AiAnalysis() {
                                 style={{
                                   padding: '10px 16px',
                                   fontSize: '0.84rem',
-                                  background: '#f43f5e',
-                                  borderColor: '#f43f5e',
+                                  background: 'linear-gradient(135deg, #dc2626, #b91c1c)',
+                                  borderColor: '#991b1b',
+                                  color: '#ffffff',
                                 }}
                               >
                                 {submittingPvo ? (
@@ -2151,7 +2168,7 @@ function AiAnalysis() {
                           className="lp-btn-secondary"
                           style={{ padding: '8px 12px', fontSize: '0.78rem' }}
                         >
-                          <Droplets size={13} color="#10b981" />
+                          <Droplets size={13} color="#059669" />
                           <span>{disinfectionDrawerOpen ? 'Hide Disinfection Ratios' : 'View Approved Disinfectants'}</span>
                         </button>
 
@@ -2161,7 +2178,7 @@ function AiAnalysis() {
                           className="lp-btn-secondary"
                           style={{ padding: '8px 12px', fontSize: '0.78rem' }}
                         >
-                          <HelpCircle size={13} color="#06b6d4" />
+                          <HelpCircle size={13} color="#0284c7" />
                           <span>Who Checks &amp; Reports ASF?</span>
                         </button>
 
@@ -2170,7 +2187,7 @@ function AiAnalysis() {
                           className="lp-btn-secondary"
                           style={{ padding: '8px 12px', fontSize: '0.78rem', textDecoration: 'none' }}
                         >
-                          <Compass size={13} color="#38bdf8" />
+                          <Compass size={13} color="#b45309" />
                           <span>View on GIS Map</span>
                         </Link>
                       </div>
@@ -2179,17 +2196,17 @@ function AiAnalysis() {
                       {disinfectionDrawerOpen && (
                         <div
                           style={{
-                            background: 'rgba(16, 185, 129, 0.08)',
-                            border: '1px solid rgba(16, 185, 129, 0.3)',
+                            background: '#ecfdf5',
+                            border: '1px solid #a7f3d0',
                             borderRadius: '12px',
                             padding: '14px',
                             marginTop: '8px',
                           }}
                         >
-                          <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#10b981', marginBottom: '8px' }}>
+                          <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#047857', marginBottom: '8px' }}>
                             Appropriate Chemical Disinfection Measures:
                           </div>
-                          <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.8rem', color: 'var(--text-muted, #94a3b8)', lineHeight: 1.6 }}>
+                          <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.8rem', color: '#065f46', lineHeight: 1.6 }}>
                             <li>
                               <strong>Virkon S (Potassium peroxymonosulfate):</strong> 1:100 dilution (10g per 1L water) for rubber boots, footbaths, and pen walls. 20 min contact time.
                             </li>
@@ -2213,17 +2230,17 @@ function AiAnalysis() {
                       {governanceModalOpen && (
                         <div
                           style={{
-                            background: 'rgba(6, 182, 212, 0.08)',
-                            border: '1px solid rgba(6, 182, 212, 0.3)',
+                            background: '#eff6ff',
+                            border: '1px solid #bfdbfe',
                             borderRadius: '12px',
                             padding: '14px',
                             marginTop: '8px',
                           }}
                         >
-                          <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#06b6d4', marginBottom: '8px' }}>
+                          <div style={{ fontWeight: 700, fontSize: '0.86rem', color: '#0369a1', marginBottom: '8px' }}>
                             Reporting &amp; Contagion Verification Chain of Command:
                           </div>
-                          <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.8rem', color: 'var(--text-muted, #94a3b8)', lineHeight: 1.6 }}>
+                          <ul style={{ margin: 0, paddingLeft: '18px', fontSize: '0.8rem', color: '#1e3a8a', lineHeight: 1.6 }}>
                             <li>
                               <strong>1. Backyard Farmer:</strong> First observer; logs scan in Pigify, isolates sick pig, halts animal sales.
                             </li>
@@ -2247,7 +2264,7 @@ function AiAnalysis() {
                 </div>
 
                 {/* Responsible Biosecurity Note */}
-                <div style={{ marginTop: '20px', paddingTop: '14px', borderTop: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))', fontSize: '0.74rem', color: 'var(--text-muted, #94a3b8)', lineHeight: 1.4 }}>
+                <div style={{ marginTop: '20px', paddingTop: '14px', borderTop: '1px solid #fde68a', fontSize: '0.74rem', color: '#64748b', lineHeight: 1.4 }}>
                   <Info size={12} style={{ display: 'inline', marginRight: '4px', verticalAlign: 'middle' }} />
                   Pigify Clinical Protocol &bull; Swine scans and observation records are stored locally for health monitoring. In severe or suspected contagious cases, immediately contact your local veterinarian or Provincial Veterinary Office.
                 </div>
@@ -2292,10 +2309,10 @@ function AiAnalysis() {
             <div
               style={{
                 borderRadius: '24px',
-                background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
+                background: '#ffffff',
+                border: '1px solid #fde68a',
                 padding: '28px',
-                boxShadow: 'var(--shadow-card, 0 20px 50px rgba(0, 0, 0, 0.3))',
+                boxShadow: '0 10px 28px rgba(15, 23, 42, 0.06)',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '14px', flexWrap: 'wrap', gap: '10px' }}>
@@ -2304,10 +2321,10 @@ function AiAnalysis() {
                     <span className="mk-kicker-dot" />
                     <span>SUPPORTING TOOL &bull; SYMPTOM OBSERVATION CHECKLIST</span>
                   </div>
-                  <h3 style={{ fontFamily: 'Sora', fontSize: '1.4rem', fontWeight: 800, color: '#ffffff', margin: 0 }}>
+                  <h3 style={{ fontFamily: 'Sora', fontSize: '1.4rem', fontWeight: 800, color: '#0f172a', margin: 0 }}>
                     Multi-Symptom Swine Observation &amp; Checklist Tool
                   </h3>
-                  <p style={{ color: 'var(--text-muted, #94a3b8)', fontSize: '0.88rem', margin: '4px 0 0 0' }}>
+                  <p style={{ color: '#475569', fontSize: '0.88rem', margin: '4px 0 0 0' }}>
                     Different swine diseases exhibit similar outward signs (e.g., fever, skin redness, lethargy).
                     Select observed symptoms below to view potential health considerations and care recommendations.
                   </p>
@@ -2334,9 +2351,9 @@ function AiAnalysis() {
               </div>
 
               {differentialOpen && (
-                <div style={{ marginTop: '20px', paddingTop: '20px', borderTop: '1px solid rgba(255, 255, 255, 0.08)' }}>
+                <div style={{ marginTop: '20px', paddingTop: '20px', borderTop: '1px solid #fde68a' }}>
                   {/* Symptom Checkbox Grid */}
-                  <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#06b6d4', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
+                  <div style={{ fontWeight: 700, fontSize: '0.85rem', color: '#0284c7', marginBottom: '12px', textTransform: 'uppercase', letterSpacing: '0.05em' }}>
                     Select Observed Clinical Symptoms:
                   </div>
 
@@ -2355,8 +2372,8 @@ function AiAnalysis() {
                           key={sym.id}
                           onClick={() => toggleSymptom(sym.id)}
                           style={{
-                            background: isSelected ? 'rgba(6, 182, 212, 0.12)' : 'rgba(255, 255, 255, 0.02)',
-                            border: `1px solid ${isSelected ? '#06b6d4' : 'rgba(255, 255, 255, 0.08)'}`,
+                            background: isSelected ? '#eff6ff' : '#fffdf5',
+                            border: `1px solid ${isSelected ? '#0284c7' : '#fde68a'}`,
                             borderRadius: '10px',
                             padding: '12px 14px',
                             display: 'flex',
@@ -2367,15 +2384,15 @@ function AiAnalysis() {
                           }}
                         >
                           {isSelected ? (
-                            <CheckSquare size={18} color="#06b6d4" />
+                            <CheckSquare size={18} color="#0284c7" />
                           ) : (
-                            <Square size={18} color="var(--text-muted, #64748b)" />
+                            <Square size={18} color="#64748b" />
                           )}
                           <div style={{ flex: 1 }}>
-                            <div style={{ fontSize: '0.85rem', color: isSelected ? '#ffffff' : 'var(--text-muted, #94a3b8)', fontWeight: isSelected ? 700 : 400 }}>
+                            <div style={{ fontSize: '0.85rem', color: '#0f172a', fontWeight: isSelected ? 700 : 500 }}>
                               {sym.label}
                             </div>
-                            <span style={{ fontSize: '10px', fontFamily: 'JetBrains Mono', color: isSelected ? '#38bdf8' : '#64748b' }}>
+                            <span style={{ fontSize: '10px', fontFamily: 'JetBrains Mono', color: isSelected ? '#0369a1' : '#64748b' }}>
                               {sym.tag}
                             </span>
                           </div>
@@ -2385,7 +2402,7 @@ function AiAnalysis() {
                   </div>
 
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: '10px', marginBottom: '24px' }}>
-                    <div style={{ fontSize: '0.82rem', color: 'var(--text-muted, #94a3b8)' }}>
+                    <div style={{ fontSize: '0.82rem', color: '#475569' }}>
                       Selected <strong>{selectedSymptoms.length}</strong> symptoms for <strong>{currentBreedObj.name}</strong>
                     </div>
 
@@ -2415,20 +2432,20 @@ function AiAnalysis() {
                   {differentialResults && (
                     <div
                       style={{
-                        background: 'rgba(255, 255, 255, 0.02)',
-                        border: '1px solid rgba(255, 255, 255, 0.08)',
+                        background: '#fffdf5',
+                        border: '1px solid #fde68a',
                         borderRadius: '16px',
                         padding: '20px',
                       }}
                     >
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '16px', flexWrap: 'wrap', gap: '8px' }}>
-                        <div style={{ fontFamily: 'Sora', fontSize: '1.15rem', fontWeight: 800, color: '#ffffff' }}>
+                        <div style={{ fontFamily: 'Sora', fontSize: '1.15rem', fontWeight: 800, color: '#0f172a' }}>
                           Symptom Match &amp; Disease Reference Ranking
                         </div>
                         {differentialResults.pvoAlertTriggerRecommended && (
                           <span
                             style={{
-                              background: '#f43f5e',
+                              background: '#dc2626',
                               color: '#ffffff',
                               padding: '4px 10px',
                               borderRadius: '6px',
@@ -2447,15 +2464,15 @@ function AiAnalysis() {
                           <div
                             key={index}
                             style={{
-                              background: index === 0 ? 'rgba(244, 63, 94, 0.08)' : 'rgba(255, 255, 255, 0.02)',
-                              border: `1px solid ${index === 0 ? 'rgba(244, 63, 94, 0.35)' : 'rgba(255, 255, 255, 0.06)'}`,
+                              background: index === 0 ? '#fef2f2' : '#ffffff',
+                              border: `1px solid ${index === 0 ? '#fecaca' : '#fde68a'}`,
                               borderRadius: '12px',
                               padding: '14px 18px',
                             }}
                           >
                             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '6px' }}>
                               <div>
-                                <strong style={{ color: index === 0 ? '#ffffff' : 'var(--text-muted, #94a3b8)', fontSize: '1rem' }}>
+                                <strong style={{ color: '#0f172a', fontSize: '1rem' }}>
                                   #{index + 1} {diff.disease}
                                 </strong>
                                 <span style={{ fontSize: '11px', color: '#64748b', marginLeft: '8px' }}>
@@ -2463,17 +2480,17 @@ function AiAnalysis() {
                                 </span>
                               </div>
 
-                              <div style={{ fontFamily: 'JetBrains Mono', fontSize: '1.1rem', fontWeight: 800, color: index === 0 ? '#f43f5e' : '#10b981' }}>
+                              <div style={{ fontFamily: 'JetBrains Mono', fontSize: '1.1rem', fontWeight: 800, color: index === 0 ? '#dc2626' : '#059669' }}>
                                 {diff.probability}% MATCH
                               </div>
                             </div>
 
-                            <div style={{ fontSize: '0.82rem', color: 'var(--text-muted, #94a3b8)', lineHeight: 1.5, marginBottom: '4px' }}>
-                              <strong style={{ color: '#ffffff' }}>Distinguishing Sign: </strong>
+                            <div style={{ fontSize: '0.82rem', color: '#475569', lineHeight: 1.5, marginBottom: '4px' }}>
+                              <strong style={{ color: '#0f172a' }}>Distinguishing Sign: </strong>
                               {diff.differentialClues}
                             </div>
 
-                            <div style={{ fontSize: '0.78rem', color: '#38bdf8' }}>
+                            <div style={{ fontSize: '0.78rem', color: '#0284c7' }}>
                               <strong>Affected Breeds: </strong> {diff.affectedBreeds}
                             </div>
                           </div>
@@ -2493,8 +2510,8 @@ function AiAnalysis() {
             style={{
               position: 'fixed',
               inset: 0,
-              background: 'rgba(0, 0, 0, 0.75)',
-              backdropFilter: 'blur(8px)',
+              background: 'rgba(15, 23, 42, 0.55)',
+              backdropFilter: 'blur(6px)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
@@ -2504,30 +2521,30 @@ function AiAnalysis() {
           >
             <div
               style={{
-                background: 'var(--surface-card, #0d1320)',
-                border: '1px solid var(--border-strong, rgba(244, 63, 94, 0.35))',
+                background: '#ffffff',
+                border: '1px solid #fde68a',
                 borderRadius: '20px',
                 padding: '28px',
                 maxWidth: '480px',
                 width: '100%',
-                boxShadow: '0 25px 50px rgba(0, 0, 0, 0.5)',
+                boxShadow: '0 24px 50px rgba(15, 23, 42, 0.22)',
                 position: 'relative',
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '14px' }}>
-                <Server size={22} color="var(--accent-rose, #f43f5e)" />
-                <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 800, color: '#ffffff' }}>
+                <Server size={22} color="#ca8a04" />
+                <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 800, color: '#0f172a' }}>
                   Raspberry Pi 5 Node Configuration
                 </h3>
               </div>
 
-              <p style={{ fontSize: '0.84rem', color: 'var(--text-muted, #94a3b8)', lineHeight: 1.5, marginBottom: '18px' }}>
+              <p style={{ fontSize: '0.84rem', color: '#475569', lineHeight: 1.5, marginBottom: '18px' }}>
                 Configure the local area network (LAN) IP and streaming port of your Raspberry Pi 5 Edge Hub deployed in the swine pen.
               </p>
 
               <div style={{ display: 'flex', flexDirection: 'column', gap: '14px', marginBottom: '20px' }}>
                 <div>
-                  <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', display: 'block', marginBottom: '6px' }}>
+                  <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', display: 'block', marginBottom: '6px' }}>
                     Raspberry Pi Host IP &amp; Port:
                   </label>
                   <input
@@ -2544,7 +2561,7 @@ function AiAnalysis() {
                 </div>
 
                 <div>
-                  <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', display: 'block', marginBottom: '6px' }}>
+                  <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', display: 'block', marginBottom: '6px' }}>
                     Camera Sensor Module:
                   </label>
                   <select
@@ -2559,7 +2576,7 @@ function AiAnalysis() {
                 </div>
 
                 <div>
-                  <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#ffffff', display: 'block', marginBottom: '6px' }}>
+                  <label style={{ fontSize: '0.8rem', fontWeight: 700, color: '#0f172a', display: 'block', marginBottom: '6px' }}>
                     Stream Resolution &amp; Frame Rate:
                   </label>
                   <select
@@ -2593,9 +2610,9 @@ function AiAnalysis() {
                   type="button"
                   onClick={() => setRaspiConfigModalOpen(false)}
                   style={{
-                    background: 'rgba(255, 255, 255, 0.08)',
-                    border: '1px solid rgba(255, 255, 255, 0.15)',
-                    color: 'var(--text-main, #ffffff)',
+                    background: '#fffdf5',
+                    border: '1px solid #fde68a',
+                    color: '#0f172a',
                     padding: '12px 18px',
                     borderRadius: '12px',
                     fontSize: '0.88rem',
@@ -2612,8 +2629,8 @@ function AiAnalysis() {
       </main>
 
       <footer className="lp-footer" style={{ marginTop: '20px' }}>
-        <div className="container-pro" style={{ textAlign: 'center', color: 'var(--text-muted, #94a3b8)' }}>
-          <div style={{ fontSize: '1.1rem', fontWeight: 800, color: 'var(--text-main, #ffffff)', marginBottom: '6px' }}>{BRAND_NAME}</div>
+        <div className="container-pro" style={{ textAlign: 'center', color: '#475569' }}>
+          <div style={{ fontSize: '1.1rem', fontWeight: 800, color: '#0f172a', marginBottom: '6px' }}>{BRAND_NAME}</div>
           <div style={{ fontSize: '0.85rem' }}>Swine Health Monitoring &bull; Native Pig Dermal Calibration &bull; Provincial Veterinary Office Surveillance</div>
         </div>
       </footer>

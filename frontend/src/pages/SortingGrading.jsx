@@ -268,8 +268,8 @@ function SortingGrading() {
                 gap: '14px',
                 padding: '16px 20px',
                 borderRadius: '16px',
-                background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
+                background: 'var(--surface-card, #ffffff)',
+                border: '1px solid var(--border-subtle, #fde68a)',
               }}
             >
               {/* Severity Buttons */}
@@ -280,9 +280,9 @@ function SortingGrading() {
                     type="button"
                     onClick={() => setFilterSeverity(sev)}
                     style={{
-                      background: filterSeverity === sev ? 'var(--accent-rose, #f43f5e)' : 'rgba(255, 255, 255, 0.05)',
-                      color: filterSeverity === sev ? '#ffffff' : 'var(--text-muted, #94a3b8)',
-                      border: `1px solid ${filterSeverity === sev ? 'var(--accent-rose, #f43f5e)' : 'var(--border-subtle, rgba(255, 255, 255, 0.1))'}`,
+                      background: filterSeverity === sev ? '#facc15' : '#fffdf5',
+                      color: filterSeverity === sev ? '#0f172a' : 'var(--text-muted, #475569)',
+                      border: `1px solid ${filterSeverity === sev ? '#eab308' : '#fde68a'}`,
                       padding: '7px 14px',
                       borderRadius: '8px',
                       fontSize: '0.82rem',
@@ -316,14 +316,15 @@ function SortingGrading() {
                   style={{
                     padding: '8px 12px',
                     borderRadius: '8px',
-                    border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
-                    background: 'rgba(255, 255, 255, 0.04)',
-                    color: 'var(--text-muted, #94a3b8)',
+                    border: '1px solid var(--border-subtle, #fde68a)',
+                    background: '#fffdf5',
+                    color: 'var(--text-muted, #475569)',
                     cursor: 'pointer',
                     display: 'flex',
                     alignItems: 'center',
                     gap: '4px',
                     fontSize: '0.82rem',
+                    fontWeight: 600,
                   }}
                   title="Reload scans"
                 >
@@ -345,10 +346,10 @@ function SortingGrading() {
                 style={{
                   padding: '48px 24px',
                   borderRadius: '20px',
-                  background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                  border: '1px dashed var(--border-subtle, rgba(255, 255, 255, 0.15))',
+                  background: 'var(--surface-card, #ffffff)',
+                  border: '1px dashed #fde68a',
                   textAlign: 'center',
-                  color: 'var(--text-muted, #94a3b8)',
+                  color: 'var(--text-muted, #475569)',
                 }}
               >
                 <div
@@ -356,8 +357,9 @@ function SortingGrading() {
                     width: '52px',
                     height: '52px',
                     borderRadius: '50%',
-                    background: 'rgba(244, 63, 94, 0.1)',
-                    color: 'var(--accent-rose, #f43f5e)',
+                    background: '#fef9c3',
+                    border: '1px solid #fde047',
+                    color: '#ca8a04',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
@@ -366,7 +368,7 @@ function SortingGrading() {
                 >
                   <Layers size={24} />
                 </div>
-                <h3 style={{ fontFamily: 'Sora', fontSize: '1.2rem', color: 'var(--text-main, #ffffff)', margin: '0 0 6px 0' }}>
+                <h3 style={{ fontFamily: 'Sora', fontSize: '1.2rem', color: 'var(--text-main, #0f172a)', margin: '0 0 6px 0' }}>
                   No Diagnostic Scans Found
                 </h3>
                 <p style={{ fontSize: '0.85rem', maxWidth: '360px', margin: '0 auto 18px auto' }}>
@@ -401,8 +403,8 @@ function SortingGrading() {
                     String(scan.status || '').toLowerCase() === 'warning'
                   const isAlert = !isHealthy && !isMild
 
-                  const badgeColor = isHealthy ? '#10b981' : isMild ? '#f59e0b' : '#f43f5e'
-                  const badgeBg = isHealthy ? 'rgba(16, 185, 129, 0.15)' : isMild ? 'rgba(245, 158, 11, 0.15)' : 'rgba(244, 63, 94, 0.15)'
+                  const badgeColor = isHealthy ? '#047857' : isMild ? '#854d0e' : '#dc2626'
+                  const badgeBg = isHealthy ? '#ecfdf5' : isMild ? '#fef9c3' : '#fef2f2'
 
                   return (
                     <div
@@ -410,10 +412,10 @@ function SortingGrading() {
                       style={{
                         position: 'relative',
                         borderRadius: '18px',
-                        background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                        border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
+                        background: 'var(--surface-card, #ffffff)',
+                        border: '1px solid var(--border-subtle, #fde68a)',
                         padding: '18px',
-                        boxShadow: 'var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.22))',
+                        boxShadow: 'var(--shadow-card, 0 8px 24px rgba(15, 23, 42, 0.05))',
                         display: 'flex',
                         flexDirection: 'column',
                         justifyContent: 'space-between',
@@ -425,11 +427,11 @@ function SortingGrading() {
                       {/* Header Row: Pen ID & Severity Badge */}
                       <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                         <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                          <MapPin size={14} color="var(--accent-rose, #f43f5e)" />
-                          <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>
+                          <MapPin size={14} color="#ca8a04" />
+                          <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>
                             {scan.penId || 'Pen B-12'}
                           </span>
-                          <span style={{ fontSize: '11px', color: 'var(--text-muted, #94a3b8)' }}>• {scan.swineId || 'Swine #0482'}</span>
+                          <span style={{ fontSize: '11px', color: 'var(--text-muted, #64748b)' }}>• {scan.swineId || 'Swine #0482'}</span>
                         </div>
 
                         <span
@@ -463,7 +465,7 @@ function SortingGrading() {
                               height: '74px',
                               borderRadius: '12px',
                               objectFit: 'cover',
-                              border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
+                              border: '1px solid #fde68a',
                             }}
                           />
                         ) : (
@@ -472,11 +474,12 @@ function SortingGrading() {
                               width: '74px',
                               height: '74px',
                               borderRadius: '12px',
-                              background: 'rgba(255, 255, 255, 0.04)',
+                              background: '#fefce8',
+                              border: '1px solid #fde68a',
                               display: 'flex',
                               alignItems: 'center',
                               justifyContent: 'center',
-                              color: 'var(--text-muted, #94a3b8)',
+                              color: '#ca8a04',
                             }}
                           >
                             <ScanLine size={24} />
@@ -484,18 +487,18 @@ function SortingGrading() {
                         )}
 
                         <div style={{ flex: 1 }}>
-                          <h4 style={{ margin: '0 0 4px 0', fontFamily: 'Sora', fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>
+                          <h4 style={{ margin: '0 0 4px 0', fontFamily: 'Sora', fontSize: '0.98rem', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>
                             {scan.condition || scan.details || 'Swine Dermis Inspection'}
                           </h4>
-                          <div style={{ display: 'flex', gap: '8px', fontSize: '0.78rem', color: 'var(--text-muted, #94a3b8)', flexWrap: 'wrap' }}>
-                            <span>Confidence: <strong style={{ color: '#10b981' }}>{scan.confidence || '96.8%'}</strong></span>
-                            {scan.affectedArea && <span>Area: <strong style={{ color: 'var(--text-main, #ffffff)' }}>{scan.affectedArea}</strong></span>}
+                          <div style={{ display: 'flex', gap: '8px', fontSize: '0.78rem', color: 'var(--text-muted, #475569)', flexWrap: 'wrap' }}>
+                            <span>Confidence: <strong style={{ color: '#059669' }}>{scan.confidence || '96.8%'}</strong></span>
+                            {scan.affectedArea && <span>Area: <strong style={{ color: 'var(--text-main, #0f172a)' }}>{scan.affectedArea}</strong></span>}
                           </div>
-                          <div style={{ fontSize: '0.74rem', color: '#38bdf8', marginTop: '4px', fontWeight: 700 }}>
+                          <div style={{ fontSize: '0.74rem', color: '#0369a1', marginTop: '4px', fontWeight: 700 }}>
                             Body Part: {scan.bodyPart || inferBodyPartFromCondition(scan.condition).name}
                           </div>
-                          <div style={{ fontSize: '0.72rem', color: '#cbd5e1', marginTop: '2px' }}>
-                            IR Temp (MLX90614): <strong style={{ color: isHealthy ? '#10b981' : '#fb7185' }}>{scan.pigBodyTemp || (isHealthy ? '38.8°C' : '40.8°C')}</strong> &bull; {scan.appetiteBehavior || (isHealthy ? 'Normal Appetite' : 'Loss of Appetite Flag')}
+                          <div style={{ fontSize: '0.72rem', color: '#475569', marginTop: '2px' }}>
+                            IR Temp (MLX90614): <strong style={{ color: isHealthy ? '#059669' : '#dc2626' }}>{scan.pigBodyTemp || (isHealthy ? '38.8°C' : '40.8°C')}</strong> &bull; {scan.appetiteBehavior || (isHealthy ? 'Normal Appetite' : 'Loss of Appetite Flag')}
                           </div>
                         </div>
                       </div>
@@ -506,15 +509,15 @@ function SortingGrading() {
                           style={{
                             padding: '10px 12px',
                             borderRadius: '10px',
-                            background: 'rgba(255, 255, 255, 0.025)',
-                            border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.06))',
+                            background: '#fffdf5',
+                            border: '1px solid #fde68a',
                             fontSize: '0.78rem',
-                            color: 'var(--text-muted, #94a3b8)',
+                            color: 'var(--text-muted, #475569)',
                             lineHeight: 1.45,
                           }}
                         >
-                          <div style={{ fontWeight: 700, color: 'var(--text-main, #ffffff)', marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '5px' }}>
-                            <ShieldAlert size={12} color="var(--accent-rose, #f43f5e)" />
+                          <div style={{ fontWeight: 700, color: 'var(--text-main, #0f172a)', marginBottom: '2px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                            <ShieldAlert size={12} color="#dc2626" />
                             <span>Action Protocol:</span>
                           </div>
                           {scan.recommendation}
@@ -522,9 +525,9 @@ function SortingGrading() {
                       )}
 
                       {/* Footer Actions */}
-                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '10px', borderTop: '1px solid var(--border-subtle, rgba(255,255,255,0.06))', fontSize: '0.73rem', color: 'var(--text-muted, #94a3b8)' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', paddingTop: '10px', borderTop: '1px solid #fef3c7', fontSize: '0.73rem', color: 'var(--text-muted, #475569)' }}>
                         <span style={{ display: 'inline-flex', alignItems: 'center', gap: '5px', fontFamily: 'JetBrains Mono', fontSize: '0.7rem' }}>
-                          <Clock size={12} color="#38bdf8" />
+                          <Clock size={12} color="#0284c7" />
                           {scan.formattedDateTime || formatExactScanDateTime(scan.timestamp)}
                         </span>
                         <button
@@ -536,12 +539,13 @@ function SortingGrading() {
                           style={{
                             background: 'transparent',
                             border: 'none',
-                            color: '#ef4444',
+                            color: '#dc2626',
                             cursor: 'pointer',
                             display: 'inline-flex',
                             alignItems: 'center',
                             gap: '4px',
                             fontSize: '0.74rem',
+                            fontWeight: 600,
                           }}
                         >
                           <Trash2 size={13} />
@@ -565,12 +569,12 @@ function SortingGrading() {
                     marginTop: '24px',
                     padding: '14px 20px',
                     borderRadius: '14px',
-                    background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                    border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
+                    background: 'var(--surface-card, #ffffff)',
+                    border: '1px solid var(--border-subtle, #fde68a)',
                     fontSize: '0.84rem',
                   }}
                 >
-                  <div style={{ color: 'var(--text-muted, #94a3b8)', fontFamily: 'JetBrains Mono', fontSize: '0.8rem' }}>
+                  <div style={{ color: 'var(--text-muted, #475569)', fontFamily: 'JetBrains Mono', fontSize: '0.8rem' }}>
                     Showing {(currentPage - 1) * ITEMS_PER_PAGE + 1}–{Math.min(currentPage * ITEMS_PER_PAGE, filteredScans.length)} of {filteredScans.length} Diagnostic Records
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
@@ -581,9 +585,9 @@ function SortingGrading() {
                       style={{
                         padding: '6px 12px',
                         borderRadius: '8px',
-                        border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
-                        background: currentPage === 1 ? 'rgba(255, 255, 255, 0.02)' : 'rgba(255, 255, 255, 0.06)',
-                        color: currentPage === 1 ? 'var(--text-faint, #64748b)' : 'var(--text-main, #ffffff)',
+                        border: '1px solid #fde68a',
+                        background: currentPage === 1 ? '#fefce8' : '#ffffff',
+                        color: currentPage === 1 ? '#94a3b8' : '#0f172a',
                         cursor: currentPage === 1 ? 'not-allowed' : 'pointer',
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -596,7 +600,7 @@ function SortingGrading() {
                       <ChevronLeft size={14} />
                       <span>Previous</span>
                     </button>
-                    <span style={{ padding: '0 8px', fontFamily: 'JetBrains Mono', fontSize: '0.82rem', color: 'var(--text-main, #ffffff)' }}>
+                    <span style={{ padding: '0 8px', fontFamily: 'JetBrains Mono', fontSize: '0.82rem', color: 'var(--text-main, #0f172a)', fontWeight: 700 }}>
                       Page {currentPage} of {totalPages}
                     </span>
                     <button
@@ -606,9 +610,9 @@ function SortingGrading() {
                       style={{
                         padding: '6px 12px',
                         borderRadius: '8px',
-                        border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
-                        background: currentPage === totalPages ? 'rgba(255, 255, 255, 0.02)' : 'rgba(255, 255, 255, 0.06)',
-                        color: currentPage === totalPages ? 'var(--text-faint, #64748b)' : 'var(--text-main, #ffffff)',
+                        border: '1px solid #fde68a',
+                        background: currentPage === totalPages ? '#fefce8' : '#ffffff',
+                        color: currentPage === totalPages ? '#94a3b8' : '#0f172a',
                         cursor: currentPage === totalPages ? 'not-allowed' : 'pointer',
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -646,7 +650,7 @@ function SortingGrading() {
               position: 'fixed',
               inset: 0,
               zIndex: 100,
-              background: 'rgba(0,0,0,0.7)',
+              background: 'rgba(15, 23, 42, 0.45)',
               backdropFilter: 'blur(8px)',
               display: 'flex',
               alignItems: 'center',
@@ -659,16 +663,16 @@ function SortingGrading() {
                 width: '100%',
                 maxWidth: '420px',
                 borderRadius: '18px',
-                background: 'var(--surface-card, rgba(13, 19, 32, 0.95))',
-                border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.15))',
+                background: '#ffffff',
+                border: '1px solid #fde68a',
                 padding: '24px',
-                boxShadow: '0 20px 50px rgba(0,0,0,0.5)',
+                boxShadow: '0 20px 50px rgba(15, 23, 42, 0.18)',
               }}
             >
-              <h3 style={{ fontFamily: 'Sora', fontSize: '1.15rem', color: 'var(--text-main, #ffffff)', margin: '0 0 8px 0' }}>
+              <h3 style={{ fontFamily: 'Sora', fontSize: '1.15rem', color: 'var(--text-main, #0f172a)', margin: '0 0 8px 0' }}>
                 Delete Diagnostic Record?
               </h3>
-              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted, #94a3b8)', lineHeight: 1.5, margin: '0 0 20px 0' }}>
+              <p style={{ fontSize: '0.85rem', color: 'var(--text-muted, #475569)', lineHeight: 1.5, margin: '0 0 20px 0' }}>
                 Are you sure you want to remove the scan record for <strong>{scanToDelete.condition || 'Swine Scan'}</strong> in {scanToDelete.penId || 'Pen'}?
               </p>
               <div style={{ display: 'flex', justifyContent: 'flex-end', gap: '10px' }}>
@@ -678,9 +682,9 @@ function SortingGrading() {
                   style={{
                     padding: '8px 16px',
                     borderRadius: '8px',
-                    border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.12))',
-                    background: 'transparent',
-                    color: 'var(--text-muted, #94a3b8)',
+                    border: '1px solid #fde68a',
+                    background: '#fffdf5',
+                    color: '#475569',
                     fontWeight: 700,
                     cursor: 'pointer',
                   }}
@@ -694,7 +698,7 @@ function SortingGrading() {
                     padding: '8px 16px',
                     borderRadius: '8px',
                     border: 'none',
-                    background: '#ef4444',
+                    background: '#dc2626',
                     color: '#ffffff',
                     fontWeight: 700,
                     cursor: 'pointer',

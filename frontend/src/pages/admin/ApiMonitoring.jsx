@@ -168,19 +168,19 @@ const ApiMonitoring = () => {
           <div style={{ height: '260px', width: '100%' }}>
             <ResponsiveContainer width="100%" height="100%">
               <LineChart data={latencyData}>
-                <CartesianGrid strokeDasharray="3 3" stroke="rgba(255,255,255,0.06)" vertical={false} />
+                <CartesianGrid strokeDasharray="3 3" stroke="rgba(15,23,42,0.08)" vertical={false} />
                 <XAxis dataKey="time" stroke="#64748b" tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 11 }} />
                 <YAxis stroke="#64748b" tickLine={false} axisLine={false} tick={{ fill: '#64748b', fontSize: 11 }} unit="ms" />
                 <Tooltip
                   contentStyle={{
-                    backgroundColor: '#0e172a',
-                    border: '1px solid rgba(255,255,255,0.15)',
+                    backgroundColor: '#ffffff',
+                    border: '1px solid #fde68a',
                     borderRadius: '8px',
-                    color: '#ffffff',
+                    color: '#0f172a',
                     fontSize: '0.85rem'
                   }}
                 />
-                <Line type="monotone" dataKey="ms" stroke="#10b981" strokeWidth={2.5} dot={false} activeDot={{ r: 5 }} />
+                <Line type="monotone" dataKey="ms" stroke="#ca8a04" strokeWidth={2.5} dot={false} activeDot={{ r: 5 }} />
               </LineChart>
             </ResponsiveContainer>
           </div>
@@ -190,7 +190,7 @@ const ApiMonitoring = () => {
           <div className="admin-card-header">
             <div>
               <h2 className="admin-card-title">
-                <Server size={18} color="#10b981" />
+                <Server size={18} color="#059669" />
                 Microservices Status
               </h2>
               <p className="admin-card-desc">Component readiness for real-time smallholder scans</p>
@@ -205,7 +205,7 @@ const ApiMonitoring = () => {
                   alignItems: 'center',
                   justifyContent: 'space-between',
                   padding: '12px 14px',
-                  backgroundColor: 'var(--admin-bg-elevated)',
+                  backgroundColor: '#fffdf5',
                   borderRadius: '8px',
                   border: '1px solid var(--admin-border-subtle)',
                 }}
@@ -216,19 +216,19 @@ const ApiMonitoring = () => {
                     fontWeight: 800,
                     padding: '2px 6px',
                     borderRadius: '4px',
-                    backgroundColor: 'rgba(59, 130, 246, 0.15)',
-                    color: '#60a5fa',
-                    border: '1px solid rgba(59, 130, 246, 0.3)',
+                    backgroundColor: '#eff6ff',
+                    color: '#0369a1',
+                    border: '1px solid #bfdbfe',
                     fontFamily: 'var(--admin-font-mono)'
                   }}>
                     {ep.method}
                   </span>
-                  <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#ffffff' }}>
+                  <span style={{ fontSize: '0.85rem', fontWeight: 600, color: '#0f172a' }}>
                     {ep.path}
                   </span>
                 </div>
                 <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                  <span style={{ fontSize: '0.75rem', color: '#34d399', fontFamily: 'var(--admin-font-mono)' }}>
+                  <span style={{ fontSize: '0.75rem', color: '#059669', fontFamily: 'var(--admin-font-mono)' }}>
                     {ep.latency}
                   </span>
                   <CheckCircle2 size={16} color="#10b981" />

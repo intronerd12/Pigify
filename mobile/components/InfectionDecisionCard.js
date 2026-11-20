@@ -12,7 +12,7 @@ export const MOBILE_INFECTION_CATALOG = [
     localName: 'Lagnat-Baboy Aprikano',
     priorityScore: 100,
     category: 'Reportable Viral Hemorrhagic',
-    color: '#F43F5E',
+    color: '#DC2626',
     penZone: 'Strict In-Place Pen Lockdown (Do NOT Move Pig)',
     doFirstImmediate:
       'Lock the affected pen gate immediately. Do NOT move the pig past healthy pens, do NOT slaughter or sell, and halt all visitor/trader entry.',
@@ -231,7 +231,7 @@ export default function InfectionDecisionCard({
     <View style={styles.card}>
       {/* Header */}
       <View style={styles.kickerRow}>
-        <Ionicons name="medkit" size={13} color="#FB7185" />
+        <Ionicons name="medkit" size={13} color="#DC2626" />
         <Text style={styles.kickerText}>{contextTitle}</Text>
       </View>
 
@@ -263,7 +263,7 @@ export default function InfectionDecisionCard({
               <Ionicons
                 name="flash"
                 size={12}
-                color={isMatch ? '#FB7185' : '#94A3B8'}
+                color={isMatch ? '#854D0E' : '#64748B'}
               />
               <Text style={[styles.presetBtnText, isMatch && styles.presetBtnTextActive]}>
                 {preset.label}
@@ -427,8 +427,8 @@ export default function InfectionDecisionCard({
             <Text style={styles.stepDesc}>
               {isMultiInfection
                 ? `Never mix ${activeInfections
-                    .map((i) => i.shortName)
-                    .join(' and ')} pigs in the same hospital pen. Partition each condition separately.`
+                  .map((i) => i.shortName)
+                  .join(' and ')} pigs in the same hospital pen. Partition each condition separately.`
                 : 'Isolate the affected pig at least 10 meters away and block pen slurry drainage from flowing into adjacent pens.'}
             </Text>
           </View>
@@ -472,7 +472,7 @@ export default function InfectionDecisionCard({
             style={styles.mapBtn}
             activeOpacity={0.85}
           >
-            <Ionicons name="map" size={14} color="#FFFFFF" />
+            <Ionicons name="map" size={14} color="#0F172A" />
             <Text style={styles.mapBtnText}>Luna GIS Map</Text>
           </TouchableOpacity>
         )}
@@ -483,7 +483,7 @@ export default function InfectionDecisionCard({
             style={styles.chatBtn}
             activeOpacity={0.85}
           >
-            <Ionicons name="chatbubbles" size={14} color="#38BDF8" />
+            <Ionicons name="chatbubbles" size={14} color="#0369A1" />
             <Text style={styles.chatBtnText}>Ask Dr. Pigify</Text>
           </TouchableOpacity>
         )}
@@ -493,7 +493,7 @@ export default function InfectionDecisionCard({
           style={styles.callBtn}
           activeOpacity={0.85}
         >
-          <Ionicons name="call" size={14} color="#10B981" />
+          <Ionicons name="call" size={14} color="#047857" />
           <Text style={styles.callBtnText}>Call MAO Luna</Text>
         </TouchableOpacity>
       </View>
@@ -507,7 +507,7 @@ const createStyles = (colors, isDark) =>
       backgroundColor: colors.bgCard,
       borderRadius: 18,
       borderWidth: 1,
-      borderColor: isDark ? 'rgba(244, 63, 94, 0.32)' : 'rgba(225, 29, 72, 0.22)',
+      borderColor: colors.borderCard,
       padding: 16,
       marginVertical: 10,
     },
@@ -520,7 +520,7 @@ const createStyles = (colors, isDark) =>
     kickerText: {
       fontSize: 10,
       fontWeight: '800',
-      color: colors.primaryHover,
+      color: '#B45309',
       letterSpacing: 0.7,
       textTransform: 'uppercase',
     },
@@ -552,8 +552,8 @@ const createStyles = (colors, isDark) =>
       borderColor: colors.borderCard,
     },
     presetBtnActive: {
-      backgroundColor: isDark ? 'rgba(244, 63, 94, 0.16)' : 'rgba(225, 29, 72, 0.12)',
-      borderColor: colors.primary,
+      backgroundColor: '#FEF9C3',
+      borderColor: '#CA8A04',
     },
     presetBtnText: {
       fontSize: 11,
@@ -561,7 +561,8 @@ const createStyles = (colors, isDark) =>
       color: colors.textMuted,
     },
     presetBtnTextActive: {
-      color: colors.primaryHover,
+      color: '#854D0E',
+      fontWeight: '800',
     },
     chipsWrap: {
       flexDirection: 'row',
@@ -741,54 +742,56 @@ const createStyles = (colors, isDark) =>
       borderTopWidth: 1,
       borderTopColor: colors.borderCard,
     },
-  mapBtn: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 5,
-    backgroundColor: '#F43F5E',
-    paddingVertical: 9,
-    borderRadius: 9,
-  },
-  mapBtnText: {
-    fontSize: 11.5,
-    fontWeight: '800',
-    color: '#FFFFFF',
-  },
-  chatBtn: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 5,
-    backgroundColor: 'rgba(56, 189, 248, 0.14)',
-    borderWidth: 1,
-    borderColor: 'rgba(56, 189, 248, 0.4)',
-    paddingVertical: 9,
-    borderRadius: 9,
-  },
-  chatBtnText: {
-    fontSize: 11.5,
-    fontWeight: '800',
-    color: '#38BDF8',
-  },
-  callBtn: {
-    flex: 1,
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'center',
-    gap: 5,
-    backgroundColor: 'rgba(16, 185, 129, 0.14)',
-    borderWidth: 1,
-    borderColor: 'rgba(16, 185, 129, 0.4)',
-    paddingVertical: 9,
-    borderRadius: 9,
-  },
-  callBtnText: {
-    fontSize: 11.5,
-    fontWeight: '800',
-    color: '#10B981',
-  },
-});
+    mapBtn: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 5,
+      backgroundColor: '#FACC15',
+      borderWidth: 1,
+      borderColor: '#CA8A04',
+      paddingVertical: 9,
+      borderRadius: 9,
+    },
+    mapBtnText: {
+      fontSize: 11.5,
+      fontWeight: '800',
+      color: '#0F172A',
+    },
+    chatBtn: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 5,
+      backgroundColor: '#EFF6FF',
+      borderWidth: 1,
+      borderColor: '#93C5FD',
+      paddingVertical: 9,
+      borderRadius: 9,
+    },
+    chatBtnText: {
+      fontSize: 11.5,
+      fontWeight: '800',
+      color: '#0369A1',
+    },
+    callBtn: {
+      flex: 1,
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'center',
+      gap: 5,
+      backgroundColor: '#ECFDF5',
+      borderWidth: 1,
+      borderColor: '#6EE7B7',
+      paddingVertical: 9,
+      borderRadius: 9,
+    },
+    callBtnText: {
+      fontSize: 11.5,
+      fontWeight: '800',
+      color: '#047857',
+    },
+  });
 

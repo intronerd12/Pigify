@@ -363,7 +363,7 @@ function HowItWorks() {
 
                   <div className="swine-telemetry-item">
                     <span className="swine-telemetry-label">Suggested Severity</span>
-                    <span className="swine-telemetry-val" style={{ color: currentSim.severityType === 'danger' ? '#f43f5e' : currentSim.severityType === 'warning' ? '#f59e0b' : '#06b6d4' }}>
+                    <span className="swine-telemetry-val" style={{ color: currentSim.severityType === 'danger' ? '#dc2626' : currentSim.severityType === 'warning' ? '#d97706' : '#0284c7' }}>
                       {currentSim.severity}
                     </span>
                   </div>

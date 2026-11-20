@@ -21,11 +21,13 @@ import toast from 'react-hot-toast';
 import BrandMark from '../BrandMark';
 import { supabase } from '../../utils/supabase';
 import { BRAND_NAME } from '../../config/brand';
+import { useRole } from '../../context/RoleContext';
 import '../../pages/admin/Admin.css';
 
 const AdminLayout = () => {
   const location = useLocation();
   const navigate = useNavigate();
+  const { roleMeta, setRoleMatrixOpen } = useRole();
   const [showLogoutModal, setShowLogoutModal] = useState(false);
   const [adminAvatarError, setAdminAvatarError] = useState(false);
   const [currentUser, setCurrentUser] = useState(() => {
@@ -116,6 +118,15 @@ const AdminLayout = () => {
       ]
     },
     {
+      group: 'DA & LGU Surveillance',
+      items: [
+        { path: '/admin/heatmap', icon: <Activity size={18} />, label: 'Free ASF Heatmap' },
+        { path: '/admin/inventory', icon: <Users size={18} />, label: 'Owners & Pig Inventory' },
+        { path: '/admin/barangays', icon: <Layers size={18} />, label: 'Barangay Piggery Stats' },
+        { path: '/admin/dataset', icon: <PackageCheck size={18} />, label: 'Local DB & Annotations' },
+      ]
+    },
+    {
       group: 'Study Framework',
       items: [
         { path: '/admin/features', icon: <Layers size={18} />, label: 'Pathology & System Tabs' },
@@ -134,15 +145,15 @@ const AdminLayout = () => {
   ];
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: 'var(--admin-bg-base)', color: '#f8fafc' }}>
+    <div style={{ display: 'flex', minHeight: '100vh', backgroundColor: '#f4f7f4', color: '#1e293b' }}>
       {/* Sidebar */}
       <aside style={{
         width: '270px',
-        backgroundColor: '#0a101f',
-        borderRight: '1px solid var(--admin-border-subtle)',
+        backgroundColor: '#ffffff',
+        borderRight: '1px solid #d1dfd3',
         display: 'flex',
         flexDirection: 'column',
-        boxShadow: 'var(--admin-shadow-lg)',
+        boxShadow: '4px 0 24px rgba(27, 94, 32, 0.06)',
         position: 'fixed',
         top: 0,
         bottom: 0,
@@ -151,38 +162,59 @@ const AdminLayout = () => {
       }}>
         {/* Brand Header */}
         <div style={{
-          padding: '24px 20px',
-          borderBottom: '1px solid var(--admin-border-subtle)',
-          background: 'linear-gradient(180deg, #0e172a 0%, #0a101f 100%)'
+          padding: '20px 18px',
+          borderBottom: '2px solid #fdb813',
+          background: 'linear-gradient(135deg, #1b5e20 0%, #2e7d32 100%)',
+          color: '#ffffff',
         }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-            <Link to="/admin" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }} title="Pigify Admin Command">
+            <Link to="/admin" style={{ display: 'flex', alignItems: 'center', textDecoration: 'none', flexShrink: 0 }} title="Pigify DA Command">
               <BrandMark size={38} />
             </Link>
             <div>
               <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
-                <h1 style={{ fontSize: '1.25rem', fontWeight: '800', letterSpacing: '-0.02em', margin: 0, color: '#ffffff' }}>
+                <h1 style={{ fontSize: '1.2rem', fontWeight: '800', letterSpacing: '-0.02em', margin: 0, color: '#ffffff' }}>
                   {BRAND_NAME}
                 </h1>
                 <span style={{
-                  fontSize: '0.65rem',
+                  fontSize: '0.62rem',
                   fontWeight: 800,
                   textTransform: 'uppercase',
                   padding: '2px 6px',
                   borderRadius: '4px',
-                  background: 'rgba(16, 185, 129, 0.15)',
-                  border: '1px solid rgba(16, 185, 129, 0.35)',
-                  color: '#34d399',
+                  background: '#fdb813',
+                  color: '#1e293b',
                   letterSpacing: '0.05em'
                 }}>
-                  Admin
+                  DA • LGU
                 </span>
               </div>
-              <div style={{ fontSize: '0.72rem', color: '#94a3b8', marginTop: '2px' }}>
-                Swine Disease & Symptom Telemetry
+              <div style={{ fontSize: '0.7rem', color: '#dcfce7', marginTop: '2px' }}>
+                Luna, La Union • Veterinary Command
               </div>
             </div>
           </div>
+          <button
+            type="button"
+            onClick={() => setRoleMatrixOpen(true)}
+            style={{
+              marginTop: '10px',
+              width: '100%',
+              padding: '6px 10px',
+              borderRadius: '8px',
+              border: '1px solid rgba(253, 184, 19, 0.7)',
+              background: 'rgba(255, 255, 255, 0.14)',
+              color: '#fef3c7',
+              fontSize: '0.7rem',
+              fontWeight: 800,
+              display: 'flex',
+              alignItems: 'center',
+              justifyContent: 'space-between',
+            }}
+          >
+            <span>Role: {roleMeta.badgeLabel}</span>
+            <span style={{ textDecoration: 'underline' }}>Switch / Matrix</span>
+          </button>
         </div>
 
         {/* Navigation Groups */}
@@ -223,11 +255,11 @@ const AdminLayout = () => {
                           alignItems: 'center',
                           justifyContent: 'space-between',
                           padding: '10px 14px',
-                          color: active ? '#ffffff' : '#94a3b8',
-                          backgroundColor: active ? '#15223c' : 'transparent',
-                          border: active ? '1px solid rgba(16, 185, 129, 0.35)' : '1px solid transparent',
+                          color: active ? '#ffffff' : '#334155',
+                          backgroundColor: active ? '#1b5e20' : 'transparent',
+                          border: active ? '1px solid #fdb813' : '1px solid transparent',
                           textDecoration: 'none',
-                          fontWeight: active ? '600' : '500',
+                          fontWeight: active ? '700' : '500',
                           fontSize: '0.86rem',
                           borderRadius: '8px',
                           transition: 'all 0.15s ease',
@@ -235,19 +267,19 @@ const AdminLayout = () => {
                         }}
                         onMouseEnter={(e) => {
                           if (!active) {
-                            e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.04)';
-                            e.currentTarget.style.color = '#ffffff';
+                            e.currentTarget.style.backgroundColor = '#e8f5e9';
+                            e.currentTarget.style.color = '#1b5e20';
                           }
                         }}
                         onMouseLeave={(e) => {
                           if (!active) {
                             e.currentTarget.style.backgroundColor = 'transparent';
-                            e.currentTarget.style.color = '#94a3b8';
+                            e.currentTarget.style.color = '#334155';
                           }
                         }}
                       >
                         <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                          <span style={{ color: active ? '#10b981' : '#64748b' }}>
+                          <span style={{ color: active ? '#fdb813' : '#64748b' }}>
                             {item.icon}
                           </span>
                           <span>{item.label}</span>
@@ -258,14 +290,14 @@ const AdminLayout = () => {
                             fontWeight: 700,
                             padding: '2px 6px',
                             borderRadius: '4px',
-                            backgroundColor: 'rgba(16, 185, 129, 0.2)',
-                            color: '#34d399',
-                            border: '1px solid rgba(16, 185, 129, 0.3)'
+                            backgroundColor: '#e8f5e9',
+                            color: '#1b5e20',
+                            border: '1px solid #a5c4aa'
                           }}>
                             {item.badge}
                           </span>
                         ) : active ? (
-                          <ChevronRight size={14} style={{ color: '#10b981', opacity: 0.8 }} />
+                          <ChevronRight size={14} style={{ color: '#fdb813', opacity: 0.95 }} />
                         ) : null}
                       </Link>
                     </li>
@@ -279,8 +311,8 @@ const AdminLayout = () => {
         {/* Admin Footer & Status */}
         <div style={{
           padding: '16px 14px',
-          borderTop: '1px solid var(--admin-border-subtle)',
-          backgroundColor: '#070d19'
+          borderTop: '1px solid #fde68a',
+          backgroundColor: '#fffdf5'
         }}>
           <div style={{
             display: 'flex',
@@ -289,16 +321,16 @@ const AdminLayout = () => {
             marginBottom: '12px',
             padding: '8px 10px',
             borderRadius: '8px',
-            backgroundColor: 'rgba(255, 255, 255, 0.02)',
-            border: '1px solid rgba(255, 255, 255, 0.05)'
+            backgroundColor: '#ecfdf5',
+            border: '1px solid #a7f3d0'
           }}>
             <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
               <span className="telemetry-pulse" />
-              <span style={{ fontSize: '0.74rem', fontWeight: 600, color: '#34d399' }}>
+              <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#047857' }}>
                 YOLO Engine Live
               </span>
             </div>
-            <span style={{ fontSize: '0.68rem', color: '#64748b', fontFamily: 'var(--admin-font-mono)' }}>
+            <span style={{ fontSize: '0.68rem', color: '#059669', fontFamily: 'var(--admin-font-mono)' }}>
               150ms
             </span>
           </div>
@@ -308,13 +340,13 @@ const AdminLayout = () => {
               width: '36px',
               height: '36px',
               borderRadius: '9px',
-              backgroundColor: '#15223c',
-              border: '1px solid var(--admin-border-strong)',
+              backgroundColor: '#fef9c3',
+              border: '1px solid #fcd34d',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#34d399',
-              fontWeight: 700,
+              color: '#854d0e',
+              fontWeight: 800,
               fontSize: '0.85rem',
               flexShrink: 0,
               overflow: 'hidden',
@@ -333,7 +365,7 @@ const AdminLayout = () => {
               )}
             </div>
             <div style={{ overflow: 'hidden' }}>
-              <div style={{ fontSize: '0.82rem', fontWeight: '700', color: '#ffffff', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
+              <div style={{ fontSize: '0.82rem', fontWeight: '700', color: '#0f172a', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
                 {currentUser?.name || 'Veterinary Admin'}
               </div>
               <div style={{ fontSize: '0.7rem', color: '#64748b', whiteSpace: 'nowrap', textOverflow: 'ellipsis', overflow: 'hidden' }}>
@@ -348,25 +380,25 @@ const AdminLayout = () => {
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
-              color: '#f43f5e',
-              border: '1px solid rgba(244, 63, 94, 0.25)',
+              color: '#dc2626',
+              border: '1px solid #fca5a5',
               width: '100%',
               cursor: 'pointer',
               gap: '8px',
               padding: '8px 12px',
               borderRadius: '7px',
-              backgroundColor: 'rgba(244, 63, 94, 0.06)',
+              backgroundColor: '#fef2f2',
               fontSize: '0.82rem',
-              fontWeight: 600,
+              fontWeight: 700,
               transition: 'all 0.2s ease'
             }}
             onMouseEnter={(e) => {
-              e.currentTarget.style.backgroundColor = 'rgba(244, 63, 94, 0.15)';
-              e.currentTarget.style.borderColor = 'rgba(244, 63, 94, 0.45)';
+              e.currentTarget.style.backgroundColor = '#fee2e2';
+              e.currentTarget.style.borderColor = '#ef4444';
             }}
             onMouseLeave={(e) => {
-              e.currentTarget.style.backgroundColor = 'rgba(244, 63, 94, 0.06)';
-              e.currentTarget.style.borderColor = 'rgba(244, 63, 94, 0.25)';
+              e.currentTarget.style.backgroundColor = '#fef2f2';
+              e.currentTarget.style.borderColor = '#fca5a5';
             }}
           >
             <LogOut size={14} />
@@ -380,7 +412,7 @@ const AdminLayout = () => {
         flex: 1,
         padding: '30px 36px',
         marginLeft: '270px',
-        backgroundColor: 'var(--admin-bg-base)',
+        backgroundColor: '#fffdf5',
         minHeight: '100vh',
         boxSizing: 'border-box'
       }}>
@@ -399,34 +431,34 @@ const AdminLayout = () => {
           left: 0,
           right: 0,
           bottom: 0,
-          backgroundColor: 'rgba(0, 0, 0, 0.75)',
-          backdropFilter: 'blur(8px)',
+          backgroundColor: 'rgba(15, 23, 42, 0.45)',
+          backdropFilter: 'blur(6px)',
           display: 'flex',
           alignItems: 'center',
           justifyContent: 'center',
           zIndex: 1000
         }}>
           <div style={{
-            backgroundColor: '#0e172a',
+            backgroundColor: '#ffffff',
             borderRadius: '16px',
             padding: '32px',
             width: '100%',
             maxWidth: '420px',
-            boxShadow: '0 25px 50px -12px rgba(0, 0, 0, 0.7)',
+            boxShadow: '0 25px 50px -12px rgba(15, 23, 42, 0.22)',
             textAlign: 'center',
-            border: '1px solid var(--admin-border-strong)'
+            border: '1px solid #fde68a'
           }}>
             <div style={{
               width: '60px',
               height: '60px',
-              backgroundColor: 'rgba(244, 63, 94, 0.15)',
+              backgroundColor: '#fef2f2',
               borderRadius: '50%',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'center',
               margin: '0 auto 20px auto',
-              color: '#f43f5e',
-              border: '1px solid rgba(244, 63, 94, 0.3)'
+              color: '#dc2626',
+              border: '1px solid #fecaca'
             }}>
               <AlertTriangle size={30} />
             </div>
@@ -434,14 +466,14 @@ const AdminLayout = () => {
             <h3 style={{
               fontSize: '20px',
               fontWeight: '800',
-              color: '#ffffff',
+              color: '#0f172a',
               marginBottom: '10px'
             }}>
               Exit Pigify Admin?
             </h3>
 
             <p style={{
-              color: '#94a3b8',
+              color: '#475569',
               marginBottom: '28px',
               fontSize: '0.9rem',
               lineHeight: '1.5'
@@ -455,10 +487,10 @@ const AdminLayout = () => {
                 style={{
                   flex: 1,
                   padding: '11px',
-                  backgroundColor: '#15223c',
-                  border: '1px solid var(--admin-border-strong)',
+                  backgroundColor: '#fffdf5',
+                  border: '1px solid #cbd5e1',
                   borderRadius: '9px',
-                  color: '#e2e8f0',
+                  color: '#334155',
                   fontWeight: '600',
                   cursor: 'pointer',
                   fontSize: '0.88rem'
@@ -471,14 +503,14 @@ const AdminLayout = () => {
                 style={{
                   flex: 1,
                   padding: '11px',
-                  backgroundColor: '#e11d48',
+                  backgroundColor: '#dc2626',
                   border: 'none',
                   borderRadius: '9px',
                   color: 'white',
                   fontWeight: '700',
                   cursor: 'pointer',
                   fontSize: '0.88rem',
-                  boxShadow: '0 4px 14px rgba(225, 29, 72, 0.35)'
+                  boxShadow: '0 4px 14px rgba(220, 38, 38, 0.28)'
                 }}
               >
                 Logout

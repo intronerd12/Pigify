@@ -178,9 +178,9 @@ export default function WeatherScreen() {
           if (parsed && typeof parsed === 'object') {
             setWeatherData(parsed);
           }
-        } catch {}
+        } catch { }
       }
-    }).catch(() => {});
+    }).catch(() => { });
 
     getLocationAndWeather();
   }, []);
@@ -266,7 +266,7 @@ export default function WeatherScreen() {
     };
 
     setWeatherData(formattedData);
-    AsyncStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(formattedData)).catch(() => {});
+    AsyncStorage.setItem(WEATHER_CACHE_KEY, JSON.stringify(formattedData)).catch(() => { });
   };
 
   const animateIn = () => {
@@ -326,7 +326,7 @@ export default function WeatherScreen() {
             style={styles.backBtn}
             activeOpacity={0.7}
           >
-            <Ionicons name="arrow-back" size={20} color="#f8fafc" />
+            <Ionicons name="arrow-back" size={20} color="#0F172A" />
           </TouchableOpacity>
           <View style={styles.headerTitleWrap}>
             <View style={styles.brandRow}>
@@ -336,7 +336,7 @@ export default function WeatherScreen() {
             <Text style={styles.headerTitle}>Environment Monitor</Text>
           </View>
           <TouchableOpacity onPress={onRefresh} style={styles.refreshBtn} activeOpacity={0.7}>
-            <Ionicons name="refresh" size={18} color="#94a3b8" />
+            <Ionicons name="refresh" size={18} color="#475569" />
           </TouchableOpacity>
         </View>
       </View>
@@ -345,7 +345,7 @@ export default function WeatherScreen() {
         contentContainerStyle={[styles.scrollContent, { paddingBottom: insets.bottom + 40 }]}
         showsVerticalScrollIndicator={false}
         refreshControl={
-          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#f43f5e" />
+          <RefreshControl refreshing={refreshing} onRefresh={onRefresh} tintColor="#CA8A04" />
         }
       >
         {weatherData && (
@@ -364,7 +364,7 @@ export default function WeatherScreen() {
 
             {/* Ambient Meteorological Card */}
             <LinearGradient
-              colors={['#1e1b4b', '#0f172a', '#060911']}
+              colors={['#FEF9C3', '#FEF08A', '#FFFFFF']}
               start={{ x: 0, y: 0 }}
               end={{ x: 1, y: 1 }}
               style={styles.weatherCard}
@@ -379,7 +379,7 @@ export default function WeatherScreen() {
                   <Ionicons
                     name={getWeatherIcon(weatherData.condition)}
                     size={48}
-                    color="#fb7185"
+                    color="#B45309"
                   />
                 </View>
               </View>
@@ -434,7 +434,7 @@ export default function WeatherScreen() {
 
             {/* Pen Zone Interactive Selector */}
             <View style={styles.sectionHeaderRow}>
-              <Ionicons name="layers" size={17} color="#fb7185" />
+              <Ionicons name="layers" size={17} color="#B45309" />
               <Text style={styles.sectionHeading}>Active Pen Sectors ({PEN_ZONES.length})</Text>
             </View>
 
@@ -454,19 +454,19 @@ export default function WeatherScreen() {
                       styles.zonePill,
                       isSelected && styles.zonePillActive,
                       isSelected && {
-                        borderColor: zone.status === 'Warning' ? '#f59e0b' : '#f43f5e',
+                        borderColor: zone.status === 'Warning' ? '#D97706' : '#EAB308',
                       },
                     ]}
                   >
                     <Ionicons
                       name="home"
                       size={14}
-                      color={isSelected ? '#fb7185' : THEME.textMuted}
+                      color={isSelected ? '#B45309' : THEME.textMuted}
                     />
                     <Text
                       style={[
                         styles.zonePillText,
-                        isSelected && { color: '#f8fafc', fontWeight: '700' },
+                        isSelected && { color: '#0F172A', fontWeight: '800' },
                       ]}
                     >
                       {zone.name.split(' ')[0]}
@@ -477,10 +477,10 @@ export default function WeatherScreen() {
                         {
                           backgroundColor:
                             zone.status === 'Warning'
-                              ? '#f59e0b'
+                              ? '#D97706'
                               : zone.status === 'Quarantine Active'
-                              ? '#f43f5e'
-                              : '#10b981',
+                                ? '#DC2626'
+                                : '#059669',
                         },
                       ]}
                     />
@@ -558,7 +558,7 @@ export default function WeatherScreen() {
                       <Ionicons
                         name={getWeatherIcon(day.condition)}
                         size={28}
-                        color="#fb7185"
+                        color="#B45309"
                         style={{ marginVertical: 6 }}
                       />
                       <Text style={styles.forecastTempText}>{day.temp || day.temperature}°C</Text>
@@ -711,36 +711,36 @@ const createStyles = (THEME, colors, isDark) =>
     tempValue: {
       fontSize: 38,
       fontWeight: '800',
-      color: '#FFFFFF',
+      color: '#0F172A',
       letterSpacing: -1,
     },
     conditionText: {
       fontSize: 16,
       fontWeight: '700',
-      color: '#fb7185',
+      color: '#B45309',
       marginBottom: 2,
     },
     subtext: {
       fontSize: 11,
-      color: '#94a3b8',
+      color: '#475569',
     },
     weatherIconCircle: {
       width: 76,
       height: 76,
       borderRadius: 38,
-      backgroundColor: 'rgba(255, 255, 255, 0.05)',
+      backgroundColor: '#FFFFFF',
       borderWidth: 1,
-      borderColor: 'rgba(255, 255, 255, 0.1)',
+      borderColor: '#FACC15',
       alignItems: 'center',
       justifyContent: 'center',
     },
     metricsBar: {
       flexDirection: 'row',
       alignItems: 'center',
-      backgroundColor: isDark ? 'rgba(0, 0, 0, 0.3)' : 'rgba(0, 0, 0, 0.05)',
+      backgroundColor: '#FFFFFF',
       borderRadius: 12,
       borderWidth: 1,
-      borderColor: THEME.border,
+      borderColor: '#FDE68A',
       paddingVertical: 12,
       paddingHorizontal: 8,
     },
@@ -833,7 +833,7 @@ const createStyles = (THEME, colors, isDark) =>
       gap: 6,
     },
     zonePillActive: {
-      backgroundColor: isDark ? 'rgba(244, 63, 94, 0.12)' : 'rgba(225, 29, 72, 0.12)',
+      backgroundColor: '#FEF9C3',
     },
     zonePillText: {
       fontSize: 12.5,
@@ -867,20 +867,20 @@ const createStyles = (THEME, colors, isDark) =>
     },
     zoneDetailLoc: {
       fontSize: 12,
-      color: '#06b6d4',
+      color: '#0284C7',
     },
     swineCountBadge: {
-      backgroundColor: colors.surfaceMuted,
+      backgroundColor: '#FEF9C3',
       paddingVertical: 4,
       paddingHorizontal: 10,
       borderRadius: 12,
       borderWidth: 1,
-      borderColor: THEME.border,
+      borderColor: '#FDE047',
     },
     swineCountText: {
       fontSize: 11,
       fontWeight: '700',
-      color: '#fb7185',
+      color: '#B45309',
     },
     zoneGrid: {
       flexDirection: 'row',

@@ -203,9 +203,9 @@ function Overview() {
                   type="button"
                   onClick={() => setSelectedTimeRange(range)}
                   style={{
-                    background: selectedTimeRange === range ? 'var(--accent-rose, #f43f5e)' : 'rgba(255, 255, 255, 0.05)',
-                    color: selectedTimeRange === range ? '#ffffff' : 'var(--text-muted, #94a3b8)',
-                    border: `1px solid ${selectedTimeRange === range ? 'var(--accent-rose, #f43f5e)' : 'var(--border-subtle, rgba(255, 255, 255, 0.1))'}`,
+                    background: selectedTimeRange === range ? '#facc15' : '#ffffff',
+                    color: selectedTimeRange === range ? '#0f172a' : 'var(--text-muted, #475569)',
+                    border: `1px solid ${selectedTimeRange === range ? '#eab308' : '#fde68a'}`,
                     padding: '6px 14px',
                     borderRadius: '999px',
                     fontSize: '0.8rem',
@@ -239,24 +239,24 @@ function Overview() {
                   position: 'relative',
                   padding: '22px 24px',
                   borderRadius: '18px',
-                  background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                  border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
-                  boxShadow: 'var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.25))',
+                  background: 'var(--surface-card, #ffffff)',
+                  border: '1px solid var(--border-subtle, #fde68a)',
+                  boxShadow: 'var(--shadow-card, 0 8px 24px rgba(15, 23, 42, 0.05))',
                 }}
               >
                 <div className="lp-card-reticle top-left" />
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                  <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #94a3b8)', fontWeight: 700 }}>
+                  <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #475569)', fontWeight: 700 }}>
                     TOTAL POPULATION
                   </span>
-                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(6, 182, 212, 0.12)', color: '#06b6d4', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#eff6ff', border: '1px solid #bfdbfe', color: '#0284c7', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <Activity size={17} />
                   </div>
                 </div>
-                <div style={{ fontFamily: 'Sora', fontSize: '2.1rem', fontWeight: 800, color: 'var(--text-main, #ffffff)', lineHeight: 1 }}>
-                  {totalSwine} <span style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-muted, #94a3b8)' }}>heads</span>
+                <div style={{ fontFamily: 'Sora', fontSize: '2.1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', lineHeight: 1 }}>
+                  {totalSwine} <span style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-muted, #64748b)' }}>heads</span>
                 </div>
-                <div style={{ fontSize: '0.8rem', color: '#10b981', marginTop: '8px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <div style={{ fontSize: '0.8rem', color: '#059669', fontWeight: 600, marginTop: '8px', display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <TrendingUp size={14} />
                   <span>5 backyard pens active</span>
                 </div>
@@ -268,24 +268,24 @@ function Overview() {
                   position: 'relative',
                   padding: '22px 24px',
                   borderRadius: '18px',
-                  background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                  border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
-                  boxShadow: 'var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.25))',
+                  background: 'var(--surface-card, #ffffff)',
+                  border: '1px solid var(--border-subtle, #fde68a)',
+                  boxShadow: 'var(--shadow-card, 0 8px 24px rgba(15, 23, 42, 0.05))',
                 }}
               >
                 <div className="lp-card-reticle top-left" />
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                  <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #94a3b8)', fontWeight: 700 }}>
+                  <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #475569)', fontWeight: 700 }}>
                     HEALTHY HERD RATIO
                   </span>
-                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(16, 185, 129, 0.12)', color: '#10b981', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#ecfdf5', border: '1px solid #a7f3d0', color: '#059669', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <CheckCircle2 size={17} />
                   </div>
                 </div>
-                <div style={{ fontFamily: 'Sora', fontSize: '2.1rem', fontWeight: 800, color: '#10b981', lineHeight: 1 }}>
+                <div style={{ fontFamily: 'Sora', fontSize: '2.1rem', fontWeight: 800, color: '#059669', lineHeight: 1 }}>
                   90.6%
                 </div>
-                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted, #94a3b8)', marginTop: '8px' }}>
+                <div style={{ fontSize: '0.8rem', color: 'var(--text-muted, #475569)', marginTop: '8px' }}>
                   {healthySwine} of {totalSwine} swine lesion-free
                 </div>
               </div>
@@ -296,24 +296,24 @@ function Overview() {
                   position: 'relative',
                   padding: '22px 24px',
                   borderRadius: '18px',
-                  background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                  border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
-                  boxShadow: 'var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.25))',
+                  background: 'var(--surface-card, #ffffff)',
+                  border: '1px solid var(--border-subtle, #fde68a)',
+                  boxShadow: 'var(--shadow-card, 0 8px 24px rgba(15, 23, 42, 0.05))',
                 }}
               >
                 <div className="lp-card-reticle top-left" />
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                  <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #94a3b8)', fontWeight: 700 }}>
+                  <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #475569)', fontWeight: 700 }}>
                     ISOLATION & CARE FLAGS
                   </span>
-                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(244, 63, 94, 0.12)', color: '#f43f5e', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#fef2f2', border: '1px solid #fecaca', color: '#dc2626', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <AlertTriangle size={17} />
                   </div>
                 </div>
-                <div style={{ fontFamily: 'Sora', fontSize: '2.1rem', fontWeight: 800, color: '#f43f5e', lineHeight: 1 }}>
-                  {activeAlerts} <span style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-muted, #94a3b8)' }}>swine</span>
+                <div style={{ fontFamily: 'Sora', fontSize: '2.1rem', fontWeight: 800, color: '#dc2626', lineHeight: 1 }}>
+                  {activeAlerts} <span style={{ fontSize: '1rem', fontWeight: 600, color: 'var(--text-muted, #64748b)' }}>swine</span>
                 </div>
-                <div style={{ fontSize: '0.8rem', color: '#f59e0b', marginTop: '8px', display: 'flex', alignItems: 'center', gap: '5px' }}>
+                <div style={{ fontSize: '0.8rem', color: '#b45309', fontWeight: 600, marginTop: '8px', display: 'flex', alignItems: 'center', gap: '5px' }}>
                   <span>Isolated in Pen B &amp; Pen E</span>
                 </div>
               </div>
@@ -324,24 +324,24 @@ function Overview() {
                   position: 'relative',
                   padding: '22px 24px',
                   borderRadius: '18px',
-                  background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                  border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
-                  boxShadow: 'var(--shadow-card, 0 12px 30px rgba(0, 0, 0, 0.25))',
+                  background: 'var(--surface-card, #ffffff)',
+                  border: '1px solid var(--border-subtle, #fde68a)',
+                  boxShadow: 'var(--shadow-card, 0 8px 24px rgba(15, 23, 42, 0.05))',
                 }}
               >
                 <div className="lp-card-reticle top-left" />
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '12px' }}>
-                  <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #94a3b8)', fontWeight: 700 }}>
+                  <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #475569)', fontWeight: 700 }}>
                     HERD HEALTH SCORE
                   </span>
-                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: 'rgba(245, 158, 11, 0.12)', color: '#f59e0b', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                  <div style={{ width: '32px', height: '32px', borderRadius: '8px', background: '#fef9c3', border: '1px solid #fde047', color: '#ca8a04', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                     <ShieldCheck size={17} />
                   </div>
                 </div>
-                <div style={{ fontFamily: 'Sora', fontSize: '2.1rem', fontWeight: 800, color: 'var(--text-main, #ffffff)', lineHeight: 1 }}>
-                  {biosecurityScore} <span style={{ fontSize: '1rem', color: 'var(--text-muted, #94a3b8)' }}>/ 100</span>
+                <div style={{ fontFamily: 'Sora', fontSize: '2.1rem', fontWeight: 800, color: 'var(--text-main, #0f172a)', lineHeight: 1 }}>
+                  {biosecurityScore} <span style={{ fontSize: '1rem', color: 'var(--text-muted, #64748b)' }}>/ 100</span>
                 </div>
-                <div style={{ fontSize: '0.8rem', color: '#10b981', marginTop: '8px' }}>
+                <div style={{ fontSize: '0.8rem', color: '#059669', fontWeight: 600, marginTop: '8px' }}>
                   Backyard pen observation baseline
                 </div>
               </div>
@@ -360,10 +360,10 @@ function Overview() {
                 style={{
                   position: 'relative',
                   borderRadius: '24px',
-                  background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                  border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
+                  background: 'var(--surface-card, #ffffff)',
+                  border: '1px solid var(--border-subtle, #fde68a)',
                   padding: '26px',
-                  boxShadow: 'var(--shadow-card, 0 16px 40px rgba(0, 0, 0, 0.28))',
+                  boxShadow: 'var(--shadow-card, 0 8px 24px rgba(15, 23, 42, 0.05))',
                 }}
               >
                 <div className="lp-card-reticle top-left" />
@@ -371,16 +371,16 @@ function Overview() {
 
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '20px' }}>
                   <div>
-                    <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>
+                    <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>
                       Pen-by-Pen Observation Status
                     </h3>
-                    <p style={{ margin: '4px 0 0', fontSize: '0.82rem', color: 'var(--text-muted, #94a3b8)' }}>
+                    <p style={{ margin: '4px 0 0', fontSize: '0.82rem', color: 'var(--text-muted, #475569)' }}>
                       Observation tracking and symptom logging across your backyard pens
                     </p>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
-                    <MapPin size={15} color="var(--accent-rose, #f43f5e)" />
-                    <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #94a3b8)' }}>
+                    <MapPin size={15} color="#ca8a04" />
+                    <span style={{ fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #475569)' }}>
                       5 PENS MAPPED
                     </span>
                   </div>
@@ -390,11 +390,11 @@ function Overview() {
                 <div style={{ overflowX: 'auto' }}>
                   <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: '0.85rem' }}>
                     <thead>
-                      <tr style={{ borderBottom: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))', textAlign: 'left' }}>
-                        <th style={{ padding: '10px 12px', fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #94a3b8)' }}>PEN NAME</th>
-                        <th style={{ padding: '10px 12px', fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #94a3b8)' }}>HEAD COUNT</th>
-                        <th style={{ padding: '10px 12px', fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #94a3b8)' }}>DOMINANT CONDITION</th>
-                        <th style={{ padding: '10px 12px', fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #94a3b8)' }}>STATUS</th>
+                      <tr style={{ borderBottom: '1px solid #fde68a', textAlign: 'left' }}>
+                        <th style={{ padding: '10px 12px', fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #64748b)' }}>PEN NAME</th>
+                        <th style={{ padding: '10px 12px', fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #64748b)' }}>HEAD COUNT</th>
+                        <th style={{ padding: '10px 12px', fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #64748b)' }}>DOMINANT CONDITION</th>
+                        <th style={{ padding: '10px 12px', fontFamily: 'JetBrains Mono', fontSize: '11px', color: 'var(--text-muted, #64748b)' }}>STATUS</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -402,17 +402,17 @@ function Overview() {
                         <tr
                           key={pen.penId}
                           style={{
-                            borderBottom: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.05))',
+                            borderBottom: '1px solid #fef3c7',
                             transition: 'background 0.2s ease',
                           }}
                         >
-                          <td style={{ padding: '12px', fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>
+                          <td style={{ padding: '12px', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>
                             {pen.penId}
                           </td>
-                          <td style={{ padding: '12px', color: 'var(--text-muted, #94a3b8)' }}>
-                            <span style={{ color: 'var(--text-main, #ffffff)', fontWeight: 700 }}>{pen.population}</span> ({pen.healthy} clear, {pen.mild + pen.severe} symp)
+                          <td style={{ padding: '12px', color: 'var(--text-muted, #475569)' }}>
+                            <span style={{ color: 'var(--text-main, #0f172a)', fontWeight: 700 }}>{pen.population}</span> ({pen.healthy} clear, {pen.mild + pen.severe} symp)
                           </td>
-                          <td style={{ padding: '12px', color: 'var(--text-muted, #94a3b8)' }}>
+                          <td style={{ padding: '12px', color: 'var(--text-muted, #475569)' }}>
                             {pen.dominant}
                           </td>
                           <td style={{ padding: '12px' }}>
@@ -426,21 +426,21 @@ function Overview() {
                                 fontFamily: 'JetBrains Mono',
                                 background:
                                   pen.status === 'Optimal'
-                                    ? 'rgba(16, 185, 129, 0.15)'
+                                    ? '#ecfdf5'
                                     : pen.status === 'Monitor'
-                                      ? 'rgba(245, 158, 11, 0.15)'
-                                      : 'rgba(244, 63, 94, 0.15)',
+                                      ? '#fef9c3'
+                                      : '#fef2f2',
                                 color:
                                   pen.status === 'Optimal'
-                                    ? '#10b981'
+                                    ? '#047857'
                                     : pen.status === 'Monitor'
-                                      ? '#f59e0b'
-                                      : '#f43f5e',
+                                      ? '#854d0e'
+                                      : '#dc2626',
                                 border: `1px solid ${pen.status === 'Optimal'
-                                  ? 'rgba(16, 185, 129, 0.3)'
+                                  ? '#a7f3d0'
                                   : pen.status === 'Monitor'
-                                    ? 'rgba(245, 158, 11, 0.3)'
-                                    : 'rgba(244, 63, 94, 0.3)'
+                                    ? '#fde047'
+                                    : '#fecaca'
                                   }`,
                               }}
                             >
@@ -459,10 +459,10 @@ function Overview() {
                 style={{
                   position: 'relative',
                   borderRadius: '24px',
-                  background: 'var(--surface-card, rgba(13, 19, 32, 0.85))',
-                  border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.1))',
+                  background: 'var(--surface-card, #ffffff)',
+                  border: '1px solid var(--border-subtle, #fde68a)',
                   padding: '26px',
-                  boxShadow: 'var(--shadow-card, 0 16px 40px rgba(0, 0, 0, 0.28))',
+                  boxShadow: 'var(--shadow-card, 0 8px 24px rgba(15, 23, 42, 0.05))',
                   display: 'flex',
                   flexDirection: 'column',
                   justifyContent: 'space-between',
@@ -473,13 +473,13 @@ function Overview() {
 
                 <div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '16px' }}>
-                    <PieChart size={18} color="var(--accent-rose, #f43f5e)" />
-                    <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>
+                    <PieChart size={18} color="#ca8a04" />
+                    <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.2rem', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>
                       Symptom Breakdown
                     </h3>
                   </div>
 
-                  <p style={{ fontSize: '0.82rem', color: 'var(--text-muted, #94a3b8)', margin: '0 0 18px 0', lineHeight: 1.5 }}>
+                  <p style={{ fontSize: '0.82rem', color: 'var(--text-muted, #475569)', margin: '0 0 18px 0', lineHeight: 1.5 }}>
                     Distribution of skin conditions identified by YOLO across all pens:
                   </p>
 
@@ -487,44 +487,44 @@ function Overview() {
                     {/* Normal */}
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: '4px' }}>
-                        <span style={{ fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>Clear Dermis / Healthy</span>
-                        <span style={{ color: '#10b981', fontWeight: 800 }}>90.6% (48 heads)</span>
+                        <span style={{ fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>Clear Dermis / Healthy</span>
+                        <span style={{ color: '#059669', fontWeight: 800 }}>90.6% (48 heads)</span>
                       </div>
-                      <div style={{ height: '7px', borderRadius: '4px', background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
-                        <div style={{ width: '90.6%', height: '100%', background: '#10b981', borderRadius: '4px' }} />
+                      <div style={{ height: '7px', borderRadius: '4px', background: '#fef3c7', overflow: 'hidden' }}>
+                        <div style={{ width: '90.6%', height: '100%', background: '#059669', borderRadius: '4px' }} />
                       </div>
                     </div>
 
                     {/* Mild Dermatitis */}
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: '4px' }}>
-                        <span style={{ fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>Mild Dermatitis / Swine Pox</span>
-                        <span style={{ color: '#f59e0b', fontWeight: 800 }}>5.6% (3 heads)</span>
+                        <span style={{ fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>Mild Dermatitis / Swine Pox</span>
+                        <span style={{ color: '#d97706', fontWeight: 800 }}>5.6% (3 heads)</span>
                       </div>
-                      <div style={{ height: '7px', borderRadius: '4px', background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
-                        <div style={{ width: '5.6%', height: '100%', background: '#f59e0b', borderRadius: '4px' }} />
+                      <div style={{ height: '7px', borderRadius: '4px', background: '#fef3c7', overflow: 'hidden' }}>
+                        <div style={{ width: '5.6%', height: '100%', background: '#d97706', borderRadius: '4px' }} />
                       </div>
                     </div>
 
                     {/* Erysipelas */}
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: '4px' }}>
-                        <span style={{ fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>Diamond Skin (Erysipelas)</span>
-                        <span style={{ color: '#f43f5e', fontWeight: 800 }}>1.9% (1 head)</span>
+                        <span style={{ fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>Diamond Skin (Erysipelas)</span>
+                        <span style={{ color: '#dc2626', fontWeight: 800 }}>1.9% (1 head)</span>
                       </div>
-                      <div style={{ height: '7px', borderRadius: '4px', background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
-                        <div style={{ width: '1.9%', height: '100%', background: '#f43f5e', borderRadius: '4px' }} />
+                      <div style={{ height: '7px', borderRadius: '4px', background: '#fef3c7', overflow: 'hidden' }}>
+                        <div style={{ width: '1.9%', height: '100%', background: '#dc2626', borderRadius: '4px' }} />
                       </div>
                     </div>
 
                     {/* Sarcoptic Mange */}
                     <div>
                       <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', marginBottom: '4px' }}>
-                        <span style={{ fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>Sarcoptic Mange (Mites)</span>
-                        <span style={{ color: '#06b6d4', fontWeight: 800 }}>1.9% (1 head)</span>
+                        <span style={{ fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>Sarcoptic Mange (Mites)</span>
+                        <span style={{ color: '#0284c7', fontWeight: 800 }}>1.9% (1 head)</span>
                       </div>
-                      <div style={{ height: '7px', borderRadius: '4px', background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
-                        <div style={{ width: '1.9%', height: '100%', background: '#06b6d4', borderRadius: '4px' }} />
+                      <div style={{ height: '7px', borderRadius: '4px', background: '#fef3c7', overflow: 'hidden' }}>
+                        <div style={{ width: '1.9%', height: '100%', background: '#0284c7', borderRadius: '4px' }} />
                       </div>
                     </div>
                   </div>
@@ -536,15 +536,15 @@ function Overview() {
                     marginTop: '22px',
                     padding: '14px',
                     borderRadius: '12px',
-                    background: 'rgba(244, 63, 94, 0.08)',
-                    border: '1px solid rgba(244, 63, 94, 0.25)',
+                    background: '#fef9c3',
+                    border: '1px solid #fde047',
                   }}
                 >
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: 'var(--accent-rose, #f43f5e)', fontWeight: 700, fontSize: '0.84rem', marginBottom: '4px' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: '6px', color: '#854d0e', fontWeight: 700, fontSize: '0.84rem', marginBottom: '4px' }}>
                     <ShieldAlert size={15} />
                     <span>Backyard Care Notice</span>
                   </div>
-                  <p style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94a3b8)', lineHeight: 1.45, margin: 0 }}>
+                  <p style={{ fontSize: '0.78rem', color: '#334155', lineHeight: 1.45, margin: 0 }}>
                     Pen B has swine flagged with skin lesions. Consider separating affected pigs and cleaning pens before moving to other pens.
                   </p>
                 </div>
@@ -560,15 +560,15 @@ function Overview() {
           <div className="container-pro">
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: '18px' }}>
               <div>
-                <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main, #ffffff)' }}>
+                <h3 style={{ margin: 0, fontFamily: 'Sora', fontSize: '1.25rem', fontWeight: 700, color: 'var(--text-main, #0f172a)' }}>
                   Recent Swine Scan Records
                 </h3>
-                <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: 'var(--text-muted, #94a3b8)' }}>
+                <p style={{ margin: '4px 0 0', fontSize: '0.84rem', color: 'var(--text-muted, #475569)' }}>
                   Log of recent photo scans, YOLO model detections, and suggested care actions
                 </p>
               </div>
 
-              <Link to="/sorting-grading" style={{ fontSize: '0.84rem', fontWeight: 700, color: 'var(--accent-rose, #f43f5e)', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
+              <Link to="/sorting-grading" style={{ fontSize: '0.84rem', fontWeight: 700, color: '#854d0e', textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '4px' }}>
                 <span>View All Scan Records</span>
                 <ArrowRight size={13} />
               </Link>
@@ -579,10 +579,10 @@ function Overview() {
                 style={{
                   padding: '30px',
                   borderRadius: '16px',
-                  background: 'var(--surface-card, rgba(13, 19, 32, 0.8))',
-                  border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+                  background: '#ffffff',
+                  border: '1px solid #fde68a',
                   textAlign: 'center',
-                  color: 'var(--text-muted, #94a3b8)',
+                  color: 'var(--text-muted, #475569)',
                 }}
               >
                 <div style={{ marginBottom: '8px' }}>No live scans recorded yet in local storage.</div>
@@ -602,8 +602,8 @@ function Overview() {
                       justifyContent: 'space-between',
                       padding: '14px 18px',
                       borderRadius: '14px',
-                      background: 'var(--surface-card, rgba(13, 19, 32, 0.8))',
-                      border: '1px solid var(--border-subtle, rgba(255, 255, 255, 0.08))',
+                      background: '#ffffff',
+                      border: '1px solid #fde68a',
                       flexWrap: 'wrap',
                       gap: '12px',
                     }}
@@ -620,23 +620,23 @@ function Overview() {
                           style={{ width: '44px', height: '44px', borderRadius: '8px', objectFit: 'cover' }}
                         />
                       ) : (
-                        <div style={{ width: '44px', height: '44px', borderRadius: '8px', background: 'rgba(255,255,255,0.05)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: 'var(--text-muted, #94a3b8)' }}>
+                        <div style={{ width: '44px', height: '44px', borderRadius: '8px', background: '#fefce8', border: '1px solid #fde68a', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#ca8a04' }}>
                           <ScanLine size={20} />
                         </div>
                       )}
 
                       <div>
-                        <div style={{ fontWeight: 700, color: 'var(--text-main, #ffffff)', fontSize: '0.92rem' }}>
+                        <div style={{ fontWeight: 700, color: 'var(--text-main, #0f172a)', fontSize: '0.92rem' }}>
                           {scan.condition || scan.details || 'Swine Dermis Inspection'}
                         </div>
-                        <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94a3b8)', marginTop: '2px' }}>
+                        <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #475569)', marginTop: '2px' }}>
                           {scan.penId || 'Pen B-12'} • {scan.swineId || 'Swine #0482'} • {new Date(scan.timestamp || Date.now()).toLocaleTimeString()}
                         </div>
                       </div>
                     </div>
 
                     <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
-                      <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.8rem', color: 'var(--accent-emerald, #10b981)', fontWeight: 700 }}>
+                      <span style={{ fontFamily: 'JetBrains Mono', fontSize: '0.8rem', color: '#059669', fontWeight: 700 }}>
                         {scan.confidence || '96.8%'}
                       </span>
                       <span
@@ -648,16 +648,16 @@ function Overview() {
                           fontWeight: 800,
                           background:
                             scan.severity === 'Normal' || scan.status === 'healthy'
-                              ? 'rgba(16, 185, 129, 0.15)'
+                              ? '#ecfdf5'
                               : scan.severity === 'Mild' || scan.status === 'warning'
-                                ? 'rgba(245, 158, 11, 0.15)'
-                                : 'rgba(244, 63, 94, 0.15)',
+                                ? '#fef9c3'
+                                : '#fef2f2',
                           color:
                             scan.severity === 'Normal' || scan.status === 'healthy'
-                              ? '#10b981'
+                              ? '#047857'
                               : scan.severity === 'Mild' || scan.status === 'warning'
-                                ? '#f59e0b'
-                                : '#f43f5e',
+                                ? '#854d0e'
+                                : '#dc2626',
                         }}
                       >
                         {String(scan.severity || scan.grade || 'TIER A').toUpperCase()}

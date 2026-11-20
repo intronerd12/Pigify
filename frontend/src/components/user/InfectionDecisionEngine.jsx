@@ -28,7 +28,7 @@ export const SWINE_INFECTION_CATALOG = [
     priorityScore: 100,
     urgencyTier: 'PRIORITY #1 • CRITICAL VIRAL LOCKDOWN',
     category: 'Reportable Viral Hemorrhagic',
-    color: '#f43f5e',
+    color: '#dc2626',
     penZone: 'Strict In-Place Lockdown (Do NOT Move Pig Through Corridor)',
     doFirstImmediate:
       'Lock the affected pen gate immediately. Do NOT move the pig past healthy pens, do NOT slaughter or sell, and halt all visitor/trader entry.',
@@ -96,7 +96,7 @@ export const SWINE_INFECTION_CATALOG = [
     priorityScore: 40,
     urgencyTier: 'PRIORITY #5 • ECTOPARASITIC ERADICATION',
     category: 'Contagious Mite Infestation',
-    color: '#06b6d4',
+    color: '#0284c7',
     penZone: 'Acaricide Treatment Pen (Separate from Open-Wound Pigs)',
     doFirstImmediate:
       'Isolate intensely scratching pigs with crusty ear/neck scabs so they do not rub mites onto pen dividers or healthy sows.',
@@ -449,12 +449,12 @@ export default function InfectionDecisionEngine({
                 fontFamily: 'Sora, sans-serif',
                 fontSize: '1.05rem',
                 fontWeight: 800,
-                color: 'var(--text-main, #ffffff)',
+                color: '#0f172a',
               }}
             >
               {inf.name}
             </div>
-            <div style={{ fontSize: '0.76rem', color: '#94a3b8', marginTop: '-4px' }}>
+            <div style={{ fontSize: '0.76rem', color: '#475569', marginTop: '-4px' }}>
               Local Name: <strong>{inf.localName}</strong> • Zone: <strong>{inf.penZone}</strong>
             </div>
 
@@ -462,20 +462,21 @@ export default function InfectionDecisionEngine({
               style={{
                 padding: '10px 12px',
                 borderRadius: '10px',
-                background: 'rgba(0, 0, 0, 0.22)',
+                background: '#fffdf5',
+                border: '1px solid #fde68a',
                 borderLeft: `3px solid ${inf.color}`,
                 fontSize: '0.8rem',
-                color: 'var(--text-main, #f1f5f9)',
+                color: '#0f172a',
                 lineHeight: 1.45,
               }}
             >
               <strong>What to do first:</strong> {inf.doFirstImmediate}
             </div>
 
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94a3b8)', lineHeight: 1.45 }}>
+            <div style={{ fontSize: '0.78rem', color: '#475569', lineHeight: 1.45 }}>
               <strong>Disinfectant:</strong> {inf.disinfectant}
             </div>
-            <div style={{ fontSize: '0.78rem', color: 'var(--text-muted, #94a3b8)', lineHeight: 1.45 }}>
+            <div style={{ fontSize: '0.78rem', color: '#475569', lineHeight: 1.45 }}>
               <strong>Veterinary Care:</strong> {inf.vetProtocol}
             </div>
           </div>
@@ -486,7 +487,7 @@ export default function InfectionDecisionEngine({
       {!compact && (
         <div className="ide-steps-grid">
           <div className="ide-step-card">
-            <span className="ide-step-time" style={{ color: '#f43f5e' }}>
+            <span className="ide-step-time" style={{ color: '#dc2626' }}>
               STEP 1 • FIRST 0–15 MINUTES (CONTAINMENT &amp; FEEDING ORDER)
             </span>
             <h4 className="ide-step-title">
@@ -494,13 +495,13 @@ export default function InfectionDecisionEngine({
             </h4>
             <ul className="ide-step-list">
               <li>
-                <CheckCircle2 size={14} color="#f43f5e" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <CheckCircle2 size={14} color="#dc2626" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span>
                   <strong>Immediate Gate Lock:</strong> {topPriority.doFirstImmediate}
                 </span>
               </li>
               <li>
-                <CheckCircle2 size={14} color="#f43f5e" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <CheckCircle2 size={14} color="#dc2626" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span>
                   <strong>Golden Feeding Sequence:</strong> Always feed and water{' '}
                   <strong>100% Healthy Pens FIRST</strong> &rarr;{' '}
@@ -512,7 +513,7 @@ export default function InfectionDecisionEngine({
           </div>
 
           <div className="ide-step-card">
-            <span className="ide-step-time" style={{ color: '#f59e0b' }}>
+            <span className="ide-step-time" style={{ color: '#b45309' }}>
               STEP 2 • FIRST 15–60 MINUTES (SEPARATE PEN PARTITIONING)
             </span>
             <h4 className="ide-step-title">
@@ -522,7 +523,7 @@ export default function InfectionDecisionEngine({
             </h4>
             <ul className="ide-step-list">
               <li>
-                <CheckCircle2 size={14} color="#f59e0b" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <CheckCircle2 size={14} color="#d97706" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span>
                   <strong>No Mixed Hospital Pens:</strong>{' '}
                   {isMultiInfection
@@ -531,7 +532,7 @@ export default function InfectionDecisionEngine({
                 </span>
               </li>
               <li>
-                <CheckCircle2 size={14} color="#f59e0b" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <CheckCircle2 size={14} color="#d97706" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span>
                   <strong>Drainage &amp; Slurry Check:</strong> Block pen wash-water from flowing through adjacent pen gutters.
                 </span>
@@ -540,7 +541,7 @@ export default function InfectionDecisionEngine({
           </div>
 
           <div className="ide-step-card">
-            <span className="ide-step-time" style={{ color: '#06b6d4' }}>
+            <span className="ide-step-time" style={{ color: '#0369a1' }}>
               STEP 3 • FIRST 1–4 HOURS (TARGETED SANITATION &amp; VECTOR CONTROL)
             </span>
             <h4 className="ide-step-title">
@@ -548,14 +549,14 @@ export default function InfectionDecisionEngine({
             </h4>
             <ul className="ide-step-list">
               <li>
-                <CheckCircle2 size={14} color="#06b6d4" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <CheckCircle2 size={14} color="#0284c7" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span>
                   <strong>Primary Disinfectant:</strong> Prepare{' '}
                   <strong>{topPriority.disinfectant}</strong> at the entryway of the affected pen.
                 </span>
               </li>
               <li>
-                <CheckCircle2 size={14} color="#06b6d4" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <CheckCircle2 size={14} color="#0284c7" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span>
                   <strong>Bedding &amp; Vectors:</strong> Remove damp rice hull (ipa) bedding, apply slaked lime (apog) to wet walkways, and screen pens against flies, rodents, and stray dogs.
                 </span>
@@ -564,7 +565,7 @@ export default function InfectionDecisionEngine({
           </div>
 
           <div className="ide-step-card">
-            <span className="ide-step-time" style={{ color: '#10b981' }}>
+            <span className="ide-step-time" style={{ color: '#047857' }}>
               STEP 4 • FIRST 4–24 HOURS (VETERINARY CARE &amp; MAO LUNA REPORT)
             </span>
             <h4 className="ide-step-title">
@@ -572,13 +573,13 @@ export default function InfectionDecisionEngine({
             </h4>
             <ul className="ide-step-list">
               <li>
-                <CheckCircle2 size={14} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <CheckCircle2 size={14} color="#059669" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span>
                   <strong>Clinical Action:</strong> {topPriority.vetProtocol}
                 </span>
               </li>
               <li>
-                <CheckCircle2 size={14} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
+                <CheckCircle2 size={14} color="#059669" style={{ flexShrink: 0, marginTop: '2px' }} />
                 <span>
                   <strong>Luna, La Union Statutory Hotline:</strong> Contact{' '}
                   <strong>MAO Luna (0917-842-5510)</strong> or{' '}
@@ -592,8 +593,8 @@ export default function InfectionDecisionEngine({
 
       {/* Footer Bar */}
       <div className="ide-footer-bar">
-        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.8rem', color: '#94a3b8' }}>
-          <ShieldCheck size={16} color="#10b981" />
+        <div style={{ display: 'flex', alignItems: 'center', gap: '8px', fontSize: '0.8rem', color: '#475569' }}>
+          <ShieldCheck size={16} color="#059669" />
           <span>
             <strong>Pigify Clinical Decision Engine:</strong> Always consult a licensed veterinarian or MAO Luna officer before administering prescription injectables.
           </span>
@@ -607,7 +608,7 @@ export default function InfectionDecisionEngine({
             gap: '6px',
             fontSize: '0.8rem',
             fontWeight: 800,
-            color: '#38bdf8',
+            color: '#0369a1',
             textDecoration: 'none',
           }}
         >

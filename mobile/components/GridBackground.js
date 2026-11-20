@@ -19,7 +19,7 @@ function GridBackground({ gridSize = 64, style }) {
   const vCount = useMemo(() => Math.ceil(W / gridSize) + 1, [W, gridSize]);
   const hCount = useMemo(() => Math.ceil(H / gridSize) + 1, [H, gridSize]);
 
-  const lineColor = isDark ? 'rgba(255, 255, 255, 0.12)' : 'rgba(15, 23, 42, 0.05)';
+  const lineColor = 'rgba(202, 138, 4, 0.08)';
 
   const vLines = useMemo(
     () =>
@@ -49,23 +49,23 @@ function GridBackground({ gridSize = 64, style }) {
       {/* ── Horizontal grid lines ── */}
       {hLines}
 
-      {/* ── Ambient radial glow blobs ── */}
+      {/* ── Ambient sunlit Luna La Union gold halos ── */}
       <View
         style={[
           styles.glowTopLeft,
-          { backgroundColor: isDark ? 'rgba(244, 63, 94, 0.22)' : 'rgba(225, 29, 72, 0.08)' },
+          { backgroundColor: 'rgba(250, 204, 21, 0.22)' },
         ]}
       />
       <View
         style={[
           styles.glowTopRight,
-          { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.18)' : 'rgba(5, 150, 105, 0.06)' },
+          { backgroundColor: 'rgba(234, 179, 8, 0.14)' },
         ]}
       />
       <View
         style={[
           styles.glowBottomCenter,
-          { backgroundColor: isDark ? 'rgba(6, 182, 212, 0.14)' : 'rgba(8, 145, 178, 0.05)' },
+          { backgroundColor: 'rgba(253, 224, 71, 0.16)' },
         ]}
       />
     </View>

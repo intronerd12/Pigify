@@ -459,7 +459,7 @@ export default function GuideScreen() {
             style={styles.backBtn}
             activeOpacity={0.7}
           >
-            <Ionicons name="arrow-back" size={20} color="#f8fafc" />
+            <Ionicons name="arrow-back" size={20} color="#0F172A" />
           </TouchableOpacity>
           <View style={styles.headerTitleWrap}>
             <View style={styles.brandRow}>
@@ -473,7 +473,7 @@ export default function GuideScreen() {
             style={styles.aiHelpBtn}
             activeOpacity={0.75}
           >
-            <Ionicons name="chatbubbles" size={17} color="#fb7185" />
+            <Ionicons name="chatbubbles" size={17} color="#B45309" />
           </TouchableOpacity>
         </View>
 
@@ -528,7 +528,7 @@ export default function GuideScreen() {
         <Animated.View style={{ opacity: fadeAnim, transform: [{ translateY: slideAnim }] }}>
           {/* Hero Clinical Disease Banner Card */}
           <LinearGradient
-            colors={['#1e1b4b', '#0f172a', '#060911']}
+            colors={['#FEF9C3', '#FEF08A', '#FFFFFF']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.heroBanner}
@@ -570,7 +570,7 @@ export default function GuideScreen() {
 
           {/* Section 1: Pathological Diagnostic Signs */}
           <View style={styles.sectionHeaderRow}>
-            <Ionicons name="pulse" size={17} color="#fb7185" />
+            <Ionicons name="pulse" size={17} color="#B45309" />
             <Text style={styles.sectionHeading}>Key Pathological Signs</Text>
           </View>
 
@@ -626,12 +626,12 @@ export default function GuideScreen() {
               style={styles.scanCtaBtn}
             >
               <LinearGradient
-                colors={['#f43f5e', '#be123c']}
+                colors={['#FDE047', '#FACC15']}
                 start={{ x: 0, y: 0 }}
                 end={{ x: 1, y: 0 }}
                 style={styles.ctaGradient}
               >
-                <Ionicons name="scan" size={18} color="#FFFFFF" />
+                <Ionicons name="scan" size={18} color="#0F172A" />
                 <Text style={styles.ctaBtnText}>Launch AI Scanner</Text>
               </LinearGradient>
             </TouchableOpacity>
@@ -641,7 +641,7 @@ export default function GuideScreen() {
               onPress={() => navigation.navigate('Sorting')}
               style={styles.triageCtaBtn}
             >
-              <Ionicons name="layers" size={18} color="#94a3b8" />
+              <Ionicons name="layers" size={18} color="#475569" />
               <Text style={styles.triageBtnText}>View Triage Records</Text>
             </TouchableOpacity>
           </View>
@@ -758,7 +758,7 @@ const createStyles = (THEME, colors, isDark) =>
     heroBanner: {
       borderRadius: 16,
       borderWidth: 1,
-      borderColor: THEME.border,
+      borderColor: '#FACC15',
       padding: 18,
       marginBottom: 20,
     },
@@ -784,33 +784,33 @@ const createStyles = (THEME, colors, isDark) =>
       letterSpacing: 0.5,
     },
     badgePill: {
-      backgroundColor: colors.surfaceMuted,
+      backgroundColor: '#FFFFFF',
       paddingVertical: 4,
       paddingHorizontal: 10,
       borderRadius: 12,
       borderWidth: 1,
-      borderColor: THEME.border,
+      borderColor: '#FDE047',
     },
     badgePillText: {
       fontSize: 11,
       fontWeight: '600',
-      color: THEME.textSub,
+      color: '#475569',
     },
     heroTitle: {
       fontSize: 22,
       fontWeight: '800',
-      color: '#FFFFFF',
+      color: '#0F172A',
       marginBottom: 4,
     },
     heroPathogen: {
       fontSize: 13,
       fontStyle: 'italic',
-      color: '#06b6d4',
+      color: '#0284C7',
       marginBottom: 10,
     },
     heroOverview: {
       fontSize: 13,
-      color: '#cbd5e1',
+      color: '#334155',
       lineHeight: 19,
       marginBottom: 16,
     },
@@ -822,10 +822,10 @@ const createStyles = (THEME, colors, isDark) =>
     statBox: {
       flex: 1,
       minWidth: '45%',
-      backgroundColor: colors.surfaceMuted,
+      backgroundColor: '#FFFFFF',
       borderRadius: 10,
       borderWidth: 1,
-      borderColor: THEME.border,
+      borderColor: '#FDE68A',
       padding: 10,
     },
     statLabel: {
@@ -874,16 +874,16 @@ const createStyles = (THEME, colors, isDark) =>
       width: 24,
       height: 24,
       borderRadius: 12,
-      backgroundColor: isDark ? 'rgba(244, 63, 94, 0.15)' : 'rgba(225, 29, 72, 0.1)',
+      backgroundColor: '#FEF9C3',
       borderWidth: 1,
-      borderColor: isDark ? 'rgba(244, 63, 94, 0.3)' : 'rgba(225, 29, 72, 0.25)',
+      borderColor: '#FACC15',
       alignItems: 'center',
       justifyContent: 'center',
     },
     stepNumText: {
       fontSize: 12,
       fontWeight: '800',
-      color: '#fb7185',
+      color: '#B45309',
     },
     signTitle: {
       fontSize: 14,
@@ -940,7 +940,7 @@ const createStyles = (THEME, colors, isDark) =>
     ctaBtnText: {
       fontSize: 14,
       fontWeight: '800',
-      color: '#FFFFFF',
+      color: '#0F172A',
     },
     triageCtaBtn: {
       flex: 1,

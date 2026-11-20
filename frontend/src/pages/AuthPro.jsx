@@ -204,7 +204,7 @@ const AuthShowcasePanel = React.memo(function AuthShowcasePanel() {
           <div className="pigify-scanner-caption-bar">
             <div className="pigify-scanner-info">
               <h4>
-                <Sparkles size={13} color="#fb7185" />
+                <Sparkles size={13} color="#ca8a04" />
                 {activeSlide.title}
               </h4>
               <p>{activeSlide.desc}</p>
@@ -843,14 +843,14 @@ function AuthPro() {
                     fontWeight: 700,
                     textTransform: 'uppercase',
                     letterSpacing: '0.6px',
-                    color: 'var(--accent-rose, #f43f5e)',
+                    color: '#854d0e',
                     marginBottom: '8px',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     gap: '5px',
                   }}>
-                    <Sparkles size={13} />
+                    <Sparkles size={13} color="#ca8a04" />
                     <span>Capstone Evaluator Fast Access</span>
                   </div>
                   <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '8px' }}>
@@ -861,9 +861,9 @@ function AuthPro() {
                       style={{
                         padding: '8px 10px',
                         borderRadius: '8px',
-                        border: '1px solid rgba(16, 185, 129, 0.35)',
-                        background: 'rgba(16, 185, 129, 0.12)',
-                        color: '#10b981',
+                        border: '1px solid #a7f3d0',
+                        background: '#ecfdf5',
+                        color: '#047857',
                         fontSize: '11px',
                         fontWeight: 700,
                         cursor: 'pointer',
@@ -884,9 +884,9 @@ function AuthPro() {
                       style={{
                         padding: '8px 10px',
                         borderRadius: '8px',
-                        border: '1px solid rgba(244, 63, 94, 0.35)',
-                        background: 'rgba(244, 63, 94, 0.12)',
-                        color: '#f43f5e',
+                        border: '1px solid #eab308',
+                        background: '#fef9c3',
+                        color: '#854d0e',
                         fontSize: '11px',
                         fontWeight: 700,
                         cursor: 'pointer',
@@ -920,15 +920,15 @@ function AuthPro() {
           {/* Terminal Security Badges */}
           <div className="pigify-terminal-badges">
             <div className="pigify-badge-item">
-              <ShieldCheck size={13} color="#10b981" />
+              <ShieldCheck size={13} color="#059669" />
               <span>Supabase Auth</span>
             </div>
             <div className="pigify-badge-item">
-              <Lock size={13} color="#38bdf8" />
+              <Lock size={13} color="#0284c7" />
               <span>TLS-256</span>
             </div>
             <div className="pigify-badge-item">
-              <CheckCircle2 size={13} color="#fb7185" />
+              <CheckCircle2 size={13} color="#ca8a04" />
               <span>Veterinary Compliant</span>
             </div>
           </div>

@@ -193,7 +193,7 @@ function AdminMarketplace() {
         <div className="admin-kpi-card">
           <div>
             <div className="admin-kpi-label">Low Stock Alerts</div>
-            <div className="admin-kpi-value" style={{ color: '#fbbf24' }}>
+            <div className="admin-kpi-value" style={{ color: '#b45309' }}>
               {PRODUCTS.filter((p) => p.stock < 25).length}
             </div>
             <div className="admin-kpi-sub">Reorder required soon</div>
@@ -209,7 +209,7 @@ function AdminMarketplace() {
             <div className="admin-kpi-value">Active</div>
             <div className="admin-kpi-sub">Antimicrobial stewardship on</div>
           </div>
-          <div className="admin-kpi-icon" style={{ backgroundColor: '#8b5cf6' }}>
+          <div className="admin-kpi-icon" style={{ backgroundColor: '#ca8a04' }}>
             <Stethoscope size={22} color="#fff" />
           </div>
         </div>
@@ -229,9 +229,9 @@ function AdminMarketplace() {
                 width: '100%',
                 padding: '8px 12px 8px 32px',
                 borderRadius: '8px',
-                background: 'rgba(255, 255, 255, 0.04)',
+                background: '#ffffff',
                 border: '1px solid var(--admin-border-subtle)',
-                color: '#ffffff',
+                color: '#0f172a',
                 fontSize: '0.85rem',
                 outline: 'none',
               }}
@@ -244,9 +244,9 @@ function AdminMarketplace() {
             style={{
               padding: '8px 12px',
               borderRadius: '8px',
-              background: '#15223c',
+              background: '#ffffff',
               border: '1px solid var(--admin-border-subtle)',
-              color: '#cbd5e1',
+              color: '#0f172a',
               fontSize: '0.84rem',
               cursor: 'pointer',
               outline: 'none',
@@ -304,9 +304,9 @@ function AdminMarketplace() {
                     letterSpacing: '0.06em',
                     padding: '3px 8px',
                     borderRadius: '5px',
-                    backgroundColor: 'rgba(59, 130, 246, 0.15)',
-                    color: '#60a5fa',
-                    border: '1px solid rgba(59, 130, 246, 0.3)',
+                    backgroundColor: '#eff6ff',
+                    color: '#0369a1',
+                    border: '1px solid #bfdbfe',
                   }}>
                     {item.category}
                   </span>
@@ -315,32 +315,32 @@ function AdminMarketplace() {
                     fontWeight: 700,
                     padding: '2px 7px',
                     borderRadius: '4px',
-                    backgroundColor: item.stock < 25 ? 'rgba(245, 158, 11, 0.15)' : 'rgba(16, 185, 129, 0.15)',
-                    color: item.stock < 25 ? '#fbbf24' : '#34d399',
-                    border: item.stock < 25 ? '1px solid rgba(245, 158, 11, 0.3)' : '1px solid rgba(16, 185, 129, 0.3)',
+                    backgroundColor: item.stock < 25 ? '#fef9c3' : '#ecfdf5',
+                    color: item.stock < 25 ? '#854d0e' : '#047857',
+                    border: item.stock < 25 ? '1px solid #fde047' : '1px solid #a7f3d0',
                   }}>
                     {item.status}
                   </span>
                 </div>
 
-                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#ffffff', margin: '0 0 6px 0' }}>
+                <h3 style={{ fontSize: '1.05rem', fontWeight: 700, color: '#0f172a', margin: '0 0 6px 0' }}>
                   {item.name}
                 </h3>
 
-                <p style={{ fontSize: '0.82rem', color: '#94a3b8', lineHeight: '1.45', margin: '0 0 14px 0' }}>
+                <p style={{ fontSize: '0.82rem', color: '#475569', lineHeight: '1.45', margin: '0 0 14px 0' }}>
                   {item.indication}
                 </p>
 
                 <div style={{
                   padding: '10px',
                   borderRadius: '8px',
-                  backgroundColor: 'rgba(0, 0, 0, 0.25)',
+                  backgroundColor: '#fffdf5',
                   border: '1px solid var(--admin-border-subtle)',
                   fontSize: '0.78rem',
-                  color: '#cbd5e1',
+                  color: '#334155',
                   marginBottom: '14px',
                 }}>
-                  <strong style={{ color: '#38bdf8' }}>Protocol:</strong> {item.protocol}
+                  <strong style={{ color: '#0369a1' }}>Protocol:</strong> {item.protocol}
                 </div>
               </div>
 
@@ -354,14 +354,14 @@ function AdminMarketplace() {
                 }}>
                   <div>
                     <div style={{ fontSize: '0.7rem', color: '#64748b' }}>Unit / Price</div>
-                    <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#34d399', fontFamily: 'var(--admin-font-mono)' }}>
+                    <div style={{ fontSize: '1.05rem', fontWeight: 800, color: '#059669', fontFamily: 'var(--admin-font-mono)' }}>
                       PHP {item.price}{' '}
-                      <span style={{ fontSize: '0.72rem', color: '#94a3b8', fontWeight: 500 }}>/ {item.unit}</span>
+                      <span style={{ fontSize: '0.72rem', color: '#475569', fontWeight: 500 }}>/ {item.unit}</span>
                     </div>
                   </div>
                   <div style={{ textAlign: 'right' }}>
                     <div style={{ fontSize: '0.7rem', color: '#64748b' }}>Stock</div>
-                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: item.stock < 25 ? '#fbbf24' : '#ffffff', fontFamily: 'var(--admin-font-mono)' }}>
+                    <div style={{ fontSize: '0.95rem', fontWeight: 700, color: item.stock < 25 ? '#b45309' : '#0f172a', fontFamily: 'var(--admin-font-mono)' }}>
                       {item.stock} units
                     </div>
                   </div>

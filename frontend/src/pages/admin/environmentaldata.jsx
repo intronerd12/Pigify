@@ -37,7 +37,7 @@ const LUNA_QUARANTINE_SECTORS = [
     swineHeads: 22,
     breed: 'Philippine Native Pig',
     zoneStatus: 'RED LOCKDOWN (0-1 KM)',
-    zoneColor: '#f43f5e',
+    zoneColor: '#dc2626',
     tempOffset: 0.4,
     humidityOffset: 3,
   },
@@ -259,7 +259,7 @@ const EnvironmentalData = () => {
           <div style={{ display: 'flex', alignItems: 'center', gap: '10px', marginBottom: '8px', flexWrap: 'wrap' }}>
             <span className="admin-hero-badge">STUDY AREA LOCKED // LUNA, LA UNION</span>
             <span className="admin-meta-tag">
-              <Lock size={12} color="#f43f5e" />
+              <Lock size={12} color="#dc2626" />
               PERIMETER: 16.8530°N, 120.3802°E
             </span>
           </div>
@@ -291,13 +291,13 @@ const EnvironmentalData = () => {
               borderRadius: '10px',
               border:
                 quarantineMode === 'lockdown'
-                  ? '1px solid rgba(244, 63, 94, 0.5)'
-                  : '1px solid rgba(16, 185, 129, 0.45)',
+                  ? '1px solid #fecaca'
+                  : '1px solid #a7f3d0',
               background:
                 quarantineMode === 'lockdown'
-                  ? 'linear-gradient(135deg, rgba(244, 63, 94, 0.22), rgba(190, 18, 60, 0.15))'
-                  : 'linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(5, 150, 105, 0.15))',
-              color: quarantineMode === 'lockdown' ? '#fb7185' : '#34d399',
+                  ? '#fef2f2'
+                  : '#ecfdf5',
+              color: quarantineMode === 'lockdown' ? '#dc2626' : '#047857',
               fontWeight: 800,
               fontSize: '0.82rem',
               cursor: 'pointer',
@@ -332,7 +332,7 @@ const EnvironmentalData = () => {
             style={{
               padding: '16px 18px',
               borderBottom: '1px solid var(--admin-border-subtle)',
-              background: 'linear-gradient(180deg, rgba(21, 34, 60, 0.85) 0%, rgba(14, 23, 42, 0.9) 100%)',
+              background: 'linear-gradient(180deg, #fffdf5 0%, #fefce8 100%)',
               display: 'flex',
               alignItems: 'center',
               justifyContent: 'space-between',
@@ -345,19 +345,19 @@ const EnvironmentalData = () => {
                   width: 36,
                   height: 36,
                   borderRadius: 10,
-                  backgroundColor: 'rgba(244, 63, 94, 0.15)',
-                  border: '1px solid rgba(244, 63, 94, 0.35)',
+                  backgroundColor: '#fef2f2',
+                  border: '1px solid #fecaca',
                   display: 'grid',
                   placeItems: 'center',
                 }}
               >
-                <MapPin size={18} color="#fb7185" />
+                <MapPin size={18} color="#dc2626" />
               </div>
               <div>
-                <div style={{ fontWeight: 800, color: '#ffffff', fontSize: '0.95rem' }}>
+                <div style={{ fontWeight: 800, color: '#0f172a', fontSize: '0.95rem' }}>
                   Luna, La Union Sectors
                 </div>
-                <div style={{ fontSize: '0.75rem', color: '#94a3b8', fontFamily: 'var(--admin-font-mono)' }}>
+                <div style={{ fontSize: '0.75rem', color: '#475569', fontFamily: 'var(--admin-font-mono)' }}>
                   {LUNA_QUARANTINE_SECTORS.length} Study Barangays Locked
                 </div>
               </div>
@@ -367,7 +367,7 @@ const EnvironmentalData = () => {
           <div style={{ padding: '12px', display: 'flex', flexDirection: 'column', gap: '8px' }}>
             {LUNA_QUARANTINE_SECTORS.map((sec) => {
               const active = sec.id === selectedSector.id;
-              const badgeColor = quarantineMode === 'safe' ? '#10b981' : sec.zoneColor;
+              const badgeColor = quarantineMode === 'safe' ? '#059669' : sec.zoneColor;
               const badgeText =
                 quarantineMode === 'safe'
                   ? 'SAFE ZONE'
@@ -388,12 +388,12 @@ const EnvironmentalData = () => {
                     padding: '12px 14px',
                     borderRadius: '12px',
                     border: active
-                      ? `1px solid ${badgeColor}`
-                      : '1px solid rgba(255, 255, 255, 0.06)',
+                      ? `1.5px solid #ca8a04`
+                      : '1px solid #fde68a',
                     backgroundColor: active
-                      ? 'rgba(21, 34, 60, 0.95)'
-                      : 'rgba(255, 255, 255, 0.02)',
-                    color: '#f8fafc',
+                      ? '#fef9c3'
+                      : '#ffffff',
+                    color: '#0f172a',
                     cursor: 'pointer',
                     transition: 'all 0.15s ease',
                     display: 'flex',
@@ -402,7 +402,7 @@ const EnvironmentalData = () => {
                   }}
                 >
                   <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', width: '100%' }}>
-                    <span style={{ fontWeight: 800, fontSize: '0.88rem', color: active ? '#ffffff' : '#cbd5e1' }}>
+                    <span style={{ fontWeight: 800, fontSize: '0.88rem', color: '#0f172a' }}>
                       {sec.shortName}
                     </span>
                     <span
@@ -412,17 +412,17 @@ const EnvironmentalData = () => {
                         fontFamily: 'var(--admin-font-mono)',
                         padding: '2px 7px',
                         borderRadius: '999px',
-                        backgroundColor: `${badgeColor}22`,
+                        backgroundColor: `${badgeColor}18`,
                         color: badgeColor,
-                        border: `1px solid ${badgeColor}55`,
+                        border: `1px solid ${badgeColor}45`,
                       }}
                     >
                       {badgeText}
                     </span>
                   </div>
-                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.73rem', color: '#64748b' }}>
+                  <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '0.73rem', color: '#475569' }}>
                     <span>{sec.breed}</span>
-                    <span style={{ fontFamily: 'var(--admin-font-mono)', color: '#94a3b8' }}>
+                    <span style={{ fontFamily: 'var(--admin-font-mono)', color: '#64748b' }}>
                       {sec.swineHeads} heads
                     </span>
                   </div>
@@ -444,7 +444,7 @@ const EnvironmentalData = () => {
                       fontSize: '0.7rem',
                       fontFamily: 'var(--admin-font-mono)',
                       fontWeight: 800,
-                      color: '#38bdf8',
+                      color: '#854d0e',
                       textTransform: 'uppercase',
                       letterSpacing: '0.06em',
                     }}
@@ -452,16 +452,16 @@ const EnvironmentalData = () => {
                     ACTIVE SECTOR TELEMETRY // LUNA, LA UNION
                   </span>
                 </div>
-                <div style={{ fontSize: '1.55rem', fontWeight: 900, color: '#ffffff' }}>
+                <div style={{ fontSize: '1.55rem', fontWeight: 900, color: '#0f172a' }}>
                   {selectedSector.name}
                 </div>
-                <div style={{ color: '#94a3b8', fontSize: '0.86rem', marginTop: '4px' }}>
+                <div style={{ color: '#475569', fontSize: '0.86rem', marginTop: '4px' }}>
                   {selectedSector.role} &bull; {loading ? 'Syncing sensors…' : `${weather?.condition || 'Partly Cloudy'} • ${new Date().toLocaleDateString()}`}
                 </div>
               </div>
 
               <div style={{ textAlign: 'right' }}>
-                <div style={{ fontSize: '2.4rem', fontWeight: 900, color: '#ffffff', fontFamily: 'var(--admin-font-mono)', lineHeight: 1 }}>
+                <div style={{ fontSize: '2.4rem', fontWeight: 900, color: '#0f172a', fontFamily: 'var(--admin-font-mono)', lineHeight: 1 }}>
                   {loading ? '—' : `${sectorTemp}°C`}
                 </div>
                 <div
@@ -474,16 +474,16 @@ const EnvironmentalData = () => {
                     borderRadius: '999px',
                     border:
                       quarantineMode === 'lockdown' && selectedSector.id === 'barrientos'
-                        ? '1px solid rgba(244, 63, 94, 0.5)'
-                        : '1px solid rgba(245, 158, 11, 0.45)',
+                        ? '1px solid #fecaca'
+                        : '1px solid #fde047',
                     backgroundColor:
                       quarantineMode === 'lockdown' && selectedSector.id === 'barrientos'
-                        ? 'rgba(244, 63, 94, 0.15)'
-                        : 'rgba(245, 158, 11, 0.15)',
+                        ? '#fef2f2'
+                        : '#fef9c3',
                     color:
                       quarantineMode === 'lockdown' && selectedSector.id === 'barrientos'
-                        ? '#fb7185'
-                        : '#fbbf24',
+                        ? '#dc2626'
+                        : '#854d0e',
                     fontWeight: 800,
                     fontSize: '0.76rem',
                     fontFamily: 'var(--admin-font-mono)',
@@ -513,14 +513,14 @@ const EnvironmentalData = () => {
                   border: '1px solid var(--admin-border-subtle)',
                   borderRadius: '12px',
                   padding: '14px 16px',
-                  backgroundColor: 'rgba(21, 34, 60, 0.55)',
+                  backgroundColor: '#fffdf5',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#94a3b8', fontWeight: 700, fontSize: '0.8rem' }}>
-                  <Droplets size={15} color="#38bdf8" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#475569', fontWeight: 700, fontSize: '0.8rem' }}>
+                  <Droplets size={15} color="#0284c7" />
                   <span>Relative Humidity</span>
                 </div>
-                <div style={{ marginTop: '8px', fontSize: '1.55rem', fontWeight: 800, color: '#ffffff', fontFamily: 'var(--admin-font-mono)' }}>
+                <div style={{ marginTop: '8px', fontSize: '1.55rem', fontWeight: 800, color: '#0f172a', fontFamily: 'var(--admin-font-mono)' }}>
                   {loading ? '—' : `${sectorHumidity}%`}
                 </div>
                 <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>
@@ -533,14 +533,14 @@ const EnvironmentalData = () => {
                   border: '1px solid var(--admin-border-subtle)',
                   borderRadius: '12px',
                   padding: '14px 16px',
-                  backgroundColor: 'rgba(21, 34, 60, 0.55)',
+                  backgroundColor: '#fffdf5',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#94a3b8', fontWeight: 700, fontSize: '0.8rem' }}>
-                  <Wind size={15} color="#10b981" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#475569', fontWeight: 700, fontSize: '0.8rem' }}>
+                  <Wind size={15} color="#059669" />
                   <span>Coastal Wind Vector</span>
                 </div>
-                <div style={{ marginTop: '8px', fontSize: '1.55rem', fontWeight: 800, color: '#ffffff', fontFamily: 'var(--admin-font-mono)' }}>
+                <div style={{ marginTop: '8px', fontSize: '1.55rem', fontWeight: 800, color: '#0f172a', fontFamily: 'var(--admin-font-mono)' }}>
                   {loading ? '—' : cleanWindSpeed}
                 </div>
                 <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>
@@ -553,14 +553,14 @@ const EnvironmentalData = () => {
                   border: '1px solid var(--admin-border-subtle)',
                   borderRadius: '12px',
                   padding: '14px 16px',
-                  backgroundColor: 'rgba(21, 34, 60, 0.55)',
+                  backgroundColor: '#fffdf5',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#94a3b8', fontWeight: 700, fontSize: '0.8rem' }}>
-                  <Thermometer size={15} color="#f59e0b" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#475569', fontWeight: 700, fontSize: '0.8rem' }}>
+                  <Thermometer size={15} color="#d97706" />
                   <span>Swine Heat Index</span>
                 </div>
-                <div style={{ marginTop: '8px', fontSize: '1.55rem', fontWeight: 800, color: '#ffffff', fontFamily: 'var(--admin-font-mono)' }}>
+                <div style={{ marginTop: '8px', fontSize: '1.55rem', fontWeight: 800, color: '#0f172a', fontFamily: 'var(--admin-font-mono)' }}>
                   {loading ? '—' : `${feelsLike}°C`}
                 </div>
                 <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>
@@ -573,14 +573,14 @@ const EnvironmentalData = () => {
                   border: '1px solid var(--admin-border-subtle)',
                   borderRadius: '12px',
                   padding: '14px 16px',
-                  backgroundColor: 'rgba(21, 34, 60, 0.55)',
+                  backgroundColor: '#fffdf5',
                 }}
               >
-                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#94a3b8', fontWeight: 700, fontSize: '0.8rem' }}>
-                  <Activity size={15} color="#fb7185" />
+                <div style={{ display: 'flex', alignItems: 'center', gap: '8px', color: '#475569', fontWeight: 700, fontSize: '0.8rem' }}>
+                  <Activity size={15} color="#dc2626" />
                   <span>Monitored Herd</span>
                 </div>
-                <div style={{ marginTop: '8px', fontSize: '1.55rem', fontWeight: 800, color: '#ffffff', fontFamily: 'var(--admin-font-mono)' }}>
+                <div style={{ marginTop: '8px', fontSize: '1.55rem', fontWeight: 800, color: '#0f172a', fontFamily: 'var(--admin-font-mono)' }}>
                   {selectedSector.swineHeads} Swine
                 </div>
                 <div style={{ fontSize: '0.72rem', color: '#64748b', marginTop: '2px' }}>
@@ -596,7 +596,7 @@ const EnvironmentalData = () => {
               style={{
                 padding: '16px 20px',
                 borderBottom: '1px solid var(--admin-border-subtle)',
-                background: 'linear-gradient(180deg, #111c33 0%, #0b1324 100%)',
+                background: 'linear-gradient(180deg, #fffdf5 0%, #fefce8 100%)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'space-between',
@@ -605,9 +605,9 @@ const EnvironmentalData = () => {
               }}
             >
               <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                <Radio size={18} color="#f43f5e" />
+                <Radio size={18} color="#dc2626" />
                 <div>
-                  <div style={{ fontSize: '1.05rem', fontWeight: 900, color: '#ffffff', display: 'flex', alignItems: 'center', gap: '8px' }}>
+                  <div style={{ fontSize: '1.05rem', fontWeight: 900, color: '#0f172a', display: 'flex', alignItems: 'center', gap: '8px' }}>
                     <span>Tactical Quarantine Zone Map — Luna, La Union</span>
                     <span
                       style={{
@@ -615,15 +615,15 @@ const EnvironmentalData = () => {
                         fontFamily: 'var(--admin-font-mono)',
                         padding: '2px 8px',
                         borderRadius: '4px',
-                        background: 'rgba(244, 63, 94, 0.2)',
-                        border: '1px solid rgba(244, 63, 94, 0.45)',
-                        color: '#fb7185',
+                        background: '#fef2f2',
+                        border: '1px solid #fecaca',
+                        color: '#dc2626',
                       }}
                     >
                       SECTOR LOCKED
                     </span>
                   </div>
-                  <div style={{ fontSize: '0.78rem', color: '#94a3b8', fontFamily: 'var(--admin-font-mono)' }}>
+                  <div style={{ fontSize: '0.78rem', color: '#475569', fontFamily: 'var(--admin-font-mono)' }}>
                     Focused Study Perimeter: {selectedSector.name} ({selectedSector.lat.toFixed(4)}°N, {selectedSector.lng.toFixed(4)}°E)
                   </div>
                 </div>
@@ -636,9 +636,9 @@ const EnvironmentalData = () => {
                   style={{
                     padding: '7px 12px',
                     borderRadius: '8px',
-                    border: mapView === 'tactical' ? '1px solid #f43f5e' : '1px solid var(--admin-border-subtle)',
-                    backgroundColor: mapView === 'tactical' ? 'rgba(244, 63, 94, 0.2)' : 'rgba(255, 255, 255, 0.04)',
-                    color: mapView === 'tactical' ? '#ffffff' : '#94a3b8',
+                    border: mapView === 'tactical' ? '1px solid #eab308' : '1px solid #fde68a',
+                    backgroundColor: mapView === 'tactical' ? '#facc15' : '#ffffff',
+                    color: mapView === 'tactical' ? '#0f172a' : '#475569',
                     fontWeight: 800,
                     fontSize: '0.78rem',
                     cursor: 'pointer',
@@ -656,9 +656,9 @@ const EnvironmentalData = () => {
                   style={{
                     padding: '7px 12px',
                     borderRadius: '8px',
-                    border: mapView === 'osm' ? '1px solid #10b981' : '1px solid var(--admin-border-subtle)',
-                    backgroundColor: mapView === 'osm' ? 'rgba(16, 185, 129, 0.2)' : 'rgba(255, 255, 255, 0.04)',
-                    color: mapView === 'osm' ? '#ffffff' : '#94a3b8',
+                    border: mapView === 'osm' ? '1px solid #059669' : '1px solid #fde68a',
+                    backgroundColor: mapView === 'osm' ? '#ecfdf5' : '#ffffff',
+                    color: mapView === 'osm' ? '#047857' : '#475569',
                     fontWeight: 800,
                     fontSize: '0.78rem',
                     cursor: 'pointer',
@@ -676,9 +676,9 @@ const EnvironmentalData = () => {
                   style={{
                     padding: '7px 12px',
                     borderRadius: '8px',
-                    border: mapView === 'google' ? '1px solid #38bdf8' : '1px solid var(--admin-border-subtle)',
-                    backgroundColor: mapView === 'google' ? 'rgba(56, 189, 248, 0.2)' : 'rgba(255, 255, 255, 0.04)',
-                    color: mapView === 'google' ? '#ffffff' : '#94a3b8',
+                    border: mapView === 'google' ? '1px solid #0284c7' : '1px solid #fde68a',
+                    backgroundColor: mapView === 'google' ? '#eff6ff' : '#ffffff',
+                    color: mapView === 'google' ? '#0369a1' : '#475569',
                     fontWeight: 800,
                     fontSize: '0.78rem',
                     cursor: 'pointer',
@@ -698,12 +698,12 @@ const EnvironmentalData = () => {
                       <path d="M 25 0 L 0 0 0 25" fill="none" stroke="rgba(16, 185, 129, 0.07)" strokeWidth="0.8" />
                     </pattern>
                     <pattern id="restrictedHatch" width="12" height="12" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-                      <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(244, 63, 94, 0.14)" strokeWidth="3" />
+                      <line x1="0" y1="0" x2="0" y2="12" stroke="rgba(220, 38, 38, 0.16)" strokeWidth="3" />
                     </pattern>
                     <radialGradient id="adminRedPulse">
-                      <stop offset="0%" stopColor="rgba(244, 63, 94, 0.55)" />
-                      <stop offset="65%" stopColor="rgba(244, 63, 94, 0.18)" />
-                      <stop offset="100%" stopColor="rgba(244, 63, 94, 0)" />
+                      <stop offset="0%" stopColor="rgba(220, 38, 38, 0.55)" />
+                      <stop offset="65%" stopColor="rgba(220, 38, 38, 0.18)" />
+                      <stop offset="100%" stopColor="rgba(220, 38, 38, 0)" />
                     </radialGradient>
                     {/* Mask that shrouds everything OUTSIDE Luna, La Union */}
                     <mask id="lunaOuterShroudMask">
@@ -735,7 +735,7 @@ const EnvironmentalData = () => {
                   <path
                     d="M 195 24 L 385 38 L 452 170 L 442 340 L 335 452 L 105 462 Q 125 350 145 235 T 195 24 Z"
                     fill="rgba(16, 185, 129, 0.05)"
-                    stroke={quarantineMode === 'lockdown' ? '#f43f5e' : '#10b981'}
+                    stroke={quarantineMode === 'lockdown' ? '#dc2626' : '#10b981'}
                     strokeWidth="3"
                   />
                   <path
@@ -747,10 +747,10 @@ const EnvironmentalData = () => {
                   />
 
                   {/* Outer Restricted Zone Labels */}
-                  <text x="290" y="16" fill="rgba(244, 63, 94, 0.7)" fontSize="8" fontFamily="monospace" fontWeight="bold">
+                  <text x="290" y="16" fill="rgba(250, 204, 21, 0.78)" fontSize="8" fontFamily="monospace" fontWeight="bold">
                     [OUTSIDE STUDY ZONE: BANGAR — LOCKED]
                   </text>
-                  <text x="360" y="485" fill="rgba(244, 63, 94, 0.7)" fontSize="8" fontFamily="monospace" fontWeight="bold">
+                  <text x="360" y="485" fill="rgba(250, 204, 21, 0.78)" fontSize="8" fontFamily="monospace" fontWeight="bold">
                     [OUTSIDE STUDY ZONE: BACNOTAN — LOCKED]
                   </text>
                   <text x="18" y="250" fill="rgba(6, 182, 212, 0.55)" fontSize="9" fontFamily="monospace" fontWeight="bold" transform="rotate(-78 45 250)">
@@ -767,8 +767,8 @@ const EnvironmentalData = () => {
                     <g>
                       <circle cx="315" cy="205" r="155" fill="none" stroke="rgba(245, 158, 11, 0.45)" strokeWidth="1.5" strokeDasharray="6 4" />
                       <circle cx="315" cy="205" r="102" fill="rgba(236, 72, 153, 0.06)" stroke="rgba(236, 72, 153, 0.6)" strokeWidth="1.5" strokeDasharray="4 3" />
-                      <circle cx="315" cy="205" r="46" fill="url(#adminRedPulse)" stroke="#f43f5e" strokeWidth="2.2" />
-                      <text x="275" y="152" fill="#fb7185" fontSize="8.5" fontFamily="monospace" fontWeight="bold">
+                      <circle cx="315" cy="205" r="46" fill="url(#adminRedPulse)" stroke="#dc2626" strokeWidth="2.2" />
+                      <text x="275" y="152" fill="#facc15" fontSize="8.5" fontFamily="monospace" fontWeight="bold">
                         1KM RED QUARANTINE LOCKDOWN
                       </text>
                     </g>
@@ -846,7 +846,7 @@ const EnvironmentalData = () => {
                       inset: 0,
                       pointerEvents: 'none',
                       boxShadow: 'inset 0 0 70px 28px rgba(5, 9, 20, 0.88)',
-                      border: '2px solid rgba(244, 63, 94, 0.55)',
+                      border: '2px solid rgba(220, 38, 38, 0.55)',
                     }}
                   />
                 </div>
@@ -858,8 +858,8 @@ const EnvironmentalData = () => {
                   position: 'absolute',
                   top: '12px',
                   left: '12px',
-                  background: 'rgba(7, 13, 25, 0.9)',
-                  border: '1px solid rgba(244, 63, 94, 0.45)',
+                  background: 'rgba(15, 23, 42, 0.92)',
+                  border: '1px solid rgba(250, 204, 21, 0.55)',
                   borderRadius: '10px',
                   padding: '8px 12px',
                   fontFamily: 'var(--admin-font-mono)',
@@ -868,10 +868,10 @@ const EnvironmentalData = () => {
                   pointerEvents: 'none',
                 }}
               >
-                <div style={{ color: '#fb7185', fontWeight: 800 }}>
+                <div style={{ color: '#facc15', fontWeight: 800 }}>
                   ● QUARANTINE PERIMETER: LUNA, LA UNION ONLY
                 </div>
-                <div style={{ color: '#94a3b8', fontSize: '0.68rem', marginTop: '2px' }}>
+                <div style={{ color: '#cbd5e1', fontSize: '0.68rem', marginTop: '2px' }}>
                   TARGET: {selectedSector.shortName.toUpperCase()} ({selectedSector.swineHeads} SWINE)
                 </div>
               </div>
@@ -882,7 +882,7 @@ const EnvironmentalData = () => {
               style={{
                 padding: '12px 18px',
                 borderTop: '1px solid var(--admin-border-subtle)',
-                backgroundColor: '#09101f',
+                backgroundColor: '#fffdf5',
                 display: 'flex',
                 justifyContent: 'space-between',
                 alignItems: 'center',
@@ -891,7 +891,7 @@ const EnvironmentalData = () => {
                 fontSize: '0.78rem',
               }}
             >
-              <div style={{ color: '#94a3b8', fontFamily: 'var(--admin-font-mono)' }}>
+              <div style={{ color: '#475569', fontFamily: 'var(--admin-font-mono)' }}>
                 BAI 1-7-10 KM CONTAINMENT PROTOCOL &bull; MAO LUNA &amp; OPVET LA UNION
               </div>
               <a
@@ -899,7 +899,7 @@ const EnvironmentalData = () => {
                 target="_blank"
                 rel="noreferrer"
                 style={{
-                  color: '#34d399',
+                  color: '#047857',
                   fontWeight: 800,
                   textDecoration: 'none',
                   display: 'inline-flex',
@@ -916,15 +916,15 @@ const EnvironmentalData = () => {
           {/* 3. SWINE PEN MICROCLIMATE & BIOSECURITY RECOMMENDATION */}
           <div className="admin-card" style={{ marginBottom: 0 }}>
             <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '12px', flexWrap: 'wrap', marginBottom: '10px' }}>
-              <div style={{ fontSize: '1.08rem', fontWeight: 800, color: '#ffffff' }}>
+              <div style={{ fontSize: '1.08rem', fontWeight: 800, color: '#0f172a' }}>
                 Swine Pen Microclimate &amp; Quarantine Biosecurity Directives
               </div>
-              <span className="admin-meta-tag" style={{ color: '#34d399' }}>
+              <span className="admin-meta-tag" style={{ color: '#047857' }}>
                 LIVE TELEMETRY ANALYSIS
               </span>
             </div>
 
-            <p style={{ color: '#cbd5e1', fontSize: '0.9rem', lineHeight: 1.55, margin: '0 0 14px 0' }}>
+            <p style={{ color: '#334155', fontSize: '0.9rem', lineHeight: 1.55, margin: '0 0 14px 0' }}>
               {weather?.recommendation?.message ||
                 'Maintain cross-ventilation and strict 2% Virkon S footbath disinfection across all monitored backyard swine pens in Luna, La Union.'}
             </p>
@@ -943,8 +943,8 @@ const EnvironmentalData = () => {
                     borderRadius: '12px',
                     border: '1px solid var(--admin-border-subtle)',
                     padding: '12px 14px',
-                    backgroundColor: 'rgba(21, 34, 60, 0.5)',
-                    color: '#e2e8f0',
+                    backgroundColor: '#fffdf5',
+                    color: '#334155',
                     fontSize: '0.84rem',
                     lineHeight: 1.45,
                     display: 'flex',
@@ -952,7 +952,7 @@ const EnvironmentalData = () => {
                     alignItems: 'flex-start',
                   }}
                 >
-                  <CheckCircle size={16} color="#10b981" style={{ flexShrink: 0, marginTop: '2px' }} />
+                  <CheckCircle size={16} color="#059669" style={{ flexShrink: 0, marginTop: '2px' }} />
                   <span>{detail}</span>
                 </div>
               ))}

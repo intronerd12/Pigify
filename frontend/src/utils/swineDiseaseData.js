@@ -390,7 +390,7 @@ export const ASF_GOVERNANCE_ROLES = [
     roleTitle: 'Provincial Veterinary Office (PVO) - Veterinary Epidemiology Unit',
     designation: 'Primary Statutory Agency for Contagion Checking & Provincial Spread Control',
     badge: 'Provincial Authority',
-    color: '#f43f5e',
+    color: '#dc2626',
     responsibilities: [
       'PRIMARY RESPONSIBILITY: Directly responsible for checking and reporting whether ASF is contagious and spreading across municipal boundaries.',
       'Deploys rapid antigen / pen-side test teams and collects EDTA blood, serum, and organ tissue samples.',

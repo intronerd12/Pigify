@@ -14,33 +14,33 @@ import SwineScanTelemetryCard, {
   inferMobileBodyPart,
 } from '../components/SwineScanTelemetryCard';
 
-// ── Web Design Tokens (Exact match with SortingGrading.jsx & Home.css) ────────
+// ── Official DA Agricultural Green & Harvest Gold Design Tokens ─────────────
 const THEME = {
-  bgDeep: '#070A13',
-  bgCard: 'rgba(13, 20, 36, 0.92)',
-  bgInput: 'rgba(20, 29, 48, 0.85)',
-  borderCard: 'rgba(255, 255, 255, 0.10)',
-  borderInput: 'rgba(255, 255, 255, 0.12)',
+  bgDeep: '#F4F7F4',
+  bgCard: '#FFFFFF',
+  bgInput: '#EEF4EE',
+  borderCard: '#C8E6C9',
+  borderInput: '#A5D6A7',
 
-  primary: '#F43F5E',
-  primaryHover: '#FB7185',
-  primaryDark: '#BE123C',
-  emerald: '#10B981',
-  cyan: '#06B6D4',
-  amber: '#F59E0B',
+  primary: '#1B5E20',
+  primaryHover: '#2E7D32',
+  primaryDark: '#144517',
+  emerald: '#2E7D32',
+  cyan: '#0038A8',
+  amber: '#FDB813',
 
-  textMain: '#F8FAFC',
-  textMuted: '#94A3B8',
+  textMain: '#1E293B',
+  textMuted: '#475569',
   textFaint: '#64748B',
 };
 
 const getGradeTone = (grade) => {
   const value = String(grade || 'A').toUpperCase();
-  if (value === 'A') return { bg: 'rgba(16, 185, 129, 0.14)', text: '#10B981', border: 'rgba(16, 185, 129, 0.35)', label: 'OPTIMAL' };
-  if (value === 'B') return { bg: 'rgba(56, 189, 248, 0.14)', text: '#38BDF8', border: 'rgba(56, 189, 248, 0.35)', label: 'MILD' };
-  if (value === 'C') return { bg: 'rgba(245, 158, 11, 0.16)', text: '#F59E0B', border: 'rgba(245, 158, 11, 0.35)', label: 'MODERATE' };
-  if (value === 'D') return { bg: 'rgba(244, 63, 94, 0.16)', text: '#FB7185', border: 'rgba(244, 63, 94, 0.35)', label: 'ISOLATE' };
-  return { bg: 'rgba(100, 116, 139, 0.14)', text: '#94A3B8', border: 'rgba(100, 116, 139, 0.35)', label: 'BASELINE' };
+  if (value === 'A') return { bg: 'rgba(5, 150, 105, 0.12)', text: '#047857', border: 'rgba(5, 150, 105, 0.35)', label: 'OPTIMAL' };
+  if (value === 'B') return { bg: 'rgba(2, 132, 199, 0.12)', text: '#0369A1', border: 'rgba(2, 132, 199, 0.35)', label: 'MILD' };
+  if (value === 'C') return { bg: 'rgba(217, 119, 6, 0.14)', text: '#B45309', border: 'rgba(217, 119, 6, 0.38)', label: 'MODERATE' };
+  if (value === 'D') return { bg: 'rgba(220, 38, 38, 0.12)', text: '#B91C1C', border: 'rgba(220, 38, 38, 0.35)', label: 'ISOLATE' };
+  return { bg: 'rgba(100, 116, 139, 0.12)', text: '#475569', border: 'rgba(100, 116, 139, 0.32)', label: 'BASELINE' };
 };
 
 export default function SortingGradingScreen({ navigation, user }) {
@@ -373,168 +373,168 @@ const createStyles = (THEME, isDark) =>
       paddingVertical: 7,
       borderRadius: 12,
     },
-  filterChipActive: {
-    backgroundColor: THEME.primary,
-    borderColor: THEME.primary,
-  },
-  filterChipText: {
-    fontSize: 12,
-    fontWeight: '600',
-    color: THEME.textMuted,
-  },
-  filterChipTextActive: {
-    color: '#FFFFFF',
-    fontWeight: '700',
-  },
-  scrollContent: {
-    paddingHorizontal: 16,
-    paddingTop: 8,
-    paddingBottom: 110,
-  },
-  actionHeaderRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
-    marginBottom: 10,
-    paddingHorizontal: 2,
-  },
-  resultsCountText: {
-    fontSize: 11.5,
-    color: THEME.textFaint,
-    fontWeight: '600',
-  },
-  clearAllText: {
-    fontSize: 11.5,
-    fontWeight: '700',
-    color: '#EF4444',
-  },
-  emptyCard: {
-    backgroundColor: THEME.bgCard,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: THEME.borderCard,
-    padding: 28,
-    alignItems: 'center',
-    marginTop: 10,
-  },
-  emptyTitle: {
-    fontSize: 15,
-    fontWeight: '800',
-    color: THEME.textMain,
-    marginTop: 10,
-  },
-  emptySub: {
-    fontSize: 12,
-    color: THEME.textMuted,
-    textAlign: 'center',
-    marginTop: 4,
-    lineHeight: 17,
-  },
-  caseCard: {
-    backgroundColor: THEME.bgCard,
-    borderRadius: 20,
-    borderWidth: 1,
-    borderColor: THEME.borderCard,
-    padding: 14,
-    marginBottom: 12,
-    position: 'relative',
-  },
-  cornerTL: {
-    position: 'absolute',
-    top: 6,
-    left: 6,
-    width: 10,
-    height: 10,
-    borderTopWidth: 2,
-    borderLeftWidth: 2,
-    borderColor: THEME.primary,
-  },
-  cornerTR: {
-    position: 'absolute',
-    top: 6,
-    right: 6,
-    width: 10,
-    height: 10,
-    borderTopWidth: 2,
-    borderRightWidth: 2,
-    borderColor: THEME.primary,
-  },
-  cornerBL: {
-    position: 'absolute',
-    bottom: 6,
-    left: 6,
-    width: 10,
-    height: 10,
-    borderBottomWidth: 2,
-    borderLeftWidth: 2,
-    borderColor: THEME.primary,
-  },
-  cornerBR: {
-    position: 'absolute',
-    bottom: 6,
-    right: 6,
-    width: 10,
-    height: 10,
-    borderBottomWidth: 2,
-    borderRightWidth: 2,
-    borderColor: THEME.primary,
-  },
-  caseTopRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-  },
-  caseImage: {
-    width: 60,
-    height: 60,
-    borderRadius: 14,
-  },
-  caseIconBox: {
-    width: 60,
-    height: 60,
-    borderRadius: 14,
-    backgroundColor: 'rgba(244, 63, 94, 0.12)',
-    justifyContent: 'center',
-    alignItems: 'center',
-  },
-  titleRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-  },
-  caseTitle: {
-    fontSize: 14,
-    fontWeight: '800',
-    color: THEME.textMain,
-    flex: 1,
-    marginRight: 8,
-  },
-  caseTimestamp: {
-    fontSize: 11,
-    color: THEME.textFaint,
-    marginTop: 2,
-  },
-  badgeRow: {
-    flexDirection: 'row',
-    alignItems: 'center',
-    justifyContent: 'space-between',
-    marginTop: 6,
-  },
-  gradeToneBadge: {
-    borderWidth: 1,
-    paddingHorizontal: 8,
-    paddingVertical: 3,
-    borderRadius: 8,
-  },
-  gradeToneText: {
-    fontSize: 10.5,
-    fontWeight: '800',
-    letterSpacing: 0.3,
-  },
-  confText: {
-    fontSize: 11,
-    color: THEME.textFaint,
-    fontWeight: '600',
-  },
+    filterChipActive: {
+      backgroundColor: '#FACC15',
+      borderColor: '#CA8A04',
+    },
+    filterChipText: {
+      fontSize: 12,
+      fontWeight: '600',
+      color: THEME.textMuted,
+    },
+    filterChipTextActive: {
+      color: '#0F172A',
+      fontWeight: '800',
+    },
+    scrollContent: {
+      paddingHorizontal: 16,
+      paddingTop: 8,
+      paddingBottom: 110,
+    },
+    actionHeaderRow: {
+      flexDirection: 'row',
+      justifyContent: 'space-between',
+      alignItems: 'center',
+      marginBottom: 10,
+      paddingHorizontal: 2,
+    },
+    resultsCountText: {
+      fontSize: 11.5,
+      color: THEME.textFaint,
+      fontWeight: '600',
+    },
+    clearAllText: {
+      fontSize: 11.5,
+      fontWeight: '700',
+      color: '#EF4444',
+    },
+    emptyCard: {
+      backgroundColor: THEME.bgCard,
+      borderRadius: 20,
+      borderWidth: 1,
+      borderColor: THEME.borderCard,
+      padding: 28,
+      alignItems: 'center',
+      marginTop: 10,
+    },
+    emptyTitle: {
+      fontSize: 15,
+      fontWeight: '800',
+      color: THEME.textMain,
+      marginTop: 10,
+    },
+    emptySub: {
+      fontSize: 12,
+      color: THEME.textMuted,
+      textAlign: 'center',
+      marginTop: 4,
+      lineHeight: 17,
+    },
+    caseCard: {
+      backgroundColor: THEME.bgCard,
+      borderRadius: 20,
+      borderWidth: 1,
+      borderColor: THEME.borderCard,
+      padding: 14,
+      marginBottom: 12,
+      position: 'relative',
+    },
+    cornerTL: {
+      position: 'absolute',
+      top: 6,
+      left: 6,
+      width: 10,
+      height: 10,
+      borderTopWidth: 2,
+      borderLeftWidth: 2,
+      borderColor: THEME.primary,
+    },
+    cornerTR: {
+      position: 'absolute',
+      top: 6,
+      right: 6,
+      width: 10,
+      height: 10,
+      borderTopWidth: 2,
+      borderRightWidth: 2,
+      borderColor: THEME.primary,
+    },
+    cornerBL: {
+      position: 'absolute',
+      bottom: 6,
+      left: 6,
+      width: 10,
+      height: 10,
+      borderBottomWidth: 2,
+      borderLeftWidth: 2,
+      borderColor: THEME.primary,
+    },
+    cornerBR: {
+      position: 'absolute',
+      bottom: 6,
+      right: 6,
+      width: 10,
+      height: 10,
+      borderBottomWidth: 2,
+      borderRightWidth: 2,
+      borderColor: THEME.primary,
+    },
+    caseTopRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+    },
+    caseImage: {
+      width: 60,
+      height: 60,
+      borderRadius: 14,
+    },
+    caseIconBox: {
+      width: 60,
+      height: 60,
+      borderRadius: 14,
+      backgroundColor: 'rgba(244, 63, 94, 0.12)',
+      justifyContent: 'center',
+      alignItems: 'center',
+    },
+    titleRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+    },
+    caseTitle: {
+      fontSize: 14,
+      fontWeight: '800',
+      color: THEME.textMain,
+      flex: 1,
+      marginRight: 8,
+    },
+    caseTimestamp: {
+      fontSize: 11,
+      color: THEME.textFaint,
+      marginTop: 2,
+    },
+    badgeRow: {
+      flexDirection: 'row',
+      alignItems: 'center',
+      justifyContent: 'space-between',
+      marginTop: 6,
+    },
+    gradeToneBadge: {
+      borderWidth: 1,
+      paddingHorizontal: 8,
+      paddingVertical: 3,
+      borderRadius: 8,
+    },
+    gradeToneText: {
+      fontSize: 10.5,
+      fontWeight: '800',
+      letterSpacing: 0.3,
+    },
+    confText: {
+      fontSize: 11,
+      color: THEME.textFaint,
+      fontWeight: '600',
+    },
     recomBox: {
       marginTop: 10,
       paddingTop: 10,

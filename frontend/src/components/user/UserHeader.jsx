@@ -11,12 +11,13 @@ import {
   Settings,
   LogOut,
   Bot,
+  ShieldCheck,
 } from 'lucide-react'
 import BrandMark from '../BrandMark'
-import ThemeToggle from '../ThemeToggle'
 import { BRAND_NAME } from '../../config/brand'
 import { supabase } from '../../utils/supabase'
 import { getUserSettings } from '../../utils/userSettings'
+import { ROLES, useRole } from '../../context/RoleContext'
 import './UserHeader.css'
 
 export const USER_NAV_ITEMS = [
@@ -109,6 +110,7 @@ function UserHeader({ showDashboardLink = false, dashboardTo = '/home', rightSlo
   const [currentUser, setCurrentUser] = useState(null)
   const [avatarError, setAvatarError] = useState(false)
   const [settings, setSettings] = useState(() => getUserSettings(null))
+  const { activeRole, roleMeta, setActiveRole, setRoleMatrixOpen } = useRole()
   const navigate = useNavigate()
 
   useEffect(() => {
@@ -237,6 +239,35 @@ function UserHeader({ showDashboardLink = false, dashboardTo = '/home', rightSlo
 
         {/* Right Utility & Profile Cluster */}
         <div className="user-header-actions">
+          {/* Live 3-Role RBAC Preview Switcher + Role Matrix Trigger */}
+          <div className="user-header-role-cluster">
+            <select
+              aria-label="Preview RBAC Role"
+              value={activeRole}
+              onChange={(e) => setActiveRole(e.target.value)}
+              className="user-header-role-select"
+              style={{
+                borderColor: roleMeta.color,
+                backgroundColor: roleMeta.bg,
+                color: roleMeta.color,
+              }}
+              title="Switch active Defense Role Preview (Farm Owner / Barangay Official / City Vet Admin)"
+            >
+              <option value={ROLES.FARM_OWNER}>Farm Owner</option>
+              <option value={ROLES.BARANGAY_OFFICIAL}>Barangay Official</option>
+              <option value={ROLES.CITY_VET_ADMIN}>City Vet / DA Admin</option>
+            </select>
+            <button
+              type="button"
+              onClick={() => setRoleMatrixOpen(true)}
+              className="user-header-rbac-btn"
+              title="Open 3-Role Access Matrix (May Access ba ang Barangay?)"
+            >
+              <ShieldCheck size={12} />
+              <span>RBAC</span>
+            </button>
+          </div>
+
           {/* Dr. Pigify AI Dedicated Page Link (with integrated live status dot) */}
           <Link
             to="/chatbot"
@@ -248,9 +279,6 @@ function UserHeader({ showDashboardLink = false, dashboardTo = '/home', rightSlo
             <Bot size={14} className="user-header-ai-icon" />
             <span className="user-header-ai-text">Dr. Pigify AI</span>
           </Link>
-
-          {/* Theme Toggle */}
-          <ThemeToggle />
 
           {rightSlot ? (
             rightSlot

@@ -2,7 +2,6 @@ import React from 'react'
 import { Link, NavLink } from 'react-router-dom'
 import { LogIn } from 'lucide-react'
 import BrandMark from '../BrandMark'
-import ThemeToggle from '../ThemeToggle'
 import { BRAND_NAME } from '../../config/brand'
 import './MarketingNav.css'
 
@@ -81,9 +80,6 @@ function MarketingHeader() {
               <LogIn size={15} />
               <span>Login</span>
             </Link>
-
-            {/* Global Theme Switcher */}
-            <ThemeToggle />
           </div>
         </div>
       </div>

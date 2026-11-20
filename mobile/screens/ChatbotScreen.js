@@ -231,13 +231,13 @@ export default function ChatbotScreen({ user }) {
       <View style={[styles.msgRow, isUser ? styles.msgRowUser : styles.msgRowBot]}>
         {!isUser && (
           <View style={styles.botAvatar}>
-            <Ionicons name="medkit" size={15} color="#FFFFFF" />
+            <Ionicons name="medkit" size={15} color="#0F172A" />
           </View>
         )}
 
         {isUser ? (
           <LinearGradient
-            colors={[THEME.primary, THEME.primaryDark]}
+            colors={['#FDE047', '#FACC15']}
             start={{ x: 0, y: 0 }}
             end={{ x: 1, y: 1 }}
             style={styles.userBubble}
@@ -255,7 +255,7 @@ export default function ChatbotScreen({ user }) {
 
   return (
     <View style={styles.container}>
-      <StatusBar style="light" />
+      <StatusBar style="dark" />
 
       {/* Atmospheric Overlays */}
       <View style={styles.glowTopLeft} />
@@ -297,7 +297,7 @@ export default function ChatbotScreen({ user }) {
         {isTyping && (
           <View style={styles.typingRow}>
             <View style={styles.botAvatar}>
-              <Ionicons name="medkit" size={14} color="#FFFFFF" />
+              <Ionicons name="medkit" size={14} color="#0F172A" />
             </View>
             <TypingIndicator />
           </View>
@@ -343,10 +343,10 @@ export default function ChatbotScreen({ user }) {
               activeOpacity={0.85}
             >
               <LinearGradient
-                colors={inputText.trim() ? [THEME.primary, THEME.primaryDark] : ['#334155', '#1E293B']}
+                colors={inputText.trim() ? ['#FDE047', '#FACC15'] : ['#E2E8F0', '#CBD5E1']}
                 style={styles.sendGradient}
               >
-                <Ionicons name="arrow-up" size={19} color="#FFFFFF" />
+                <Ionicons name="arrow-up" size={19} color="#0F172A" />
               </LinearGradient>
             </TouchableOpacity>
           </View>
@@ -369,7 +369,7 @@ const createStyles = (THEME, isDark) =>
       width: 240,
       height: 240,
       borderRadius: 120,
-      backgroundColor: isDark ? 'rgba(244, 63, 94, 0.14)' : 'rgba(225, 29, 72, 0.06)',
+      backgroundColor: 'rgba(250, 204, 21, 0.16)',
     },
     headerContainer: {
       flexDirection: 'row',
@@ -414,8 +414,8 @@ const createStyles = (THEME, isDark) =>
     },
     statusText: {
       fontSize: 11,
-      color: isDark ? '#34D399' : '#059669',
-      fontWeight: '500',
+      color: '#059669',
+      fontWeight: '600',
     },
     clearBtn: {
       padding: 8,
@@ -447,9 +447,9 @@ const createStyles = (THEME, isDark) =>
       width: 28,
       height: 28,
       borderRadius: 14,
-      backgroundColor: isDark ? 'rgba(244, 63, 94, 0.2)' : 'rgba(225, 29, 72, 0.1)',
+      backgroundColor: '#FACC15',
       borderWidth: 1,
-      borderColor: 'rgba(244, 63, 94, 0.4)',
+      borderColor: '#CA8A04',
       justifyContent: 'center',
       alignItems: 'center',
       marginRight: 8,
@@ -461,14 +461,17 @@ const createStyles = (THEME, isDark) =>
       paddingVertical: 12,
       borderRadius: 18,
       borderBottomRightRadius: 4,
-      shadowColor: THEME.primary,
-      shadowOpacity: 0.3,
-      shadowRadius: 8,
+      borderWidth: 1,
+      borderColor: '#EAB308',
+      shadowColor: '#854D0E',
+      shadowOpacity: 0.12,
+      shadowRadius: 6,
       shadowOffset: { width: 0, height: 2 },
     },
     userMsgText: {
       fontSize: 14,
-      color: '#FFFFFF',
+      fontWeight: '600',
+      color: '#0F172A',
       lineHeight: 19,
     },
     botBubble: {
