@@ -133,51 +133,67 @@ const getUsers = async (req, res) => {
       }
     }
 
-    // Fallback if pool query unavailable
-    let query = supabaseAdmin
-      .from('profiles')
-      .select('id, name, avatar, role, assigned_barangay, rsbsa_number, status, status_reason, last_login_at, created_at', {
-        count: 'exact',
-      })
-      .order('created_at', { ascending: false })
-      .range(offset, offset + limit - 1);
+    // Fallback using Supabase Admin Auth API + PostgREST (works even without direct Postgres TCP pool)
+    const [{ data: profiles, error }, authListRes] = await Promise.all([
+      supabaseAdmin
+        .from('profiles')
+        .select('id, name, avatar, role, assigned_barangay, rsbsa_number, status, status_reason, last_login_at, created_at')
+        .order('created_at', { ascending: false }),
+      supabaseAdmin.auth.admin.listUsers({ page: 1, perPage: 1000 }).catch(() => ({ data: { users: [] } })),
+    ]);
 
-    if (search) {
-      query = query.or(`name.ilike.%${search}%`);
-    }
-    if (roleFilter !== 'all') {
-      query = query.eq('role', roleFilter);
-    }
-    if (statusFilter !== 'all') {
-      query = query.eq('status', statusFilter);
-    }
-
-    const { data: profiles, error, count } = await query;
     if (error) {
       console.error('Get Users Error:', error);
       return res.status(500).json({ message: 'Failed to fetch users' });
     }
 
-    const users = (profiles || []).map((p) => ({
+    const authEmailMap = new Map();
+    const authUserMap = new Map();
+    for (const au of authListRes?.data?.users || []) {
+      authEmailMap.set(au.id, au.email || '');
+      authUserMap.set(au.id, au);
+    }
+
+    const allMerged = (profiles || []).map((p) => ({
       _id: p.id,
       id: p.id,
-      name: p.name,
-      email: '',
+      name: p.name || authUserMap.get(p.id)?.user_metadata?.full_name || 'Backyard Raiser',
+      email: authEmailMap.get(p.id) || '',
       avatar: p.avatar,
-      role: p.role,
+      role: p.role || 'user',
       assigned_barangay: p.assigned_barangay || '',
       rsbsa_number: p.rsbsa_number || '',
-      status: p.status,
-      status_reason: p.status_reason,
-      last_login_at: p.last_login_at,
+      status: p.status || 'active',
+      status_reason: p.status_reason || '',
+      last_login_at: p.last_login_at || authUserMap.get(p.id)?.last_sign_in_at || null,
       createdAt: p.created_at,
     }));
 
+    const searchLower = search.toLowerCase();
+    const filtered = allMerged.filter((u) => {
+      const matchSearch =
+        !searchLower ||
+        String(u.name || '').toLowerCase().includes(searchLower) ||
+        String(u.email || '').toLowerCase().includes(searchLower) ||
+        String(u.id || '').toLowerCase().includes(searchLower);
+      const matchRole = roleFilter === 'all' || String(u.role || 'user').toLowerCase() === roleFilter;
+      const matchStatus = statusFilter === 'all' || String(u.status || 'active').toLowerCase() === statusFilter;
+      return matchSearch && matchRole && matchStatus;
+    });
+
+    const pagedUsers = filtered.slice(offset, offset + limit);
+
     return res.json({
-      users,
-      totalPages: Math.ceil((count || 0) / limit) || 1,
+      users: pagedUsers,
+      totalPages: Math.ceil(filtered.length / limit) || 1,
       currentPage: page,
-      totalUsers: count || 0,
+      totalUsers: filtered.length,
+      summary: {
+        total: allMerged.length,
+        active: allMerged.filter((u) => String(u.status || 'active').toLowerCase() === 'active').length,
+        blocked: allMerged.filter((u) => ['inactive', 'banned'].includes(String(u.status || '').toLowerCase())).length,
+        admins: allMerged.filter((u) => ADMIN_ROLES.includes(String(u.role || '').toLowerCase())).length,
+      },
     });
   } catch (err) {
     console.error('Get Users Error:', err);
@@ -232,31 +248,62 @@ const updateUser = async (req, res) => {
       });
     }
 
-    // Ensure profile row exists if the user already exists in auth.users
+    // Best-effort sync of missing profile row when Postgres TCP pool is available
     if (pool) {
-      await pool.query(
-        `
-        INSERT INTO public.profiles (id, name, avatar, role, status)
-        SELECT
-          u.id,
-          COALESCE(u.raw_user_meta_data->>'full_name', split_part(u.email, '@', 1), 'Backyard Raiser'),
-          COALESCE(u.raw_user_meta_data->>'avatar_url', ''),
-          CASE WHEN u.email = 'admin@pigify.com' THEN 'admin' ELSE 'user' END,
-          'active'
-        FROM auth.users u
-        WHERE u.id = $1
-        ON CONFLICT (id) DO NOTHING
-      `,
-        [id]
-      );
+      try {
+        await pool.query(
+          `
+          INSERT INTO public.profiles (id, name, avatar, role, status)
+          SELECT
+            u.id,
+            COALESCE(u.raw_user_meta_data->>'full_name', split_part(u.email, '@', 1), 'Backyard Raiser'),
+            COALESCE(u.raw_user_meta_data->>'avatar_url', ''),
+            CASE WHEN u.email = 'admin@pigify.com' THEN 'admin' ELSE 'user' END,
+            'active'
+          FROM auth.users u
+          WHERE u.id = $1
+          ON CONFLICT (id) DO NOTHING
+        `,
+          [id]
+        );
+      } catch {
+        // Fall through to Supabase Admin REST lookup below
+      }
     }
 
-    // Fetch current profile
-    const { data: currentProfile, error: fetchError } = await supabaseAdmin
+    // Fetch current profile (and auto-seed from Supabase Auth Admin API if missing)
+    let { data: currentProfile, error: fetchError } = await supabaseAdmin
       .from('profiles')
       .select('*')
       .eq('id', id)
       .maybeSingle();
+
+    if (!currentProfile) {
+      try {
+        const { data: authData } = await supabaseAdmin.auth.admin.getUserById(id);
+        if (authData?.user?.id) {
+          const au = authData.user;
+          const defaultRole = String(au.email || '').toLowerCase() === 'admin@pigify.com' ? 'admin' : 'user';
+          const { data: seeded } = await supabaseAdmin
+            .from('profiles')
+            .upsert(
+              {
+                id: au.id,
+                name: au.user_metadata?.full_name || au.email?.split('@')[0] || 'Backyard Raiser',
+                avatar: au.user_metadata?.avatar_url || '',
+                role: defaultRole,
+                status: 'active',
+              },
+              { onConflict: 'id' }
+            )
+            .select('*')
+            .maybeSingle();
+          if (seeded) currentProfile = seeded;
+        }
+      } catch {
+        // Ignore admin lookup failure
+      }
+    }
 
     if (fetchError || !currentProfile) {
       return res.status(404).json({ message: 'Operator profile not found in Supabase.' });
@@ -364,7 +411,7 @@ const updateUser = async (req, res) => {
       }
     }
 
-    // Fetch user email
+    // Fetch user email (Postgres pool or Supabase Auth Admin fallback)
     let email = '';
     if (pool) {
       try {
@@ -372,6 +419,14 @@ const updateUser = async (req, res) => {
         email = uRes.rows[0]?.email || '';
       } catch {
         // ignore lookup failure
+      }
+    }
+    if (!email) {
+      try {
+        const { data: authData } = await supabaseAdmin.auth.admin.getUserById(id);
+        email = authData?.user?.email || '';
+      } catch {
+        // ignore admin lookup failure
       }
     }
 
@@ -496,17 +551,28 @@ const deleteUser = async (req, res) => {
       });
     }
 
-    // Verify user exists before attempting delete
+    // Verify user exists via Postgres TCP pool or Supabase Admin REST/Auth fallback
     let existsInDb = false;
+    let poolOperational = false;
     if (pool) {
-      const checkRes = await pool.query(
-        'SELECT (EXISTS(SELECT 1 FROM auth.users WHERE id = $1) OR EXISTS(SELECT 1 FROM public.profiles WHERE id = $1)) AS exists_flag',
-        [id]
-      );
-      existsInDb = Boolean(checkRes.rows[0]?.exists_flag);
-    } else {
-      const { data: prof } = await supabaseAdmin.from('profiles').select('id').eq('id', id).maybeSingle();
-      existsInDb = Boolean(prof?.id);
+      try {
+        const checkRes = await pool.query(
+          'SELECT (EXISTS(SELECT 1 FROM auth.users WHERE id = $1) OR EXISTS(SELECT 1 FROM public.profiles WHERE id = $1)) AS exists_flag',
+          [id]
+        );
+        existsInDb = Boolean(checkRes.rows[0]?.exists_flag);
+        poolOperational = true;
+      } catch {
+        poolOperational = false;
+      }
+    }
+
+    if (!poolOperational) {
+      const [{ data: prof }, authCheck] = await Promise.all([
+        supabaseAdmin.from('profiles').select('id').eq('id', id).maybeSingle(),
+        supabaseAdmin.auth.admin.getUserById(id).catch(() => ({ data: { user: null } })),
+      ]);
+      existsInDb = Boolean(prof?.id || authCheck?.data?.user?.id);
     }
 
     if (!existsInDb) {
@@ -524,25 +590,38 @@ const deleteUser = async (req, res) => {
       authApiError = err?.message || 'Supabase Admin API delete notice';
     }
 
-    // 2. Ensure Postgres auth.users and public.profiles rows are completely removed
-    if (pool) {
-      await pool.query('DELETE FROM public.profiles WHERE id = $1', [id]);
-      await pool.query('DELETE FROM auth.users WHERE id = $1', [id]);
+    // 2. Delete profile row cleanly via PostgREST + Postgres verification when available
+    const { error: profDelErr } = await supabaseAdmin.from('profiles').delete().eq('id', id);
 
-      const verifyRes = await pool.query(
-        'SELECT (EXISTS(SELECT 1 FROM auth.users WHERE id = $1) OR EXISTS(SELECT 1 FROM public.profiles WHERE id = $1)) AS still_exists',
-        [id]
-      );
-      if (verifyRes.rows[0]?.still_exists) {
-        return res.status(500).json({
-          message: authApiError || 'Failed to remove user record from PostgreSQL database.',
-        });
+    if (poolOperational && pool) {
+      try {
+        await pool.query('DELETE FROM public.profiles WHERE id = $1', [id]);
+        await pool.query('DELETE FROM auth.users WHERE id = $1', [id]);
+
+        const verifyRes = await pool.query(
+          'SELECT (EXISTS(SELECT 1 FROM auth.users WHERE id = $1) OR EXISTS(SELECT 1 FROM public.profiles WHERE id = $1)) AS still_exists',
+          [id]
+        );
+        if (verifyRes.rows[0]?.still_exists) {
+          return res.status(500).json({
+            message: authApiError || 'Failed to remove user record from PostgreSQL database.',
+          });
+        }
+      } catch (poolErr) {
+        if (profDelErr || authApiError) {
+          return res.status(500).json({
+            message: authApiError || profDelErr?.message || poolErr?.message || 'Failed to delete user record.',
+          });
+        }
       }
     } else {
-      const { error: profDelErr } = await supabaseAdmin.from('profiles').delete().eq('id', id);
-      if (profDelErr || authApiError) {
+      const [{ data: remainingProf }, remainingAuth] = await Promise.all([
+        supabaseAdmin.from('profiles').select('id').eq('id', id).maybeSingle(),
+        supabaseAdmin.auth.admin.getUserById(id).catch(() => ({ data: { user: null } })),
+      ]);
+      if (profDelErr || authApiError || remainingProf?.id || remainingAuth?.data?.user?.id) {
         return res.status(500).json({
-          message: authApiError || profDelErr?.message || 'Failed to delete user profile.',
+          message: authApiError || profDelErr?.message || 'Failed to permanently remove user account from Supabase.',
         });
       }
     }

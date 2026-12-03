@@ -192,7 +192,7 @@ export default function AsfLeafletHeatmap({
 
           circle.bindTooltip(
             `<strong>${escapeHtml(b.barangayName)}</strong><br/>` +
-              `Piggeries: ${b.piggeriesCount} &bull; Swine: ${b.totalPigs} &bull; Infections: ${b.num_of_infections}`,
+            `Piggeries: ${b.piggeriesCount} &bull; Swine: ${b.totalPigs} &bull; Infections: ${b.num_of_infections}`,
             { sticky: true }
           )
           circle.addTo(cGroup)

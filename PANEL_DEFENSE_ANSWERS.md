@@ -124,3 +124,24 @@ Implemented in `backend/middleware/rbacMiddleware.js`, `frontend/src/context/Rol
 - **Provenance Separation:** Explicitly distinguishes `Pigify Local Farm Field Capture (Owned Dataset)` records (served via `/api/dataset-samples` and `/api/training-uploads`) from `Augmented / Roboflow Reference` samples, complete with `captureDate`, `farmLocation`, `cameraAngle` (Overhead vs Close-Up Feeder), `imageResolution`, `annotatedBy`, and `verifiedByVet`.
 - **Dual Bounding-Box & Polygon Overlay:** Supports simultaneous inspection of **`Sus scrofa domesticus` Breed Classes** (`Large White`, `Landrace`, `Duroc`, `Native Pig`) and **6 Clinical/Behavior Classes** (`ASF_Erythema_Ears`, `ASF_Erythema_Snout_Abdomen`, `ASF_Cyanosis_Purple_Patch`, `ASF_Hemorrhagic_Lesions`, `Behavioral_Lethargy_Recumbency`, `Healthy_Swine`).
 
+---
+
+## Defense Cheat Sheet (Paano Sagutin sa Panel — Oral Script)
+
+1. **Paano gumagana yung Heat Map at Number of Infections? (Anong API ang gamit?)**
+   > Gumamit kami ng **Leaflet.js + OpenStreetMap + `leaflet.heat`** (`AsfLeafletHeatmap.jsx`) na 100% free at open-source (walang credit card o expiring token). Kinukuha ng heatmap ang GPS coordinates ng bawat rehistradong piggery sa database at kinukuwenta ang thermal intensity base sa `num_of_infections` (`confirmedAsfCount * 1.0 + suspectedCount * 0.6`). Green = ASF-free, Yellow/Orange = under observation o suspected, at Red hotspot = mataas ang infection count sa barangay.
+2. **Paano naka-track yung Inventory of Pigs at Owner?**
+   > Bawat piggery ay naka-link sa Owner Profile (`ownerFullName`, contact number, **RSBSA ID**, Barangay address) at real-time Swine Inventory (`pig_inventories`) na hinati ayon sa **Growth Stage** (`piglets`, `growers`, `finishers`, `sows`, `boars`), **Breed/Species** (`Large White`, `Landrace`, `Duroc`, `Native`), at **Health Status**. Kapag may na-flag ang CCTV AI (`recordCctvDetectionFlag`), automatic na ina-update ng system ang bilang mula Healthy papuntang Under Observation / Suspected.
+3. **May access ba ang Barangay? Ano-ano ang Roles sa system?**
+   > Opo, may sariling dedicated access ang Barangay sa pamamagitan ng **3-Role RBAC (`rbacMiddleware.js`)**:
+   > - **`FARM_OWNER`:** Sariling farm CCTV cameras, sariling Pig Inventory, at personal alerts lang.
+   > - **`BARANGAY_OFFICIAL`:** Kita ang lahat ng piggeries at total pig inventory sa nakatalagang Barangay, Barangay Heatmap (`num_of_infections`), Level 2/3 alerts, at pwedeng mag-log ng quarantine checkpoints—ngunit naka-lock (`HTTP 403`) sa official clinical ASF lab confirmation.
+   > - **`CITY_VET_ADMIN`:** Full Municipal access sa lahat ng Barangays, CCTV zoom-in redness validation, dataset registry curation, at exclusive ASF lab confirmation.
+4. **Ano ang makikita sa Statistics at Details ng Barangay (All Barangays na may Piggery)?**
+   > Sa **Barangay Piggery Statistics (`BarangayStatisticsPanel.jsx`)**, naka-lista ang lahat ng rehistradong Barangay na may piggery kasama ang **Total Piggery Owners**, **Total Swine Population**, **`num_of_infections` & Affected Farms**, **Morbidity Rate (%)**, at **Biosecurity Alert Badge** (`Green`, `Yellow`, `Orange`, `Red`).
+5. **Bakit ganito ang kulay ng UI? (Department of Agriculture / Barangay Branding)**
+   > Naka-align ang design system (`theme.css`) sa opisyal na **Department of Agriculture (DA)** at LGU branding: **DA Forest Green (`#1B5E20`)** at **Leaf Green (`#2E7D32`)** para sa agrikultura at kaligtasan ng livestock, **Harvest Golden Yellow (`#FDB813`)** para sa DA official seal highlights, **Barangay Civic Blue (`#0038A8`)** para sa LGU badges, at 4-tier semantic alert colors.
+6. **Saan galing ang Database at paano ginawa ang Annotations ng Disease at Species?**
+   > Naka-store sa **Self-Owned Local DB + Supabase (`dataset_annotations`)** kung saan hiwalay ang `Pigify Local Farm Field Capture (Owned Dataset)` sa `Augmented / Roboflow Reference`. Bawat larawan ay may **Dual-Layer Annotation**: **`Sus scrofa domesticus` Breed Bounding Box** + **Clinical Lesion Polygon/BBox Masks** (`ASF_Erythema_Ears`, `ASF_Erythema_Snout_Abdomen`, `ASF_Cyanosis_Purple_Patch`, `ASF_Hemorrhagic_Lesions`, `Behavioral_Lethargy_Recumbency`, `Healthy_Swine`).
+
+
